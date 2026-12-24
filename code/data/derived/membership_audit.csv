@@ -1,0 +1,41 @@
+check,hosts,planets,result,action
+planet count vs sy_pnum,55 Cnc + 55 Cnc B,7,"explained: binary components (55 Cnc: 5, 55 Cnc B: 2; sy_pnum = 7)",keep as separate systems (one per star)
+planet count vs sy_pnum,Gl 725 A + Gl 725 B,2,"explained: binary components (Gl 725 A: 1, Gl 725 B: 1; sy_pnum = 2)",keep as separate systems (one per star)
+planet count vs sy_pnum,HD 133131 A + HD 133131 B,3,"explained: binary components (HD 133131 A: 2, HD 133131 B: 1; sy_pnum = 3)",keep as separate systems (one per star)
+planet count vs sy_pnum,HD 20781 + HD 20782,5,"explained: binary components (HD 20781: 4, HD 20782: 1; sy_pnum = 5)",keep as separate systems (one per star)
+planet count vs sy_pnum,HD 41004 A + HD 41004 B,2,"explained: binary components (HD 41004 A: 1, HD 41004 B: 1; sy_pnum = 2)",keep as separate systems (one per star)
+planet count vs sy_pnum,TOI-2267 A + TOI-2267 B,3,"explained: binary components (TOI-2267 A: 2, TOI-2267 B: 1; sy_pnum = 3)",keep as separate systems (one per star)
+planet count vs sy_pnum,WASP-94 A + WASP-94 B,2,"explained: binary components (WASP-94 A: 1, WASP-94 B: 1; sy_pnum = 2)",keep as separate systems (one per star)
+planet count vs sy_pnum,XO-2 N + XO-2 S,4,"explained: binary components (XO-2 N: 1, XO-2 S: 3; sy_pnum = 4)",keep as separate systems (one per star)
+circumbinary planets,43,53,"53 planets around 43 binaries; 8 binaries have two or more planets (2MASS J19383260+4603591, HU Aqr, Kepler-47, NN Ser, NY Vir, TOI-1338 A, UZ For, WISPIT 1). No host has planets around one star AND around the pair.",orbit_center = 'binary'; analyse as a host subset
+circumbinary host named after one star,11,12,"the archive names the host after star A: 2MASS J01033563-5515561 A, 2MASS J0249-0557 A, BEBOP-4 A, HD 143811 A, HD 284149 A, Kepler-1660 A, OGLE-2007-BLG-349L A, OGLE-2019-BLG-1470L A, TIC 172900988 Aa, TOI-1338 A, b Cen A",orbit_center (not the host name) says the planets orbit the pair
+catalogue IDs,gaia_dr3_id,,0 IDs shared by two host names; 0 hosts with two IDs,none needed
+catalogue IDs,gaia_dr2_id,,0 IDs shared by two host names; 0 hosts with two IDs,none needed
+catalogue IDs,tic_id,,0 IDs shared by two host names; 0 hosts with two IDs,none needed
+catalogue IDs,hip_name,,0 IDs shared by two host names; 0 hosts with two IDs,none needed
+catalogue IDs,hd_name,,0 IDs shared by two host names; 0 hosts with two IDs,none needed
+planet named after another name of its host,50,62,"for example HD 145675 c (host 14 Her), 2MASS J0249-0557 c (host 2MASS J0249-0557 A), 2M0437 b (host 2MASS J04372171+2651014), KOINTREAU-4 b (host 2MASS J16262785-2625152), Kepler-451 d (host 2MASS J19383260+4603591), Kepler-451 c (host 2MASS J19383260+4603591)","none needed: we group by host name, not planet name"
+hosts at the same sky position,HD 41004 A + HD 41004 B,2,two stars of one binary (sy_snum >= 2),keep separate (one system per star)
+hosts at the same sky position,KMT-2022-BLG-2286L + KMT-2023-BLG-1743L,2,identical positions and no companion star listed,look up by hand
+hosts at the same sky position,MOA-2013-BLG-605L + OGLE-2012-BLG-0950L,2,"same decimal position, but the archive's own text position differs for MOA-2013-BLG-605L: an archive coordinate error, different stars",keep separate; coordinates are not used
+hosts at the same sky position,OGLE-2005-BLG-071L + OGLE-2008-BLG-092L,2,"same decimal position, but the archive's own text position differs for OGLE-2008-BLG-092L: an archive coordinate error, different stars",keep separate; coordinates are not used
+hosts at the same sky position,TOI-2267 A + TOI-2267 B,3,two stars of one binary (sy_snum >= 2),keep separate (one system per star)
+possible duplicate planets,0,0,0 neighbouring planets with periods within 2% of each other,none needed
+controversial planets,43,58,58 planets left out; 27 hosts lose every planet,records kept in planets_clean.csv and exclusions.csv
+system loses a controversial member,AU Mic,1,leaves out AU Mic e; 3 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,BD-06 1339,1,leaves out BD-06 1339 b; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,GJ 15 A,1,leaves out GJ 15 A b; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,GJ 667 C,3,"leaves out GJ 667 C f, GJ 667 C e, GJ 667 C g; 2 planet(s) kept",classify with and without it later; warn if the class changes
+system loses a controversial member,HD 140901,1,leaves out HD 140901 b; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,HD 20794,1,leaves out HD 20794 e; 3 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,HD 219134,2,"leaves out HD 219134 f, HD 219134 g; 4 planet(s) kept",classify with and without it later; warn if the class changes
+system loses a controversial member,HD 33844,1,leaves out HD 33844 c; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,HD 40307,1,leaves out HD 40307 g; 4 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,HD 62364,1,leaves out HD 62364 c; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,HD 73526,1,leaves out HD 73526 b; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,K2-18,1,leaves out K2-18 c; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,Kepler-186,1,leaves out Kepler-186 f; 4 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,TOI-561,2,"leaves out TOI-561 d, TOI-561 e; 2 planet(s) kept",classify with and without it later; warn if the class changes
+system loses a controversial member,TYC 8998-760-1,1,leaves out TYC 8998-760-1 b; 1 planet(s) kept,classify with and without it later; warn if the class changes
+system loses a controversial member,rho CrB,1,leaves out rho CrB b; 2 planet(s) kept,classify with and without it later; warn if the class changes
+hosts in multiple-star systems,424,561,424 hosts have a stellar companion (sy_snum >= 2); 80 of them have two or more planets,keep in the sample; test them as a host subset (guideline Table 2)

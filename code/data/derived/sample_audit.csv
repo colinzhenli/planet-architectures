@@ -1,0 +1,19 @@
+step,planets,systems,note
+"Downloaded (ps, default_flag = 1)",6473,4865,snapshot data/raw/2026-11-23
+Controversial planets set aside,58,27,systems column = hosts left with no planet
+Primary membership,6415,4838,
+One planet detected,3782,3782,class D
+Two or more planets detected,2633,1056,
+radius_sample,1742,700,
+radius_sample - exactly two planets,932,466,
+radius_sample - three or more planets,810,234,
+true_mass_sample,398,160,
+true_mass_sample - exactly two planets,224,112,
+true_mass_sample - three or more planets,174,48,
+minimum_mass_sample,620,256,
+minimum_mass_sample - exactly two planets,372,186,
+minimum_mass_sample - three or more planets,248,70,
+common_sample,275,112,
+common_sample - exactly two planets,164,82,
+common_sample - three or more planets,111,30,
+Multi-planet systems in no sample,148,52,will be class U in every branch

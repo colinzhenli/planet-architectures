@@ -1,0 +1,7 @@
+numpy
+pandas
+matplotlib>=3.6
+seaborn
+pyyaml
+requests
+pytest

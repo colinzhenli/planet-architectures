@@ -1,0 +1,49 @@
+system_id,branch,n_members,members,sequence,tag_sequence,primary_class,reason_if_unresolved,measurement_kinds,n_near_boundary,sample,n_controversial_left_out,snapshot
+TRAPPIST-1,radius,7,TRAPPIST-1 b; TRAPPIST-1 c; TRAPPIST-1 d; TRAPPIST-1 e; TRAPPIST-1 f; TRAPPIST-1 g; TRAPPIST-1 h,S S S S S S S,T T T T T T T,S,,measured; measured; measured; measured; measured; measured; measured,0,radius_sample,0,data/raw/2026-11-23
+TRAPPIST-1,mass,7,TRAPPIST-1 b; TRAPPIST-1 c; TRAPPIST-1 d; TRAPPIST-1 e; TRAPPIST-1 f; TRAPPIST-1 g; TRAPPIST-1 h,S S S S S S S,S S S S S S S,S,,true_mass; true_mass; true_mass; true_mass; true_mass; true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+KOI-351,radius,8,KOI-351 b; KOI-351 c; Kepler-90 i; KOI-351 d; KOI-351 e; KOI-351 f; KOI-351 g; KOI-351 h,S S S L L L ? ?,T T T N N N ? ?,U,2 member(s) without a usable radius,measured; measured; measured; measured; measured; measured; missing; missing,1,,0,data/raw/2026-11-23
+KOI-351,mass,8,KOI-351 b; KOI-351 c; Kepler-90 i; KOI-351 d; KOI-351 e; KOI-351 f; KOI-351 g; KOI-351 h,? ? ? ? ? ? L L,? ? ? ? ? ? N G,U,6 member(s) without a usable mass,missing; missing; missing; missing; missing; missing; true_mass; true_mass,0,,0,data/raw/2026-11-23
+Kepler-11,radius,6,Kepler-11 b; Kepler-11 c; Kepler-11 d; Kepler-11 e; Kepler-11 f; Kepler-11 g,S L L L L L,V N N N N N,O,,measured; measured; measured; measured; measured; measured,0,radius_sample,0,data/raw/2026-11-23
+Kepler-11,mass,6,Kepler-11 b; Kepler-11 c; Kepler-11 d; Kepler-11 e; Kepler-11 f; Kepler-11 g,S S S S S ?,S S S S S ?,U,1 member(s) without a usable mass,true_mass; true_mass; true_mass; true_mass; true_mass; upper_limit,1,,0,data/raw/2026-11-23
+Kepler-20,radius,6,Kepler-20 b; Kepler-20 e; Kepler-20 c; Kepler-20 f; Kepler-20 g; Kepler-20 d,S S L S ? L,V T N T ? N,U,1 member(s) without a usable radius,measured; measured; measured; measured; missing; measured,0,,0,data/raw/2026-11-23
+Kepler-20,mass,6,Kepler-20 b; Kepler-20 e; Kepler-20 c; Kepler-20 f; Kepler-20 g; Kepler-20 d,S ? L ? L L,S ? N ? N N,U,2 member(s) without a usable mass,true_mass; upper_limit; true_mass; upper_limit; minimum_mass; true_mass,3,,0,data/raw/2026-11-23
+55 Cnc,radius,5,55 Cnc e; 55 Cnc b; 55 Cnc c; 55 Cnc f; 55 Cnc d,S ? ? ? ?,V ? ? ? ?,U,4 member(s) without a usable radius,measured; missing; missing; missing; missing,0,,0,data/raw/2026-11-23
+55 Cnc,mass,5,55 Cnc e; 55 Cnc b; 55 Cnc c; 55 Cnc f; 55 Cnc d,S L L L L,S G G N G,O,,true_mass; minimum_mass; minimum_mass; minimum_mass; minimum_mass,0,minimum_mass_sample,0,data/raw/2026-11-23
+55 Cnc B,radius,2,55 Cnc B b; 55 Cnc B c,? ?,? ?,U,2 member(s) without a usable radius,missing; missing,0,,0,data/raw/2026-11-23
+55 Cnc B,mass,2,55 Cnc B b; 55 Cnc B c,S S,S S,S,,minimum_mass; minimum_mass,0,minimum_mass_sample,0,data/raw/2026-11-23
+GJ 876,radius,4,GJ 876 d; GJ 876 c; GJ 876 b; GJ 876 e,? ? ? ?,? ? ? ?,U,4 member(s) without a usable radius,missing; missing; missing; missing,0,,0,data/raw/2026-11-23
+GJ 876,mass,4,GJ 876 d; GJ 876 c; GJ 876 b; GJ 876 e,S L L L,S G G N,O,,true_mass; true_mass; true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+LP 890-9,radius,2,LP 890-9 b; LP 890-9 c,S S,T T,S,,measured; measured,0,radius_sample,0,data/raw/2026-11-23
+LP 890-9,mass,2,LP 890-9 b; LP 890-9 c,? ?,? ?,U,2 member(s) without a usable mass,upper_limit; upper_limit,0,,0,data/raw/2026-11-23
+WASP-47,radius,4,WASP-47 e; WASP-47 b; WASP-47 d; WASP-47 c,S L L ?,V G N ?,U,1 member(s) without a usable radius,measured; measured; measured; missing,0,,0,data/raw/2026-11-23
+WASP-47,mass,4,WASP-47 e; WASP-47 b; WASP-47 d; WASP-47 c,S L L ?,S G N ?,U,1 member(s) without a usable mass,true_mass; true_mass; true_mass; lower_limit,1,,0,data/raw/2026-11-23
+Kepler-101,radius,2,Kepler-101 b; Kepler-101 c,L S,N T,I,,measured; measured,0,radius_sample,0,data/raw/2026-11-23
+Kepler-101,mass,2,Kepler-101 b; Kepler-101 c,L ?,G ?,U,1 member(s) without a usable mass,true_mass; upper_limit,0,,0,data/raw/2026-11-23
+GJ 9827,radius,3,GJ 9827 b; GJ 9827 c; GJ 9827 d,S S S,T T V,S,,measured; measured; measured,1,radius_sample,0,data/raw/2026-11-23
+GJ 9827,mass,3,GJ 9827 b; GJ 9827 c; GJ 9827 d,S S S,S S S,S,,true_mass; true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+K2-3,radius,3,K2-3 b; K2-3 c; K2-3 d,L S S,N T T,I,,measured; measured; measured,1,radius_sample,0,data/raw/2026-11-23
+K2-3,mass,3,K2-3 b; K2-3 c; K2-3 d,S S ?,S S ?,U,1 member(s) without a usable mass,true_mass; true_mass; upper_limit,0,,0,data/raw/2026-11-23
+HD 219134,radius,4,HD 219134 b; HD 219134 c; HD 219134 d; HD 219134 h,S S ? ?,T T ? ?,U,2 member(s) without a usable radius,measured; measured; lower_limit; missing,0,,2,data/raw/2026-11-23
+HD 219134,mass,4,HD 219134 b; HD 219134 c; HD 219134 d; HD 219134 h,S S L L,S S N G,O,,true_mass; true_mass; minimum_mass; minimum_mass,0,minimum_mass_sample,2,data/raw/2026-11-23
+HR 8799,radius,4,HR 8799 d; HR 8799 c; HR 8799 b; HR 8799 e,? ? ?  [+1 not placed],? ? ?  [+1 not placed],U,1 member(s) without a usable orbital period,model_estimate; model_estimate; model_estimate,0,,0,data/raw/2026-11-23
+HR 8799,mass,4,HR 8799 d; HR 8799 c; HR 8799 b; HR 8799 e,L L L  [+1 not placed],G G G  [+1 not placed],U,1 member(s) without a usable orbital period,true_mass; true_mass; true_mass,0,,0,data/raw/2026-11-23
+OGLE-2006-BLG-109L,radius,2,OGLE-2006-BLG-109L b; OGLE-2006-BLG-109L c,? ?,? ?,U,2 member(s) without a usable radius,missing; missing,0,,0,data/raw/2026-11-23
+OGLE-2006-BLG-109L,mass,2,OGLE-2006-BLG-109L b; OGLE-2006-BLG-109L c,L L,G G,L,,true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+Kepler-16,radius,1,Kepler-16 b,L,G,D,,measured,0,,0,data/raw/2026-11-23
+Kepler-16,mass,1,Kepler-16 b,L,G,D,,true_mass,0,,0,data/raw/2026-11-23
+51 Peg,radius,1,51 Peg b,?,?,D,,missing,0,,0,data/raw/2026-11-23
+51 Peg,mass,1,51 Peg b,L,G,D,,true_mass,0,,0,data/raw/2026-11-23
+Kepler-223,radius,4,Kepler-223 b; Kepler-223 c; Kepler-223 d; Kepler-223 e,L L L L,N N N N,L,,measured; measured; measured; measured,0,radius_sample,0,data/raw/2026-11-23
+Kepler-223,mass,4,Kepler-223 b; Kepler-223 c; Kepler-223 d; Kepler-223 e,S S S S,S S S S,S,,true_mass; true_mass; true_mass; true_mass,1,true_mass_sample,0,data/raw/2026-11-23
+Kepler-444,radius,5,Kepler-444 b; Kepler-444 c; Kepler-444 d; Kepler-444 e; Kepler-444 f,S S S S S,T T T T T,S,,measured; measured; measured; measured; measured,0,radius_sample,0,data/raw/2026-11-23
+Kepler-444,mass,5,Kepler-444 b; Kepler-444 c; Kepler-444 d; Kepler-444 e; Kepler-444 f,? ? ? ? ?,? ? ? ? ?,U,5 member(s) without a usable mass,missing; missing; missing; missing; missing,0,,0,data/raw/2026-11-23
+TOI-178,radius,6,TOI-178 b; TOI-178 c; TOI-178 d; TOI-178 e; TOI-178 f; TOI-178 g,S S L L L L,T V N N N N,O,,measured; measured; measured; measured; measured; measured,0,radius_sample,0,data/raw/2026-11-23
+TOI-178,mass,6,TOI-178 b; TOI-178 c; TOI-178 d; TOI-178 e; TOI-178 f; TOI-178 g,S S S S S S,S S S S S S,S,,true_mass; true_mass; true_mass; true_mass; true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+HD 20781,radius,4,HD 20781 b; HD 20781 c; HD 20781 d; HD 20781 e,? ? ? ?,? ? ? ?,U,4 member(s) without a usable radius,missing; missing; missing; missing,0,,0,data/raw/2026-11-23
+HD 20781,mass,4,HD 20781 b; HD 20781 c; HD 20781 d; HD 20781 e,S S L L,S S N N,O,,minimum_mass; minimum_mass; minimum_mass; minimum_mass,1,minimum_mass_sample,0,data/raw/2026-11-23
+Kepler-36,radius,2,Kepler-36 b; Kepler-36 c,S L,T N,O,,measured; measured,0,radius_sample,0,data/raw/2026-11-23
+Kepler-36,mass,2,Kepler-36 b; Kepler-36 c,S S,S S,S,,true_mass; true_mass,0,true_mass_sample,0,data/raw/2026-11-23
+TOI-1749,radius,3,TOI-1749 b; TOI-1749 c; TOI-1749 d,S L L,T N N,O,,measured; measured; measured,1,radius_sample,0,data/raw/2026-11-23
+TOI-1749,mass,3,TOI-1749 b; TOI-1749 c; TOI-1749 d,? ? ?,? ? ?,U,3 member(s) without a usable mass,upper_limit; upper_limit; upper_limit,0,,0,data/raw/2026-11-23
+Kepler-186,radius,4,Kepler-186 b; Kepler-186 c; Kepler-186 d; Kepler-186 e,S S S S,T T T T,S,,measured; measured; measured; measured,0,radius_sample,1,data/raw/2026-11-23
+Kepler-186,mass,4,Kepler-186 b; Kepler-186 c; Kepler-186 d; Kepler-186 e,? ? ? ?,? ? ? ?,U,4 member(s) without a usable mass,missing; missing; missing; missing,0,,1,data/raw/2026-11-23

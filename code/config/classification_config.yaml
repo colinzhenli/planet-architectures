@@ -1,0 +1,86 @@
+# Classification settings (research guideline Tables 3 and 4, section 4.3).
+#
+# Every number that can change a result lives in this file.  Change numbers
+# here, never inside a script, and write down why you changed it.
+
+# The frozen download that all results come from (made by scripts/01_download_data.py).
+snapshot_dir: data/raw/2026-11-23
+
+# The supervisor has to agree on the primary question before the full catalog
+# is classified (guideline section 2 and Appendix A).  While this is false,
+# scripts/09_classify_systems.py only classifies the pilot systems listed at the bottom.
+full_catalog_approved: false
+
+radius_branch:                # units: Earth radii
+  small_below: 2.0            # S if radius < 2.0;  L if radius >= 2.0
+  terrestrial_below: 1.6      # tag T: radius < 1.6
+  intermediate_below: 6.0     # tag V: 1.6 to 2.0;  tag N: 2.0 to 6.0;  tag G: radius >= 6.0
+
+mass_branch:                  # units: Earth masses
+  small_below: 10.0           # S if mass < 10;  L if mass >= 10
+  intermediate_below: 50.0    # tag N: 10 to 50;  tag G: mass >= 50
+
+membership:
+  # Planets the archive marks as controversial (pl_controv_flag = 1) are left
+  # out of the primary analysis but kept on file (guideline section 3.2).
+  exclude_controversial: true
+
+# A planet is flagged "near the boundary" when its value is closer to the S/L
+# boundary than this many error bars.  It is only a warning for now; the full
+# error propagation (guideline section 5.2) comes later.
+near_boundary_sigma: 2.0
+
+# Orbital descriptors (guideline section 4.3).  Used by largest_period_ratio and
+# is_compact in scripts/utils/classify_utils.py.
+descriptors:
+  hot_giant_period_days: 10
+  compact_period_days: 100
+  large_gap_period_ratio: 5
+
+# How planets are drawn in the comparison plots (guideline Appendix D, Table D1).
+# Four bins, coloured blue, green, purple, red, with one marker size per bin.
+display:
+  radius_bin_edges: [1.6, 2.0, 6.0]     # Earth radii: the T, V, N, G tags
+  mass_bin_edges: [2.0, 10.0, 50.0]     # Earth masses
+  marker_areas: [20, 40, 70, 110]       # square points; they name the bin, not the planet's real size
+  axis_limits_au: [0.01, 1000]          # widened automatically if a planet falls outside
+
+# Alternative boundaries for the sensitivity tests (guideline section 4.1).
+# Not used yet.
+sensitivity:
+  radius_small_below: [1.6, 1.8, 2.0]
+  radius_giant_from: [6.0, 8.0]
+  mass_small_below: [5.0, 10.0, 15.0]
+  mass_giant_from: [30.0, 50.0, 100.0]
+  compact_period_days: [50, 100, 200]
+
+random_seed: 20261123
+
+# Pilot systems.  Each one was picked for the kind of situation it represents,
+# written down before looking at its classification.
+# "name" must be the host name exactly as the archive writes it.
+pilot_systems:
+  - {name: "TRAPPIST-1",  why: "seven transiting planets, a well-known compact system"}
+  - {name: "KOI-351",     why: "Kepler-90, eight planets, the highest multiplicity; the archive files it under another name"}
+  - {name: "Kepler-11",   why: "six transiting planets"}
+  - {name: "Kepler-20",   why: "transiting planets plus one member found only by radial velocity"}
+  - {name: "55 Cnc",      why: "one transiting planet plus radial-velocity giants; star A of a binary"}
+  - {name: "55 Cnc B",    why: "the companion star of 55 Cnc, with planets of its own"}
+  - {name: "GJ 876",      why: "named in the guideline (Appendix D4): the small inner planet must not disappear"}
+  - {name: "LP 890-9",    why: "named in the guideline (Appendix D4): its masses are upper limits"}
+  - {name: "WASP-47",     why: "a hot giant with close small neighbours"}
+  - {name: "Kepler-101",  why: "two planets, the larger one reported inside the smaller one"}
+  - {name: "GJ 9827",     why: "three planets, one with a radius close to 2 Earth radii"}
+  - {name: "K2-3",        why: "three planets with radii on both sides of the boundary"}
+  - {name: "HD 219134",   why: "six planets, some with radius lower limits and some marked controversial"}
+  - {name: "HR 8799",     why: "four directly imaged giants on very wide orbits"}
+  - {name: "OGLE-2006-BLG-109L", why: "two planets found by microlensing"}
+  - {name: "Kepler-16",   why: "a single planet orbiting two stars (circumbinary)"}
+  - {name: "51 Peg",      why: "a single planet found by radial velocity"}
+  - {name: "Kepler-223",  why: "four planets of similar size"}
+  - {name: "Kepler-444",  why: "five planets smaller than Earth"}
+  - {name: "TOI-178",     why: "six transiting planets with measured masses"}
+  - {name: "HD 20781",    why: "four radial-velocity planets; the companion star HD 20782 hosts another"}
+  - {name: "Kepler-36",   why: "two neighbouring planets of very different size"}
+  - {name: "TOI-1749",    why: "three planets whose masses are upper limits"}
+  - {name: "Kepler-186",  why: "five planets, the outermost one marked controversial by the archive"}

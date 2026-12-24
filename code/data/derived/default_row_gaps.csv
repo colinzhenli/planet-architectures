@@ -1,0 +1,233 @@
+pl_name,system_id,quantity,published_value,reference
+DS Tuc A b,DS Tuc A,mass,413.179,Benatti et al. 2019
+EPIC 211945201 b,EPIC 211945201,mass,11.0,Howard et al. 2025
+GJ 357 b,GJ 357,mass,1.83,Weisserman et al. 2026
+GJ 667 C b,GJ 667 C,mass,5.68,Anglada-Escudé et al. 2012
+HAT-P-16 b,HAT-P-16,mass,1341.56043,Bonomo et al. 2017
+HAT-P-43 b,HAT-P-43,mass,210.395,Boisse et al. 2013
+HATS-11 b,HATS-11,mass,263.7989,Bayliss et al. 2018
+HATS-12 b,HATS-12,mass,759.6137,Bayliss et al. 2018
+HATS-36 b,HATS-36,mass,1022.14128,Bayliss et al. 2018
+HATS-9 b,HATS-9,mass,266.02371,Brahm et al. 2015
+HD 135694 b,HD 135694,mass,6.1,Polanski et al. 2024
+HD 160691 d,HD 160691,mass,10.49,Harada et al. 2025
+HD 39091 b,HD 39091,mass,3941.0722468,Piccinini et al. 2026
+pi Men d,HD 39091,mass,13.38,Hatzes et al. 2022
+HD 95338 b,HD 95338,mass,42.9,Saha 2025
+HIP 67522 b,HIP 67522,mass,13.8,Chakraborty et al. 2026
+HIP 67522 c,HIP 67522,mass,22.0,Chakraborty et al. 2026
+K2-107 b,K2-107,mass,266.9772,Eigmüller et al. 2017
+K2-108 b,K2-108,mass,59.4,Howard et al. 2025
+K2-113 b,K2-113,mass,410.0007,Espinoza et al. 2017
+K2-137 b,K2-137,mass,158.915,Smith et al. 2018
+K2-139 b,K2-139,mass,123.00021,Barragán et al. 2018
+K2-167 b,K2-167,mass,6.5,Bonomo et al. 2023
+K2-22 b,K2-22,mass,444.962,Sanchis-Ojeda et al. 2015
+K2-229 b,K2-229,mass,2.55,Howard et al. 2025
+K2-229 c,K2-229,mass,7.0,Howard et al. 2025
+K2-277 b,K2-277,mass,7.4,Howard et al. 2025
+K2-34 b,K2-34,mass,539.67534,Brahm et al. 2016
+K2-77 b,K2-77,mass,603.877,Gaidos et al. 2017
+Kepler-104 b,Kepler-104,mass,19.6,Hadden et al. 2014
+Kepler-104 c,Kepler-104,mass,7.14430805,Weiss et al. 2024
+Kepler-104 d,Kepler-104,mass,5.54022107,Weiss et al. 2024
+Kepler-114 b,Kepler-114,mass,1.09,Ofir et al. 2025
+Kepler-120 b,Kepler-120,mass,8.5,Hadden et al. 2014
+Kepler-122 e,Kepler-122,mass,27.7,Hadden et al. 2014
+Kepler-123 b,Kepler-123,mass,55.3,Hadden et al. 2014
+Kepler-126 b,Kepler-126,mass,4.11726105,Weiss et al. 2024
+Kepler-126 c,Kepler-126,mass,1.27942148,Weiss et al. 2024
+Kepler-126 d,Kepler-126,mass,54.59018723,Weiss et al. 2024
+Kepler-136 b,Kepler-136,mass,19.8,Hadden et al. 2014
+Kepler-139 b,Kepler-139,mass,7.0,Lammers & Winn 2025
+Kepler-139 c,Kepler-139,mass,13.0,Lammers & Winn 2025
+Kepler-161 b,Kepler-161,mass,2.63,Ofir et al. 2025
+Kepler-161 c,Kepler-161,mass,3.61,Ofir et al. 2025
+Kepler-170 b,Kepler-170,mass,82.6,Hadden et al. 2014
+Kepler-1710 b,Kepler-1710,mass,3.49494179,Weiss et al. 2024
+Kepler-176 b,Kepler-176,mass,290.537,Ofir et al. 2025
+Kepler-176 c,Kepler-176,mass,1.33,Ofir et al. 2025
+Kepler-176 d,Kepler-176,mass,1.72,Ofir et al. 2025
+Kepler-176 e,Kepler-176,mass,0.52075,Ofir et al. 2025
+Kepler-183 c,Kepler-183,mass,35.7,Hadden et al. 2014
+Kepler-184 c,Kepler-184,mass,8.8,Hadden et al. 2014
+Kepler-189 c,Kepler-189,mass,22.7,Hadden et al. 2014
+Kepler-197 c,Kepler-197,mass,5.3,Hadden et al. 2014
+Kepler-203 c,Kepler-203,mass,749.9,Hadden et al. 2014
+Kepler-203 d,Kepler-203,mass,33.9,Hadden et al. 2014
+Kepler-211 c,Kepler-211,mass,18.3,Hadden et al. 2014
+Kepler-215 d,Kepler-215,mass,23.6,Hadden et al. 2014
+Kepler-219 d,Kepler-219,mass,19.1,Hadden et al. 2014
+Kepler-221 b,Kepler-221,mass,5.95575,Ofir et al. 2025
+Kepler-221 c,Kepler-221,mass,9.3,Ofir et al. 2025
+Kepler-221 d,Kepler-221,mass,3.61,Ofir et al. 2025
+Kepler-221 e,Kepler-221,mass,7.86706,Ofir et al. 2025
+Kepler-226 b,Kepler-226,mass,24.0,Hadden et al. 2014
+Kepler-226 c,Kepler-226,mass,45.2,Hadden et al. 2014
+Kepler-231 b,Kepler-231,mass,35.4,Hadden et al. 2014
+Kepler-231 c,Kepler-231,mass,24.1,Hadden et al. 2014
+Kepler-238 b,Kepler-238,mass,3305.02,Ofir et al. 2025
+Kepler-238 c,Kepler-238,mass,152.522,Ofir et al. 2025
+Kepler-238 d,Kepler-238,mass,23.1,Ofir et al. 2025
+Kepler-24 d,Kepler-24,mass,293.959,Ofir et al. 2025
+Kepler-24 e,Kepler-24,mass,26.2118,Ofir et al. 2025
+Kepler-240 c,Kepler-240,mass,102.3,Hadden et al. 2014
+Kepler-244 d,Kepler-244,mass,15.2,Hadden et al. 2014
+Kepler-245 b,Kepler-245,mass,146.78,Ofir et al. 2025
+Kepler-245 c,Kepler-245,mass,26.7,Ofir et al. 2025
+Kepler-245 d,Kepler-245,mass,21.6,Hadden et al. 2014
+Kepler-245 e,Kepler-245,mass,1806.36,Ofir et al. 2025
+Kepler-254 c,Kepler-254,mass,3.2,Hadden et al. 2014
+Kepler-267 b,Kepler-267,mass,37.9,Hadden et al. 2014
+Kepler-272 b,Kepler-272,mass,78.0,Hadden et al. 2014
+Kepler-272 c,Kepler-272,mass,97.8,Hadden et al. 2014
+Kepler-276 b,Kepler-276,mass,731.209,Ofir et al. 2025
+Kepler-279 b,Kepler-279,mass,4180.93,Ofir et al. 2025
+Kepler-281 b,Kepler-281,mass,324.0,Ofir et al. 2025
+Kepler-281 c,Kepler-281,mass,69.6183,Ofir et al. 2025
+Kepler-281 d,Kepler-281,mass,654.0,Ofir et al. 2025
+Kepler-287 b,Kepler-287,mass,83.0,Ofir et al. 2025
+Kepler-287 c,Kepler-287,mass,66.0,Ofir et al. 2025
+Kepler-297 b,Kepler-297,mass,48.5,Hadden et al. 2014
+Kepler-297 c,Kepler-297,mass,42.1,Hadden et al. 2014
+Kepler-31 b,Kepler-31,mass,36.7418,Ofir et al. 2025
+Kepler-310 d,Kepler-310,mass,7.0,Hadden & Lithwick 2017
+Kepler-317 b,Kepler-317,mass,109.8,Hadden et al. 2014
+Kepler-32 d,Kepler-32,mass,39.9089,Ofir et al. 2025
+Kepler-32 e,Kepler-32,mass,4.08181,Ofir et al. 2025
+Kepler-32 f,Kepler-32,mass,969.228,Ofir et al. 2025
+Kepler-324 b,Kepler-324,mass,2414.4,Ofir et al. 2025
+Kepler-324 c,Kepler-324,mass,6.2,Ofir et al. 2025
+Kepler-324 e,Kepler-324,mass,235.014,Ofir et al. 2025
+Kepler-326 b,Kepler-326,mass,44.6,Hadden et al. 2014
+Kepler-326 c,Kepler-326,mass,17.4,Hadden et al. 2014
+Kepler-326 d,Kepler-326,mass,6.9,Hadden et al. 2014
+Kepler-327 c,Kepler-327,mass,20.3,Hadden et al. 2014
+Kepler-33 c,Kepler-33,mass,0.39,Hadden & Lithwick 2016
+Kepler-33 d,Kepler-33,mass,3.91,Hadden & Lithwick 2016
+Kepler-33 e,Kepler-33,mass,5.57,Hadden & Lithwick 2016
+Kepler-33 f,Kepler-33,mass,9.6,Hadden & Lithwick 2017
+Kepler-333 b,Kepler-333,mass,28.2,Hadden et al. 2014
+Kepler-338 b,Kepler-338,mass,30.6,Hadden et al. 2014
+Kepler-339 c,Kepler-339,mass,7.3,Hadden et al. 2014
+Kepler-339 d,Kepler-339,mass,14.7,Hadden et al. 2014
+Kepler-345 b,Kepler-345,mass,0.48,Ofir et al. 2025
+Kepler-345 c,Kepler-345,mass,2.2,Hadden & Lithwick 2017
+Kepler-349 b,Kepler-349,mass,94.5,Hadden et al. 2014
+Kepler-350 b,Kepler-350,mass,16.9,Ofir et al. 2025
+Kepler-351 b,Kepler-351,mass,4.8,Hadden et al. 2014
+Kepler-351 c,Kepler-351,mass,11.1,Hadden et al. 2014
+Kepler-359 c,Kepler-359,mass,2.9,Hadden & Lithwick 2017
+Kepler-359 d,Kepler-359,mass,2.7,Hadden & Lithwick 2017
+Kepler-363 c,Kepler-363,mass,66.4,Hadden et al. 2014
+Kepler-37 e,Kepler-37,mass,8.1,Weiss et al. 2024
+Kepler-385 b,Kepler-385,mass,12.8,Hadden et al. 2014
+Kepler-385 c,Kepler-385,mass,13.2,Hadden et al. 2014
+Kepler-42 b,Kepler-42,mass,0.705944,Ofir et al. 2025
+Kepler-42 c,Kepler-42,mass,60.337,Ofir et al. 2025
+Kepler-42 d,Kepler-42,mass,0.357785,Ofir et al. 2025
+Kepler-444 d,Kepler-444,mass,0.2,Hadden & Lithwick 2017
+Kepler-444 e,Kepler-444,mass,0.1,Hadden & Lithwick 2017
+Kepler-450 b,Kepler-450,mass,19.4,Yoffe et al. 2021
+Kepler-450 c,Kepler-450,mass,12.5,Yoffe et al. 2021
+Kepler-450 d,Kepler-450,mass,17.6,Yoffe et al. 2021
+Kepler-49 d,Kepler-49,mass,235.982,Ofir et al. 2025
+Kepler-49 e,Kepler-49,mass,1.03815,Ofir et al. 2025
+Kepler-507 b,Kepler-507,mass,5.69692195,Weiss et al. 2024
+Kepler-52 d,Kepler-52,mass,88.8775,Ofir et al. 2025
+Kepler-53 d,Kepler-53,mass,166.503,Ofir et al. 2025
+Kepler-54 b,Kepler-54,mass,0.98,Ofir et al. 2025
+Kepler-54 c,Kepler-54,mass,0.7,Ofir et al. 2025
+Kepler-54 d,Kepler-54,mass,12.0946,Ofir et al. 2025
+Kepler-549 b,Kepler-549,mass,11.0,Hadden & Lithwick 2017
+Kepler-55 b,Kepler-55,mass,43.0,Hadden et al. 2014
+Kepler-55 c,Kepler-55,mass,69.8,Hadden et al. 2014
+Kepler-58 d,Kepler-58,mass,245.343,Ofir et al. 2025
+Kepler-58 e,Kepler-58,mass,597.796,Ofir et al. 2025
+Kepler-59 b,Kepler-59,mass,4.1,Ofir et al. 2025
+Kepler-59 c,Kepler-59,mass,3.81,Ofir et al. 2025
+Kepler-643 b,Kepler-643,mass,321.0083,Grunblatt et al. 2018
+Kepler-65 b,Kepler-65,mass,2.4,Mills et al. 2019
+Kepler-65 c,Kepler-65,mass,5.4,Mills et al. 2019
+Kepler-65 d,Kepler-65,mass,4.14,Mills et al. 2019
+Kepler-725 b,Kepler-725,mass,666.95412,Lammers & Winn 2026
+Kepler-80 f,Kepler-80,mass,12651.5,Ofir et al. 2025
+Kepler-80 g,Kepler-80,mass,0.065,MacDonald et al. 2021
+Kepler-81 b,Kepler-81,mass,17.2,Hadden et al. 2014
+Kepler-81 c,Kepler-81,mass,4.3,Hadden et al. 2014
+Kepler-82 d,Kepler-82,mass,885.098,Ofir et al. 2025
+Kepler-82 e,Kepler-82,mass,254.02,Ofir et al. 2025
+Kepler-83 b,Kepler-83,mass,2.94,Ofir et al. 2025
+Kepler-83 c,Kepler-83,mass,2.03,Ofir et al. 2025
+Kepler-83 d,Kepler-83,mass,4.1,Ofir et al. 2025
+Kepler-84 b,Kepler-84,mass,40.0,Hadden et al. 2014
+Kepler-84 c,Kepler-84,mass,20.2,Hadden et al. 2014
+Kepler-85 d,Kepler-85,mass,8.69679,Ofir et al. 2025
+Kepler-85 e,Kepler-85,mass,0.6,Hadden & Lithwick 2017
+Kepler-9 d,Kepler-9,mass,8.41466053,Weiss et al. 2024
+Kepler-92 d,Kepler-92,mass,11.8666806,Weiss et al. 2024
+LHS 1678 b,LHS 1678,mass,0.35,Silverstein et al. 2022
+LHS 1678 c,LHS 1678,mass,1.4,Silverstein et al. 2022
+MASCARA-1 b,MASCARA-1,mass,1175.971,Talens et al. 2017
+NGTS-10 b,NGTS-10,mass,687.14846,McCormac et al. 2020
+OGLE-TR-111 b,OGLE-TR-111,mass,174.799,Torres et al. 2008
+TOI-1174 b,TOI-1174,mass,32.0,Polanski et al. 2024
+TOI-1180 b,TOI-1180,mass,10.0,Polanski et al. 2024
+TOI-1184 b,TOI-1184,mass,6.8,Polanski et al. 2024
+TOI-1244 b,TOI-1244,mass,6.6,Polanski et al. 2024
+TOI-1467 b,TOI-1467,mass,9.0,Polanski et al. 2024
+TOI-1691 b,TOI-1691,mass,14.6,Polanski et al. 2024
+TOI-1723 b,TOI-1723,mass,10.4,Polanski et al. 2024
+TOI-1758 b,TOI-1758,mass,6.9,Polanski et al. 2024
+TOI-1798.01,TOI-1798,mass,6.5,Polanski et al. 2024
+TOI-1798.02,TOI-1798,mass,5.6,Polanski et al. 2024
+TOI-1799 b,TOI-1799,mass,4.0,Polanski et al. 2024
+TOI-2285 b,TOI-2285,mass,19.5,Fukui et al. 2022
+TOI-4562 b,TOI-4562,mass,732.0,Heitzmann et al. 2023
+TOI-942 b,TOI-942,mass,826.358,Zhou et al. 2021
+TOI-942 c,TOI-942,mass,37.0,Carleo et al. 2021
+WASP-107 c,WASP-107,mass,111.23994245,Wu et al. 2026
+WASP-108 b,WASP-108,mass,283.50293904,Bohn et al. 2020
+WASP-12 b,WASP-12,mass,467.2101,Collins et al. 2017
+WASP-120 b,WASP-120,mass,1541.4755,Turner et al. 2016
+WASP-123 b,WASP-123,mass,285.72917,Turner et al. 2016
+WASP-136 b,WASP-136,mass,479.92089457,Knudstrup et al. 2024
+WASP-140 b,WASP-140,mass,775.5052,Hellier et al. 2017
+WASP-157 b,WASP-157,mass,182.43442,Močnik et al. 2016
+WASP-20 b,WASP-20,mass,98.841,Anderson et al. 2015
+1RXS J160929.1-210524 b,1RXS J160929.1-210524,radius,18.647,Lafreniere et al. 2008
+2MASS J01225093-2439505 b,2MASS J01225093-2439505,radius,11.209,Hinkley et al. 2015
+CoRoT-20 b,CoRoT-20,radius,9.41556,Bonomo et al. 2017
+DH Tau b,DH Tau,radius,30.2643,Zhou et al. 2014
+GJ 504 b,GJ 504,radius,12.10569916,Mâlin et al. 2025
+GSC 06214-00210 b,GSC 06214-00210,radius,20.1762,Zhou et al. 2014
+HAT-P-11 b,HAT-P-11,radius,4.36,Yee et al. 2018
+HAT-P-2 b,HAT-P-2,radius,10.659759,Loeillet et al. 2008
+HD 110113 c,HD 110113,radius,2.11384817,ExoFOP
+HD 158259 b,HD 158259,radius,1.28228,ExoFOP
+HD 206893 b,HD 206893,radius,14.01122587,Hinkley et al. 2023
+HD 206893 c,HD 206893,radius,16.36511182,Hinkley et al. 2023
+HD 63454 b,HD 63454,radius,12.31,Kane et al. 2011
+HR 2562 b,HR 2562,radius,12.44199,Konopacky et al. 2016
+KOI-351 g,KOI-351,radius,7.718,Weiss et al. 2024
+KOI-351 h,KOI-351,radius,11.252,Weiss et al. 2024
+Kepler-1656 b,Kepler-1656,radius,4.574,Fulton & Petigura 2018
+Kepler-279 e,Kepler-279,radius,4.13,Q1-Q17 DR25 KOI Table
+Kepler-289 e,Kepler-289,radius,2.94,Q1-Q17 DR25 KOI Table
+Kepler-37 e,Kepler-37,radius,0.37,Q1-Q8 KOI Table
+Kepler-415 c,Kepler-415,radius,2.01,Q1-Q17 DR25 KOI Table
+Kepler-416 c,Kepler-416,radius,2.352,Fulton & Petigura 2018
+Kepler-417 c,Kepler-417,radius,2.69,Morton et al. 2016
+TOI-1136 b,TOI-1136,radius,1.9,Polanski et al. 2024
+TOI-1136 c,TOI-1136,radius,2.879,Dai et al. 2023
+TOI-1136 d,TOI-1136,radius,4.627,Dai et al. 2023
+TOI-1136 e,TOI-1136,radius,2.639,Dai et al. 2023
+TOI-1136 f,TOI-1136,radius,3.73591482,Polanski et al. 2024
+TOI-1136 g,TOI-1136,radius,2.53,Polanski et al. 2024
+TOI-4562 b,TOI-4562,radius,12.53,Heitzmann et al. 2023
+TOI-4596 b,TOI-4596,radius,2.68492,ExoFOP
+WASP-126 b,WASP-126,radius,10.51358773,ExoFOP
+WASP-77 A b,WASP-77 A,radius,13.56,Maxted et al. 2013
+WISPIT 2 b,WISPIT 2,radius,17.93436912,Close et al. 2025
+XO-2 N b,XO-2 N,radius,11.130537,Crouzet et al. 2012
+bet Pic b,bet Pic,radius,18.49485,Currie et al. 2013

@@ -1,0 +1,66 @@
+column,group,meaning,unit,source,note,empty_rows,values_in_snapshot
+pl_name,Identity and membership,Planet Name,,archive (ps),Unique in this table: one row per planet.,0,6473 different values
+hostname,Identity and membership,Host Name,,archive (ps),Star A and star B of a binary have different host names.,0,4865 different values
+sy_pnum,Identity and membership,Number of Planets,,archive (ps),"Counts the planets of the WHOLE stellar system, so it can include planets of a companion star (see 05_audit_membership.py).",0,1 to 8
+sy_snum,Identity and membership,Number of Stars,,archive (ps),,0,1 (5894); 2 (504); 3 (74); 4 (1)
+cb_flag,Identity and membership,Circumbinary Flag,,archive (ps),1 = the planet orbits both stars of a binary (circumbinary).,0,0 (6420); 1 (53)
+pl_controv_flag,Identity and membership,Controversial Flag,,archive (ps),1 = the planet's existence is disputed. These planets are kept in the table but left out of the primary analysis.,0,0 (6415); 1 (58)
+soltype,Identity and membership,Solution Type,,archive (ps),Where the default parameter set comes from. 'Published Confirmed' is a paper; the 'Project Candidate' values come from a mission pipeline. The planet itself is confirmed either way.,0,Published Confirmed (6400); Kepler Project Candidate (q1_q17_dr25_koi) (69); TESS Project Candidate (4)
+discoverymethod,Discovery and detections,Discovery Method,,archive (ps),,0,Transit (4800); Radial Velocity (1204); Microlensing (296); Imaging (99); Transit Timing Variations (29); Eclipse Timing Variations (17); Orbital Brightness Modulation (9); Astrometry (8); Pulsar Timing (8); Pulsation Timing Variations (2); Disk Kinematics (1)
+disc_year,Discovery and detections,Discovery Year,,archive (ps),,0,1992 to 2026
+disc_facility,Discovery and detections,Discovery Facility,,archive (ps),,0,73 different values
+tran_flag,Discovery and detections,Detected by Transits,,archive (ps),1 = the planet is seen to transit. Only then can its radius be measured.,0,1 (4830); 0 (1643)
+rv_flag,Discovery and detections,Detected by Radial Velocity Variations,,archive (ps),,0,0 (3925); 1 (2548)
+ttv_flag,Discovery and detections,Data show Transit Timing Variations,,archive (ps),"1 = transit times vary, often because of a neighbouring planet.",0,0 (5975); 1 (498)
+pl_orbper,Period and orbit,Orbital Period [day],day,archive (ps),,372,0.09071 to 8.04e+06
+pl_orbpererr1,Period and orbit,Orbital Period Upper Unc. [day],day,archive (ps),,870,0 to 3.65e+06
+pl_orbpererr2,Period and orbit,Orbital Period Lower Unc. [day],day,archive (ps),Lower errors are stored as negative numbers (for example -0.02).,870,-4e+06 to 0
+pl_orbperlim,Period and orbit,Orbital Period Limit Flag,,archive (ps),"0 = measurement, 1 = upper limit, -1 = lower limit. The same code is used by every *lim column.",372,0.0 (6095); -1.0 (6)
+pl_orbsmax,Period and orbit,Orbit Semi-Major Axis [au],au,archive (ps),"For microlensing planets this is the separation seen on the sky (projected), not the orbit size.",2495,0.0044 to 1.9e+04
+pl_orbsmaxerr1,Period and orbit,Orbit Semi-Major Axis Upper Unc. [au],au,archive (ps),,3353,0 to 200
+pl_orbsmaxerr2,Period and orbit,Orbit Semi-Major Axis Lower Unc. [au],au,archive (ps),,3353,-200 to 0
+pl_orbsmaxlim,Period and orbit,Orbit Semi-Major Axis Limit Flag,,archive (ps),,2494,0.0 (3975); -1.0 (4)
+pl_orbeccen,Period and orbit,Eccentricity,,archive (ps),0 with no error bars usually means the fit held the orbit circular.,3683,0 to 0.95
+pl_orbeccenerr1,Period and orbit,Eccentricity Upper Unc.,,archive (ps),,4650,0 to 0.5
+pl_orbeccenerr2,Period and orbit,Eccentricity Lower Unc.,,archive (ps),,4650,-0.703 to 0
+pl_orbeccenlim,Period and orbit,Eccentricity Limit Flag,,archive (ps),,3683,0.0 (2513); 1.0 (266); -1.0 (11)
+pl_orbincl,Period and orbit,Inclination [deg],deg,archive (ps),,4356,0.3704 to 176.1
+pl_rade,Planet size and mass,Planet Radius [Earth Radius],Rearth,archive (ps),"For a planet that does not transit, a value here comes from a model.",1632,0.3098 to 87.21
+pl_radeerr1,Planet size and mass,Planet Radius Upper Unc. [Earth Radius],Rearth,archive (ps),,2013,0 to 68.91
+pl_radeerr2,Planet size and mass,Planet Radius Lower Unc. [Earth Radius],Rearth,archive (ps),,2013,-32.51 to 0
+pl_radelim,Planet size and mass,Planet Radius Limit Flag,,archive (ps),,1632,0.0 (4836); -1.0 (5)
+pl_bmasse,Planet size and mass,Planet Mass or Mass*sin(i) [Earth Mass],Mearth,archive (ps),Either the true mass or the minimum mass M*sin(i); pl_bmassprov says which.,3265,0.02 to 9535
+pl_bmasseerr1,Planet size and mass,Planet Mass or Mass*sin(i) [Earth Mass] Upper Unc.,Mearth,archive (ps),,3466,0 to 1.265e+04
+pl_bmasseerr2,Planet size and mass,Planet Mass or Mass*sin(i) [Earth Mass] Lower Unc.,Mearth,archive (ps),,3466,-6039 to 0
+pl_bmasselim,Planet size and mass,Planet Mass or Mass*sin(i) [Earth Mass] Limit Flag,,archive (ps),,3265,0.0 (3044); 1.0 (153); -1.0 (11)
+pl_bmassprov,Planet size and mass,Planet Mass or Mass*sin(i) Provenance,,archive (ps),'Mass' = true mass; 'Msin(i)/sin(i)' = minimum mass corrected with a known inclination (a true mass); 'Msini' = minimum mass only.,3265,Mass (2216); Msini (982); Msin(i)/sin(i) (10)
+pl_dens,Planet size and mass,Planet Density [g/cm**3],g/cm**3,archive (ps),Kept for reference; not used in the classification.,5194,0.03 to 2000
+st_mass,Host properties,Stellar Mass [Solar mass],Msun,archive (ps),"Can differ between planet rows of the same host, because rows quote different papers. Use st_mass_host for calculations.",883,0.0094 to 9.1
+st_masserr1,Host properties,Stellar Mass Upper Unc. [Solar mass],Msun,archive (ps),,1150,0.0002 to 4.21
+st_masserr2,Host properties,Stellar Mass Lower Unc. [Solar mass],Msun,archive (ps),,1151,-4.21 to -0.0002
+st_rad,Host properties,Stellar Radius [Solar Radius],Rsun,archive (ps),,849,0.0123 to 88.47
+st_teff,Host properties,Stellar Effective Temperature [K],K,archive (ps),,782,415 to 4e+04
+st_logg,Host properties,Stellar Surface Gravity [log(cm/s**2)],log(cm/s**2),archive (ps),,1146,0.541 to 8.07
+st_met,Host properties,Stellar Metallicity [dex],dex,archive (ps),,2021,-1 to 0.79
+st_metratio,Host properties,Stellar Metallicity Ratio,,archive (ps),Says whether st_met is [Fe/H] or [M/H].,2032,[Fe/H] (4254); [M/H] (172); [m/H] (15)
+st_age,Host properties,Stellar Age [Gyr],Gyr,archive (ps),,3395,0.001 to 14.9
+pl_refname,Sources and updates,Planetary Parameter Reference,,archive (ps),HTML link removed; only the citation text is kept.,0,1336 different values
+st_refname,Sources and updates,Stellar Parameter Reference,,archive (ps),HTML link removed; only the citation text is kept.,12,1320 different values
+rowupdate,Sources and updates,Date of Last Update,,archive (ps),,1,442 different values
+system_id,Added by us,Which system the planet belongs to,,derived: = hostname (one host star = one system),,0,4865 different values
+orbit_center,Added by us,What the planet orbits: 'star' or 'binary' (both stars),,derived: from cb_flag,,0,star (6420); binary (53)
+period_status,Added by us,Can the period be used? measured / upper_limit / lower_limit / missing,,"derived: classify_utils.measurement_status(pl_orbper, pl_orbperlim)",,0,measured (6095); missing (372); lower_limit (6)
+sma_status,Added by us,"Same, for the reported semi-major axis",,"derived: classify_utils.measurement_status(pl_orbsmax, pl_orbsmaxlim)",,0,measured (3974); missing (2495); lower_limit (4)
+radius_status,Added by us,"Same, for the radius, plus 'model_estimate' for a radius of a planet that does not transit",,"derived: classify_utils.radius_status(pl_rade, pl_radelim, tran_flag)",,0,measured (4801); missing (1632); model_estimate (35); lower_limit (5)
+ecc_status,Added by us,"Same, for the eccentricity, plus 'fixed_at_zero' for e = 0 without error bars",,"derived: classify_utils.eccentricity_status(pl_orbeccen, pl_orbeccenlim, errors)",,0,missing (3683); measured (1822); fixed_at_zero (691); upper_limit (266); lower_limit (11)
+mass_kind,Added by us,true_mass / minimum_mass / upper_limit / lower_limit / missing,,"derived: classify_utils.mass_kind(status of pl_bmasse, pl_bmassprov)",,0,missing (3265); true_mass (2065); minimum_mass (979); upper_limit (153); lower_limit (11)
+period_error_missing,Added by us,True when a measured period has no error bar on one side,,derived: pl_orbpererr1 or pl_orbpererr2 empty,,0,False (5979); True (494)
+radius_error_missing,Added by us,True when a measured radius has no error bar on one side,,derived: pl_radeerr1 or pl_radeerr2 empty,,0,False (6099); True (374)
+mass_error_missing,Added by us,True when a measured mass has no error bar on one side,,derived: pl_bmasseerr1 or pl_bmasseerr2 empty,,0,False (6427); True (46)
+st_mass_host,Added by us,"One stellar mass for the whole host, used for derived distances",Msun,"derived: classify_utils.host_stellar_mass: most quoted st_mass, ties -> latest row",,752,0.0094 to 9.1
+a_au,Added by us,Distance from the star used on the plots,au,"derived: pl_orbsmax if reported, else Kepler's law from pl_orbper and st_mass_host",,183,0.003857 to 1.9e+04
+a_source,Added by us,Where a_au comes from: reported / projected (microlensing) / derived / missing,,derived: data_utils.semi_major_axis,,0,reported (3686); derived (2316); projected (288); missing (183)
+radius_sigma_to_boundary,Added by us,How many error bars the radius lies from the S/L boundary (2 Earth radii),error bars,derived: classify_utils.sigma_to_boundary; empty without errors,,2047,0 to 2103
+mass_sigma_to_boundary,Added by us,How many error bars the mass lies from the S/L boundary (10 Earth masses),error bars,derived: classify_utils.sigma_to_boundary; empty without errors,,3479,0 to 6259
+in_primary,Added by us,True if the planet is in the primary analysis,,derived: False for controversial planets (config: membership),,0,True (6415); False (58)
+exclusion_reason,Added by us,Why a planet is left out; empty if it is in,,derived: data_utils.mark_exclusions,,6415,controversial (pl_controv_flag = 1) (58)

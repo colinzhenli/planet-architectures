@@ -1,0 +1,18 @@
+# Solar System reference (guideline section 5.3).
+#
+# Values copied as printed from NASA JPL Solar System Dynamics on 2026-11-23:
+#   radius, mass, period : https://ssd.jpl.nasa.gov/planets/phys_par.html   ("Planetary Physical Parameters")
+#   semi-major axis      : https://ssd.jpl.nasa.gov/planets/approx_pos.html (Table 1, elements valid 1800 AD - 2050 AD;
+#                          the Earth value is the Earth-Moon barycentre row "EM Bary")
+#
+# Units: a_au in astronomical units; period_years in years; radii in km; mass in 10^24 kg.
+# scripts/04_solar_system.py converts these to days, Earth radii and Earth masses.
+name,a_au,period_years,equatorial_radius_km,mean_radius_km,mass_1e24_kg
+Mercury,0.38709927,0.2408467,2440.53,2439.4,0.330103
+Venus,0.72333566,0.61519726,6051.8,6051.8,4.86731
+Earth,1.00000261,1.0000174,6378.1366,6371.0084,5.97217
+Mars,1.52371034,1.8808476,3396.19,3389.50,0.641691
+Jupiter,5.20288700,11.862615,71492,69911,1898.125
+Saturn,9.53667594,29.447498,60268,58232,568.317
+Uranus,19.18916464,84.016846,25559,25362,86.8099
+Neptune,30.06992276,164.79132,24764,24622,102.4092

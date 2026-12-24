@@ -1,0 +1,6 @@
+discoverymethod,planets,period,radius,true_mass,minimum_mass,eccentricity
+Transit,4793,0.999,0.994,0.291,0.001,0.149
+Radial Velocity,1171,0.994,0.022,0.19,0.794,0.858
+Microlensing,296,0.037,0.0,1.0,0.0,0.007
+Imaging,95,0.242,0.0,0.968,0.0,0.221
+Other,60,0.95,0.067,0.717,0.2,0.683
