@@ -2,7 +2,7 @@
 
 We sort the planets around each star from the inside out, call each one small (S) or larger (L), and give the whole system a class from that order. The Solar System, with four small planets inside four larger ones, is the reference. The project follows Dr Jiang's research guideline and uses one frozen copy of the NASA Exoplanet Archive.
 
-These files read best on github.com (after the GitHub step below), or in VS Code with Cmd+Shift+V. Double-clicking them on a Mac shows plain text.
+These files read best on GitHub, at [github.com/colinzhenli/planet-architectures](https://github.com/colinzhenli/planet-architectures), or in VS Code with Cmd+Shift+V. Double-clicking them on a Mac shows plain text. To get the whole project onto your computer, follow [Working together on GitHub](#working-together-on-github) first.
 
 ## What is in this folder
 
@@ -52,20 +52,16 @@ Git saves every version of the code, and GitHub keeps a shared copy online, so w
 4. Install GitHub's command-line tool `gh`: on [this page](https://github.com/cli/cli/releases/latest), download the file ending in `_macOS_universal.pkg` and double-click it. If the Mac says it cannot verify the file, click **Done**, open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
 5. Sign in: run `gh auth login` and press Enter to accept the first answer to every question. It shows a one-time code like `ABCD-1234`: select it and press Cmd+C, press Enter, paste the code into the page that opens in your browser, click **Continue**, then the green **Authorize** button.
 
-**Once, to put this project on GitHub**
+**Once, to get the project**
 
-6. Go to this project folder (`cd `, drag the folder that holds this README onto the window, Enter), then run:
+6. The project lives at [github.com/colinzhenli/planet-architectures](https://github.com/colinzhenli/planet-architectures). To copy it to your computer, go to the folder where you keep your work (for example `cd ~/Documents`) and run:
    ```
-   git init -b main
-   git add .
-   git commit -m "First version"
-   gh repo create planet-architectures --private --source=. --remote=origin --push
-   gh api --method PUT "repos/{owner}/{repo}/collaborators/colinzhenli"
+   git clone https://github.com/colinzhenli/planet-architectures.git
    ```
-   The last line invites `colinzhenli` to work on the project with you; it prints a block of text, which is normal.
-7. To check, run `gh repo view --web`, click **Settings**, then **Collaborators** on the left (GitHub may ask for your password first). `colinzhenli` is listed as a pending invite until it is accepted.
+   This makes a folder called `planet-architectures` with everything in it. If you unzipped an earlier copy of the project, use this new folder from now on, and set up `.venv` again inside its `code` folder (see [Run the code](#run-the-code)).
+7. Anyone can read the project, but only people I have invited can change it. Send me your GitHub username. GitHub then emails you an invitation; open it and click **Accept invitation**. After that, `git push` works for you.
 
-   ![The Settings tab of a repository](doc/images/github_1_settings_tab.png)
+The project is public: anyone on the internet can read every file and every commit message. Keep passwords, private messages and anything personal out of it.
 
 **Every time you work on the code**
 
@@ -84,5 +80,3 @@ Stuck? Write the problem in [doc/work_log.md](doc/work_log.md) and push it. The 
 An AI assistant starts every conversation knowing nothing about this project. The [`context/`](context/README.md) folder fixes that. Claude Code reads `CLAUDE.md` by itself when you start it in this project folder, and that file sends it to `context/`. With any other assistant, give it `context/project_brief.md` and `context/current_state.md` before your question.
 
 When you finish working, ask the assistant to "update the shared context", then save to GitHub as above. That is how my assistant and yours stay on the same page.
-
-<sub>Screenshot: GitHub Docs (CC BY 4.0).</sub>

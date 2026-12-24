@@ -41,4 +41,4 @@ If anything changed or was learned, update the shared context so that the next c
 
 Then tell the person which files changed. Save to GitHub (`git add`, `git commit`, `git push`) only when they ask you to.
 
-Keep this folder to this project. Do not write passwords, keys, private messages or anything about other work into the repository.
+The repository is public on GitHub: anyone can read every file and every commit message. Keep it to this project, and never write passwords, keys, private messages, personal details or anything about other work into it.

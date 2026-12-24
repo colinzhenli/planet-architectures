@@ -26,7 +26,7 @@ The last word this page has, from 18 December 2026, is that the first meeting ha
 - **Dr Jiang:** the main research question first. The other open questions are listed in [doc/project_notes.md](../doc/project_notes.md).
 - **From Dr Jiang, through Avery:** the two example plots and his "Exoplanet Classification Review", both mentioned in the guideline. As of 23 November 2026 we did not have them.
 - **Avery:** a first run on his Mac. The package was tested on Linux only (Python 3.9 with pandas 2.3, and Python 3.11 with pandas 3.1, same tables both times). If anything fails, the error goes in [doc/work_log.md](../doc/work_log.md).
-- **Avery:** the GitHub repository, with `colinzhenli` invited (steps in the README).
+- **Avery:** copy the project from GitHub (`git clone`, steps in the README) and send Zhen his GitHub username, so that Zhen can invite him and his `git push` works.
 
 ## Next steps
 
@@ -38,6 +38,7 @@ The last word this page has, from 18 December 2026, is that the first meeting ha
 
 Newest first. One or two lines each, written by whoever finishes a piece of work: the date, who, what changed, and what is unfinished. Avery's own diary and his questions stay in [doc/work_log.md](../doc/work_log.md).
 
+- **2026-12-24, Zhen's assistant.** The project is now on GitHub at `colinzhenli/planet-architectures`, a public repository, and the README explains how to clone it. Avery is not invited yet, so he can read but not push.
 - **2026-12-24, Zhen's assistant.** Added this `context/` folder and `CLAUDE.md`. No code, data or results changed.
 - **2026-12-23, Zhen's assistant.** Made the code give the same tables on a Mac and on Linux (see [memory/same_results_on_every_computer.md](memory/same_results_on_every_computer.md)). Added `doc/project_notes.md` and `doc/work_log.md`.
 - **2026-12-19, Zhen's assistant.** First version of the package: code steps 01 to 11, three task documents, slides for the first meeting.

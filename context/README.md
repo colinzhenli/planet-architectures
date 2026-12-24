@@ -2,7 +2,7 @@
 
 This folder is the project's shared memory. Avery and Zhen both use AI assistants, and an assistant starts every conversation knowing nothing about the project. The files here tell it, and any new person, what the project is, where it stands today, and what we have agreed. Because the folder is part of the repository, everyone who pulls the repository has the same picture.
 
-It holds only this project. Nothing from anyone's other work or accounts belongs here.
+It holds only this project, and the repository is public, so anyone can read it. Nothing private, and nothing from anyone's other work or accounts, belongs here.
 
 ## What is here
 
