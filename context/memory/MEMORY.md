@@ -8,9 +8,11 @@ One note is one file about one thing. This page is the list; add a line here for
 
 - [Who does what](who_does_what.md): Avery is the author; Zhen and the assistants help; Dr Jiang knows, and has allowed AI tools.
 - [How we work together](how_we_work_together.md): learning from complete worked examples; presenting matters most.
-- [Writing and figure style](writing_and_figure_style.md): plain English, short documents organised by research question, one look for all figures.
+- [Writing and figure style](writing_and_figure_style.md): plain English, short documents organised by research question, one look for all figures, and labels that say what a percentage counts.
 - [Same results on every computer](same_results_on_every_computer.md): what keeps the tables identical on a Mac and on Linux.
 - [Zhen's working folder](zhens_working_copy.md): things are drafted and tested there first; this repository is the main copy.
+- [The web page](the_web_page.md): what Zhen asked of it, and how to keep it in step with the tables.
+- [Check before saying "nobody has done this"](check_before_saying_nobody_did_it.md): a claim of ours that was too strong, and what to do before writing the next one.
 
 ## Writing a note
 

@@ -14,6 +14,28 @@ The choices made so far, the questions still open, and the working rules. When a
 | Planets are ordered by orbital period. A planet without a period makes its system U. | The guideline asks for this order, and most planets have a measured period. |
 | 58 disputed planets are set aside but kept on file. | The archive itself marks their existence as uncertain. |
 | Only the 24 pilot systems are classified for now. | Dr Jiang wants the main question agreed first. |
+| Descriptors (hot giant, compact, large gap, high eccentricity and the spacing numbers) are extra notes; they never change a class. Their four limits are in the settings file: 10 days, 100 days, a period ratio of 5, an eccentricity of 0.2. | The guideline (sections 4.3 and 5.1) asks for them next to the class, not as new classes. |
+| The Hill spacing of two neighbours is left empty when a distance is only the separation seen on the sky (planets found by microlensing). | That separation is not the size of the orbit, so the spacing would not mean what it says. |
+| The web page shows a class only for the 24 pilot systems. Every system still gets its data, its drawing and the planet tags (T, V, N, G). | The full catalogue is locked. A tag describes one planet; it is not a system class. |
+| The guideline's requirements are written in our own words, on the page and in the documents. | The guideline is Dr Jiang's unpublished document, and this repository is public. |
+
+## The main question: where the discussion stands
+
+*Written on 28 December 2026 by Zhen's assistant. Nothing here is decided: Zhen has not confirmed a candidate, and Dr Jiang has not seen them.*
+
+The guideline does not state the main question. It asks the student to propose one (section 2), with its outcome measure, what it is compared with, the control variables, and the result that would weaken the idea. The guideline's own example, whether the inner planets predict an outer giant, lacks data (see [Task 1](task1_literature_and_question.md)).
+
+Two candidates are on the table. Both are set out in full on the Report page of the web page (`site/report.html`, box "The main question").
+
+- **A. The hindcast.** Classify each system from the planets known when it first had two. After the planets found later are added, is the class still the same? Compared with a random baseline (the later planets shuffled between systems found by the same method) and with Mishra-style and Howe-style labels on the same systems. Counted so far: 93 of the 700 radius-sample systems gained 124 planets after their second one; the mass samples have only 27 and 28 such systems, so this is a radius-branch test. The closest earlier work we know is Turtelboom et al. (arXiv:2409.03852).
+- **B. Do the two classifications match?** On systems where every planet has a radius and a true mass (112 systems, 30 with three or more planets), does the radius class equal the mass class? Compared with the agreement expected if every mass simply followed from its radius through the average mass-radius relation.
+
+What was said about them:
+
+- **Radius versus mass by itself is too easy a question.** Larger planets are usually heavier, so the two classes must agree often. Candidate B only says something if it carries the baseline above.
+- **Part of it is already published.** Mishra et al. (2023a, section 5.1) computed their measures with radii as well as masses, for simulated systems, and found the two closely related (r = 0.89). Related: Otegi et al. (2022); Heron, Wang & Petrovich (2026, arXiv:2611.23217). What is left for us is narrower: fixed boundaries, observed systems, class against class.
+- **Task 1 is out of date on this.** It still lists an older pair (simulations, radius versus mass) and says no paper compares radius and mass classes. Rewrite that part before it is shown to Dr Jiang.
+- **Also mentioned.** Do giant planets have more stretched orbits in O systems than in systems with only L planets? 276 systems in the mass samples have every eccentricity fitted, but the two groups were not counted, because the catalogue is locked. Comparing with simulations stays the guideline's fallback; whether the data can be had is not checked.
 
 ## Open questions
 

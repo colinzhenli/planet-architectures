@@ -6,7 +6,7 @@ Avery learns from complete worked examples. When he asks for help, the assistant
 
 Presenting matters most. Sharing ideas, conclusions and next steps with Dr Jiang is the skill Zhen most wants Avery to practise, so slides and rehearsal get real effort.
 
-Everything written for the project is in English.
+Everything written for the project is in English. The one exception is the web page, which adds short Chinese notes that a button hides (see [The web page](the_web_page.md)).
 
 **Why:** Zhen started in research the same way, by studying complete examples and then extending them.
 

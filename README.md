@@ -18,7 +18,7 @@ These files read best on GitHub, at [github.com/colinzhenli/planet-architectures
   - `data/raw/`: the downloaded archive (never edit it). `data/derived/`: tables made by the scripts.
   - `figures/`: all figures. `config/`: every setting, such as the 2 Earth-radius boundary. `tests/`: checks of the rules.
 - **`site/`**: the project web page: the report, a searchable gallery of every planet and system, each system drawn in 2D and 3D, the literature review, a cheat sheet of the rules, background physics and the slides. See [The web page](#the-web-page).
-- **`context/`**: the project's shared memory, written for AI assistants and for anyone new: [what the project is](context/project_brief.md), [where it stands today](context/current_state.md), and [short notes worth remembering](context/memory/MEMORY.md). `CLAUDE.md`, next to this README, tells an assistant to read it first.
+- **`context/`**: the project's shared memory, written for AI assistants and for anyone new: [what the project is](context/project_brief.md), [where it stands today](context/current_state.md), and [short notes worth remembering](context/memory/MEMORY.md). `CLAUDE.md`, next to this README, tells an assistant to read it first (`AGENTS.md` is the same file, for other assistants).
 
 ## Run the code
 

@@ -20,7 +20,7 @@ Three things stay where they already are, so that nothing is written twice:
 
 ## Using it with an AI assistant
 
-Claude Code reads the file `CLAUDE.md` in the top folder by itself when it starts in this project, and that file points here. With any other assistant, give it `project_brief.md` and `current_state.md` first, then ask your question.
+Claude Code reads the file `CLAUDE.md` in the top folder by itself when it starts in this project, and that file points here. `AGENTS.md` is a link to the same file, for assistants that look for that name (OpenAI Codex, for example). With any other assistant, give it `project_brief.md` and `current_state.md` first, then ask your question.
 
 At the end of a working session, ask the assistant to "update the shared context". It should bring `current_state.md` up to date and add a memory note if something new was learned. Then save the change to GitHub as usual, so the other side sees it after `git pull`.
 
