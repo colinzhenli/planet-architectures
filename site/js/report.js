@@ -115,34 +115,9 @@
   req("w34", { id: "r24", where: "§3.2", state: "part",
     ask: ["Decide which planet belongs to which system before using any measurement: group by host and by the body the planets orbit; check other names of the same star and the stars of binaries; give planets around two stars their own identifier; compare our planet count with the archive’s; leave disputed planets out by a written rule but keep their records; do not mix in candidates.",
           "在使用任何测量值之前，先确定每颗行星属于哪个系统：按宿主和绕转中心分组；核对同一颗恒星的别名和双星的各子星；绕双星的行星单独标识；把我们的行星数与档案库的计数对比；有争议的行星按成文规则排除但保留记录；不混入候选体。"],
-    got: ["Ten checks, each drawn below with what it found. All differences from the archive’s own count are explained by binaries; one finding still needs a person: two microlensing hosts with identical sky positions.",
-          "共十项检查，下面逐项列出结果。与档案库计数的差异全部由双星解释；还有一项需要人工查证：两个微引力透镜宿主的天空位置完全相同。"],
-    draw: function (box) {
-      var how = {
-        "planet count vs sy_pnum": ["Does our count of planets per host equal the archive’s?", "我们的行星数与档案库的计数一致吗", "55 Cnc"],
-        "circumbinary planets": ["Which planets orbit two stars?", "哪些行星绕双星运行", "Kepler-16"],
-        "circumbinary host named after one star": ["Is a pair of stars hidden behind the name of one star?", "有没有用一颗星的名字指代一对双星", "TOI-1338 A"],
-        "catalogue IDs": ["Do two host names share one catalogue number (Gaia, TIC, HIP, HD)?", "有没有两个宿主名共用同一个星表编号", null],
-        "planet named after another name of its host": ["Is a planet named after a different name of its star?", "行星名用的是不是恒星的另一个名字", "KOI-351"],
-        "hosts at the same sky position": ["Do two hosts sit at the same place in the sky?", "有没有两个宿主的天空位置相同", "HD 41004 A"],
-        "possible duplicate planets": ["Are two planets of one star really the same planet listed twice?", "同一恒星的两颗行星会不会是重复收录", null],
-        "controversial planets": ["Which planets does the archive mark as disputed?", "档案库标为有争议的行星有哪些", "Kepler-186"],
-        "system loses a controversial member": ["Which systems keep some planets but lose a disputed one?", "哪些系统保留了部分行星、但去掉了有争议的成员", "AU Mic"],
-        "hosts in multiple-star systems": ["Which hosts have a companion star?", "哪些宿主有伴星", "55 Cnc"]
-      };
-      var rows = PA.q('SELECT "check" AS name, COUNT(*) AS n, MIN(result) AS first, MIN(hosts) AS hosts, MIN(planets) AS planets, SUM(result LIKE \'%by hand%\' OR action LIKE \'%by hand%\') AS open FROM membership_audit GROUP BY 1 ORDER BY MIN(rowid)');
-      box.innerHTML = '<div class="checks">' + rows.map(function (r) {
-        var h = how[r.name] || [r.name, "", null];
-        var result = r.n === 1 ? r.first : r.n + " cases listed";
-        if (r.name === "planet count vs sy_pnum") { result = r.n + " pairs of hosts differ; all are the two stars of a binary"; }
-        if (r.name === "planet named after another name of its host") { result = r.hosts + " hosts, " + r.planets + " planets; no effect, because we group by host name"; }
-        if (r.name === "circumbinary host named after one star") { result = r.hosts + " binaries (" + r.planets + " planets) are filed under the name of star A; the orbit-centre column marks them"; }
-        if (r.name === "catalogue IDs") { result = "no shared number in any of the five catalogues"; }
-        if (r.name === "hosts at the same sky position") { result = r.n + " pairs; " + r.open + " still to look up by hand"; }
-        if (r.name === "system loses a controversial member") { result = r.n + " systems; each will be classified with and without the planet"; }
-        return '<div class="check"><span class="ok">' + (r.open ? '<span style="color:#b4530a">open</span>' : "✓") + '</span><div class="q">' + h[0] + PA.zh(h[1]) + "</div><div>" + PA.esc(result.split(" (")[0].slice(0, 150)) +
-          "</div>" + (h[2] ? '<div class="small" style="margin-top:6px">Example: ' + sys(h[2]) + "</div>" : "") + "</div>"; }).join("") + "</div>";
-    } });
+    got: ["Ten checks. Each card below says how the check was done, draws what it looked at, and states what it found. All differences from the archive’s own count are explained by binaries; one finding still needs a person: two microlensing hosts with identical sky positions.",
+          "共十项检查。下面每张卡片说明怎么查的、画出查的对象，并写明结果。与档案库计数的差异全部由双星解释；还有一项需要人工查证：两个微引力透镜宿主的天空位置完全相同。"],
+    draw: function (box) { window.renderChecks(box); } });       // the ten pictures are in checks.js
   req("w34", { id: "r25", where: "§3.4, Appendix B2", state: "done",
     ask: ["Keep errors, limit flags and references, and tell a measurement from everything else: a true mass from a minimum mass, a measured radius from a model value, a fitted eccentricity from one held at zero, a limit from a missing value.",
           "保留误差、限值标记和参考文献，并把“测量值”和其他情况分开：真实质量与最小质量、实测半径与模型值、拟合出的偏心率与固定为 0 的、限值与缺失值。"],

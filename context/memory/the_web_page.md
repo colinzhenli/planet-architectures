@@ -11,6 +11,9 @@ What Zhen asked for, and what follows from it:
 - **Mostly English, with short Chinese notes** on hard terms and sentences, and more Chinese on the Background page. The button at the top right hides them. The documents in `doc/` stay in English only.
 - **Its own look.** It is not a copy of another project's page.
 
+- **A check is shown, not only counted.** Zhen could not follow a check that was one sentence and a number. Each check now says how it was done, draws what it looked at, and states the result. The same holds for a binary: if a check says "the two stars of a binary", the system page must draw the two stars.
+- **A form must explain itself.** In the gallery, a quantity is shown by its plain name first and its column name second, and the button that runs the query is the largest thing on the form.
+
 - **One long page as well.** `site/reading_report.html` ("Read-through") tells the whole project from top to bottom. Zhen asked for it to be on the page because it is the clearest for a first reading. Unlike the other pages it is one finished file with its pictures inside, built in Zhen's working folder; ask Zhen's side to rebuild it when results change.
 
 **Why:** Dr Jiang and Avery read and present from it, and Zhen could not look through the data while it was only CSV files.

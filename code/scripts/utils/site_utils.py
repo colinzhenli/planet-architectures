@@ -10,6 +10,8 @@ column names (pl_name, hostname, pl_orbper, ...). Its tables:
     solar_system  the eight planets, for the reference row of every plot
     membership_audit, sample_audit, provenance_audit
                   the checks of the data (steps 03, 05 and 06), shown in the report
+    catalogue_ids how many hosts carry a number in each star catalogue, and how
+                  many numbers are shared; the report draws one check from it
     columns       what every column means; the page builds its search form from it
     meta          the snapshot, the settings and a few functions the report quotes
 """
@@ -38,6 +40,8 @@ EXTRA_COLUMNS = [
     ("systems", "n_primary", "Counts", "Planets kept for the analysis", "planets"),
     ("systems", "n_controversial", "Counts", "Planets set aside because the archive marks them as disputed", "planets"),
     ("systems", "n_stars", "Host star", "Stars in the stellar system (sy_snum)", "stars"),
+    ("systems", "ra_deg", "Host star", "Position on the sky: right ascension", "degrees"),
+    ("systems", "dec_deg", "Host star", "Position on the sky: declination", "degrees"),
     ("systems", "main_method", "Discovery", "Method that found most of the planets", ""),
     ("systems", "methods", "Discovery", "Every method that found a planet of the system", ""),
     ("systems", "first_year", "Discovery", "Year the first planet was announced", "year"),
@@ -139,7 +143,7 @@ def middle_value(values):
     return float(filled.median())
 
 
-def system_table(planets, coverage, classified_ids):
+def system_table(planets, coverage, classified_ids, positions):
     """Builds one row per system for the gallery.
 
     Counts and ranges use the planets kept for the analysis; n_planets and
@@ -149,11 +153,13 @@ def system_table(planets, coverage, classified_ids):
         planets: planets_clean.csv.
         coverage: systems_coverage.csv (the sample of each system).
         classified_ids: Names of the systems that have a class.
+        positions: ps_default.csv with the columns hostname, ra and dec.
 
     Returns:
         A table with one row per system, sorted by name.
     """
     coverage = coverage.set_index("system_id")
+    sky = positions.groupby("hostname")[["ra", "dec"]].mean()
     rows = []
     for system_id, everyone in planets.groupby("system_id"):
         members = everyone[everyone["in_primary"]]
@@ -166,6 +172,8 @@ def system_table(planets, coverage, classified_ids):
             "n_primary": len(members),
             "n_controversial": len(everyone) - len(members),
             "n_stars": everyone["sy_snum"].max(),
+            "ra_deg": sky.loc[everyone["hostname"].iloc[0], "ra"],
+            "dec_deg": sky.loc[everyone["hostname"].iloc[0], "dec"],
             "main_method": everyone["discoverymethod"].mode().iloc[0],
             "methods": "; ".join(methods),
             "first_year": everyone["disc_year"].min(),
@@ -191,6 +199,35 @@ def system_table(planets, coverage, classified_ids):
         row["is_classified"] = int(system_id in classified_ids)
         rows.append(row)
     return pd.DataFrame(rows).sort_values("system_id").reset_index(drop=True)
+
+
+def catalogue_id_table(raw):
+    """Counts, for each star catalogue, the hosts that carry a number in it.
+
+    One star should have one number per catalogue, and one number should
+    belong to one host name (the check of step 05). The page draws this table.
+
+    Args:
+        raw: ps_default.csv with hostname and the five catalogue columns.
+
+    Returns:
+        One row per catalogue: catalogue, column, hosts_with_id, hosts_without_id,
+        ids_shared_by_two_hosts, hosts_with_two_ids.
+    """
+    names = {"gaia_dr3_id": "Gaia DR3", "gaia_dr2_id": "Gaia DR2", "tic_id": "TESS Input Catalog",
+             "hip_name": "Hipparcos (HIP)", "hd_name": "Henry Draper (HD)"}
+    n_hosts = raw["hostname"].nunique()
+    rows = []
+    for column, catalogue in names.items():
+        known = raw.dropna(subset=[column])
+        ids_per_host = known.groupby("hostname")[column].nunique()
+        hosts_per_id = known.groupby(column)["hostname"].nunique()
+        rows.append({"catalogue": catalogue, "column": column,
+                     "hosts_with_id": len(ids_per_host),
+                     "hosts_without_id": n_hosts - len(ids_per_host),
+                     "ids_shared_by_two_hosts": int((hosts_per_id > 1).sum()),
+                     "hosts_with_two_ids": int((ids_per_host > 1).sum())})
+    return pd.DataFrame(rows)
 
 
 def describe_column(values):

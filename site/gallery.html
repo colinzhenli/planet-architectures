@@ -30,46 +30,73 @@
   </div>
 
   <h2>Ask the database <span class="zh">向数据库提问</span></h2>
-  <div class="card builder">
-    <div class="b-row">
-      <span class="b-label">Search in <span class="zh">查哪张表</span></span>
-      <div id="table-choice" class="seg"></div>
-      <span class="muted small" id="table-hint"></span>
-    </div>
-    <div class="b-row">
-      <span class="b-label">Ready-made questions <span class="zh">现成的问题</span></span>
-      <div id="presets" class="presets"></div>
-    </div>
-    <div class="b-row top">
-      <span class="b-label">Conditions <span class="zh">条件</span></span>
-      <div class="grow">
-        <div id="filters"></div>
-        <button class="btn" id="add-filter">+ Add a condition</button>
-        <span class="muted small">All conditions must hold (AND).</span>
+  <p class="muted">Pick a ready-made question, or build your own in three steps. The form writes one SQL query, shown under it; the result
+    below is what that query returns. The database is a copy in your browser, so nothing you do here can change the data.
+    <span class="zh">可以直接点一个现成的问题，也可以分三步自己拼。表单会生成一条 SQL 语句（显示在表单下方），下面的结果就是这条语句的返回。数据库只是浏览器里的一份副本，怎么操作都不会改动数据。</span></p>
+
+  <div class="card ready">
+    <span class="b-label">Ready-made questions <span class="zh">现成的问题（点一下就运行）</span></span>
+    <div id="presets" class="presets"></div>
+  </div>
+
+  <div class="builder-wrap">
+    <div class="card builder">
+      <div class="step">
+        <span class="step-n">1</span>
+        <div class="grow">
+          <div class="step-t">What do you want a list of? <span class="zh">想列出什么</span></div>
+          <div id="table-choice" class="table-cards"></div>
+        </div>
       </div>
-    </div>
-    <div class="b-row">
-      <span class="b-label">Sort and size <span class="zh">排序与条数</span></span>
-      <label class="f">Sort by <select id="sort-col"></select></label>
-      <label class="f">Order <select id="sort-dir"><option value="ASC">smallest first</option><option value="DESC">largest first</option></select></label>
-      <label class="f">Rows at most <select id="limit"><option>100</option><option selected>500</option><option>2000</option><option>10000</option></select></label>
-    </div>
-    <details class="b-cols">
-      <summary>Columns to show <span class="zh">显示哪些列</span> <span class="muted small" id="cols-count"></span></summary>
-      <div id="cols"></div>
-    </details>
-    <div class="b-row top">
-      <span class="b-label">SQL <span class="zh">生成的查询语句，可直接修改</span></span>
-      <div class="grow">
+      <div class="step">
+        <span class="step-n">2</span>
+        <div class="grow">
+          <div class="step-t">Which ones? Add conditions. <span class="zh">加筛选条件</span></div>
+          <div class="quick"><span class="muted small">One click adds a condition <span class="zh">点一下加一个条件</span>:</span><div id="quick" class="presets"></div></div>
+          <div id="filters"></div>
+          <button class="btn" id="add-filter">+ Add a condition of your own</button>
+          <button class="btn" id="clear-filters">Remove all conditions</button>
+          <span class="muted small">Every condition must hold (AND). <span class="zh">所有条件同时成立</span></span>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-n">3</span>
+        <div class="grow">
+          <div class="step-t">How should the result look? <span class="zh">排序、条数、显示哪些列</span></div>
+          <div class="b-row">
+            <label class="f">Sort by <select id="sort-col"></select></label>
+            <label class="f">Order <select id="sort-dir"><option value="ASC">smallest first</option><option value="DESC">largest first</option></select></label>
+            <label class="f">Rows at most <select id="limit"><option>100</option><option selected>500</option><option>2000</option><option>10000</option></select></label>
+          </div>
+          <details class="b-cols">
+            <summary>Columns to show <span class="zh">显示哪些列</span> <span class="muted small" id="cols-count"></span></summary>
+            <div id="cols"></div>
+          </details>
+        </div>
+      </div>
+      <div class="run-bar">
+        <button class="btn run" id="run">&#9654; Run the query <span class="zh">运行查询</span></button>
+        <span id="run-status" class="run-status"></span>
+        <span class="grow"></span>
+        <button class="btn" id="reset">Start over <span class="zh">重置</span></button>
+      </div>
+      <div class="muted small" style="margin-top:-8px">The result also follows every change of the form by itself; press the button after you edit the SQL by hand. <span class="zh">表单一改，结果自动更新；手改 SQL 之后再按按钮。</span></div>
+      <div class="sqlbox">
+        <div class="step-t">The SQL behind this query <span class="zh">这次查询对应的 SQL 语句，可直接修改</span></div>
         <textarea id="sql" class="sql" spellcheck="false"></textarea>
         <div class="b-actions">
-          <button class="btn primary" id="run">Run</button>
+          <button class="btn" id="copy-sql">Copy the SQL</button>
           <button class="btn" id="from-form">Rebuild from the form</button>
-          <span class="muted small">Tables: <code>planets</code>, <code>systems</code>, <code>classes</code>, <code>solar_system</code>,
-            <code>columns</code> (what every column means), <code>meta</code>. The database is a copy in your browser: nothing you run can change the data.</span>
+          <span class="muted small">The form above only writes this text. You can edit it and press <b>Run the query</b> (or Ctrl/⌘ + Enter). Tables: <code>planets</code>, <code>systems</code>, <code>classes</code>, <code>solar_system</code>,
+            <code>columns</code> (what every column means), <code>meta</code>.</span>
         </div>
       </div>
     </div>
+    <aside class="card guide">
+      <div class="step-t">What the quantities mean <span class="zh">各个量的含义</span></div>
+      <p class="muted small" id="guide-note"></p>
+      <div id="guide"></div>
+    </aside>
   </div>
 
   <div class="result-head">
@@ -83,7 +110,7 @@
       <button data-b="radius" aria-pressed="true">Radius</button>
       <button data-b="mass" aria-pressed="false">Mass</button>
     </div>
-    <button class="btn" id="download">Download CSV</button>
+    <button class="btn" id="download">Download this result as CSV <span class="zh">下载结果</span></button>
   </div>
   <div id="result-note" class="muted small"></div>
   <div id="result"></div>

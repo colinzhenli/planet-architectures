@@ -9,6 +9,7 @@
               ["background.html", "Background"], ["slides.html", "Slides"]];
   PA.BIN_COLORS = ["#2a78d6", "#3a9a5b", "#7b2fa8", "#e34948"];   // the Python figures use the same four
   PA.UNTYPED = "#8a8985";
+  PA.STAR = "#e3a008";                                             // the star mark at the start of every row
   var CDN_SQL = "https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/";
 
   // ---------- small helpers ----------
@@ -151,9 +152,28 @@
     });
     return { label: "Solar System", solar: true, planets: planets, note: "S S S S L L L L → O" };
   };
+  // The star mark of a row: "single", "pair" (the planets orbit both stars of a binary)
+  // or "companion" (the planets orbit one star, and that star has a companion star).
+  PA.starKind = function (system) {
+    if (system.orbit_center === "binary") { return "pair"; }
+    return system.n_stars > 1 ? "companion" : "single";
+  };
+  var STAR_TIPS = { single: "One star", pair: "The planets orbit both stars of a binary",
+    companion: "The planets orbit this star; it has a companion star" };
+  PA.starMark = function (kind, cx, cy) {
+    var c = PA.STAR, tip = ' data-tip="' + STAR_TIPS[kind] + '"';
+    if (kind === "pair") {
+      return "<g" + tip + '><circle cx="' + (cx - 3.6) + '" cy="' + cy + '" r="3.3" fill="' + c + '"/><circle cx="' + (cx + 3.6) + '" cy="' + cy + '" r="3.3" fill="' + c + '"/></g>';
+    }
+    if (kind === "companion") {
+      return "<g" + tip + '><circle cx="' + (cx - 2.5) + '" cy="' + cy + '" r="3.6" fill="' + c + '"/><circle cx="' + (cx + 4.6) + '" cy="' + (cy - 4.6) + '" r="2.2" fill="#fff" stroke="' + c + '" stroke-width="1.4"/></g>';
+    }
+    return "<circle" + tip + ' cx="' + cx + '" cy="' + cy + '" r="3.6" fill="' + c + '"/>';
+  };
 
   // ---------- the 2D plot: one system per row on a shared logarithmic distance axis ----------
-  // rows: [{label, href, solar, planets: [PA.mark(...)], note}];  options: {branch, labelWidth, noteWidth, width, rowHeight}
+  // rows: [{label, href, solar, stars, planets: [PA.mark(...)], note}];  options: {branch, labelWidth, noteWidth, width, rowHeight}
+  // stars is "single", "pair" or "companion" (see PA.starKind); a row without it is drawn with one star.
   PA.drawRows = function (element, rows, options) {
     var o = options || {};
     var branch = o.branch || "radius";
@@ -187,7 +207,8 @@
       } else {
         s.push('<line x1="' + x0 + '" y1="' + cy + '" x2="' + (x0 + plotW) + '" y2="' + cy + '" stroke="#e4e3df"/>');
       }
-      var label = '<text x="' + (labelW - 12) + '" y="' + (cy + 4) + '" text-anchor="end" font-size="12.5" fill="' +
+      s.push(PA.starMark(row.stars || "single", x0 - 9, cy));
+      var label = '<text x="' + (labelW - 24) + '" y="' + (cy + 4) + '" text-anchor="end" font-size="12.5" fill="' +
         (row.href ? "#1b64be" : "#1c1c1a") + '"' + (row.solar ? ' font-weight="600"' : "") + ">" + PA.esc(row.label) + "</text>";
       s.push(row.href ? '<a href="' + PA.esc(row.href) + '">' + label + "</a>" : label);
       var notDrawn = 0;
@@ -238,6 +259,13 @@
     if (branch === "mass") { html += '<span><i style="background:#fff;box-shadow:inset 0 0 0 1.7px #5f5e59"></i>hollow: minimum mass' + PA.zh("空心：最小质量") + "</span>"; }
     html += '<span><b style="color:' + PA.UNTYPED + '">×</b> no usable ' + branch + PA.zh("没有可用的值") + "</span>";
     html += "<span>Blue and green are S, purple and red are L" + (branch === "mass" ? " (S below " + PA.settings.mass_branch.small_below + ")" : "") + ".</span></div>";
+    function star(kind, words, zh) {
+      return '<span><svg width="22" height="16" viewBox="0 0 22 16" style="vertical-align:-3px">' + PA.starMark(kind, 10, 9) + "</svg>" + words + PA.zh(zh) + "</span>";
+    }
+    html += '<div class="legend"><span>Start of a row:</span>' + star("single", "one star", "单星") +
+      star("pair", "the planets orbit both stars of a binary", "行星绕双星运行") +
+      star("companion", "the planets orbit this star, which has a companion star", "行星绕这颗星，它另有伴星") +
+      "<span>Dot size names the bin, not the real size.</span></div>";
     return html;
   };
   // Rows for PA.drawRows from a list of system names (planets of the primary analysis only).
@@ -248,10 +276,13 @@
     var classes = {};
     PA.q("SELECT system_id, sequence, primary_class FROM classes WHERE branch = ? AND system_id IN (" + marks + ")", [branch].concat(ids))
       .forEach(function (c) { classes[c.system_id] = c; });
+    var stars = {};
+    PA.q("SELECT system_id, orbit_center, n_stars FROM systems WHERE system_id IN (" + marks + ")", ids)
+      .forEach(function (system) { stars[system.system_id] = PA.starKind(system); });
     return ids.map(function (id) {
       var mine = planets.filter(function (p) { return p.system_id === id; });
       var c = classes[id];
-      return { label: PA.showName(id), href: PA.systemUrl(id), planets: mine.map(function (p) { return PA.mark(p, branch); }),
+      return { label: PA.showName(id), href: PA.systemUrl(id), stars: stars[id], planets: mine.map(function (p) { return PA.mark(p, branch); }),
         note: c ? c.sequence.split("  [")[0] + " → " + c.primary_class : mine.length + (mine.length === 1 ? " planet" : " planets") };
     });
   };

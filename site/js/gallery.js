@@ -1,11 +1,13 @@
 /* Data gallery: a search form that writes SQL, a box to edit the SQL, and the result as a table or as drawings.
-   Nothing about the tables is written in this file: the form is built from the database's own
-   "columns" table, so a new column appears here without any change to the code. */
+   The form is built from the database's own "columns" table, so a new column appears here without any
+   change to the code. Written in this file are only the shortcuts: the ready-made questions, the
+   one-click conditions, and the plain-word guide to the quantities used most (GUIDE). */
 (function () {
   "use strict";
   var state = { table: "systems", columns: {}, shown: [], rows: [], page: 0, view: "table", branch: "radius" };
   var PAGE = 50, DRAWN = 40;
-  var TABLES = { systems: "one row per system", planets: "one row per planet", classes: "one row per system and branch (class and descriptors)" };
+  var TABLES = { planets: "one row per planet", systems: "one row per system", classes: "one row per system and branch (class and descriptors)" };
+  var TABLE_WORDS = { planets: ["Planets", "行星"], systems: ["Systems", "系统：一颗恒星和它的行星"], classes: ["Classes", "已分类系统的类别"] };
   var DEFAULT_COLUMNS = {
     systems: ["system_id", "n_primary", "main_method", "first_year", "st_mass_host", "shortest_period_days", "longest_period_days",
               "largest_radius", "largest_mass", "radius_sample", "true_mass_sample", "minimum_mass_sample"],
@@ -15,6 +17,7 @@
               "largest_period_ratio", "ordering_score"]
   };
   var PRESETS = [
+    ["Planets heavier than Earth (true mass)", "planets", [["pl_bmasse", ">=", "1"], ["mass_kind", "is", "true_mass"]], "pl_bmasse", "ASC"],
     ["Planets heavier than 100 Earth masses", "planets", [["pl_bmasse", ">=", "100"], ["mass_kind", "is", "true_mass"]], "pl_bmasse", "DESC"],
     ["Systems with 5 or more planets", "systems", [["n_primary", ">=", "5"]], "n_primary", "DESC"],
     ["Hot giants: 6 Earth radii or more, period under 10 days", "planets", [["pl_rade", ">=", "6"], ["radius_status", "is", "measured"], ["pl_orbper", "<=", "10"]], "pl_orbper", "ASC"],
@@ -25,6 +28,83 @@
     ["Small planets far out: under 2 Earth radii, beyond 100 days", "planets", [["pl_rade", "<=", "2"], ["radius_status", "is", "measured"], ["pl_orbper", ">=", "100"]], "pl_orbper", "DESC"],
     ["The systems that have a class so far", "classes", [], "system_id", "ASC"]
   ];
+  // One-click conditions of step 2: [words, Chinese note, conditions to add].
+  var QUICK = {
+    planets: [
+      ["Heavier than Earth", "质量大于地球", [["pl_bmasse", ">=", "1"], ["mass_kind", "is", "true_mass"]]],
+      ["Heavier than Jupiter", "质量大于木星", [["pl_bmasse", ">=", "318"], ["mass_kind", "is", "true_mass"]]],
+      ["Larger than Earth", "半径大于地球", [["pl_rade", ">=", "1"], ["radius_status", "is", "measured"]]],
+      ["Label S by radius", "按半径为 S", [["radius_group", "is", "S"]]],
+      ["Label L by radius", "按半径为 L", [["radius_group", "is", "L"]]],
+      ["Period under 10 days", "周期小于 10 天", [["pl_orbper", "<=", "10"]]],
+      ["Found by transit", "凌星法发现", [["discoverymethod", "is", "Transit"]]],
+      ["Found by radial velocity", "视向速度法发现", [["discoverymethod", "is", "Radial Velocity"]]],
+      ["Found since 2020", "2020 年以来发现", [["disc_year", ">=", "2020"]]],
+      ["Orbits two stars", "绕双星", [["orbit_center", "is", "binary"]]]
+    ],
+    systems: [
+      ["2 or more planets", "两颗及以上行星", [["n_primary", ">=", "2"]]],
+      ["5 or more planets", "五颗及以上", [["n_primary", ">=", "5"]]],
+      ["In the radius sample", "半径样本", [["radius_sample", "=", "1"]]],
+      ["In the true-mass sample", "真实质量样本", [["true_mass_sample", "=", "1"]]],
+      ["In the common sample", "共同样本", [["common_sample", "=", "1"]]],
+      ["Has a companion star", "有伴星", [["n_stars", ">=", "2"]]],
+      ["Planets orbit two stars", "行星绕双星", [["orbit_center", "is", "binary"]]],
+      ["Has a class so far", "已有类别", [["is_classified", "=", "1"]]]
+    ],
+    classes: [
+      ["Radius branch", "半径分支", [["branch", "is", "radius"]]],
+      ["Mass branch", "质量分支", [["branch", "is", "mass"]]],
+      ["Class O", "O 类", [["primary_class", "is", "O"]]],
+      ["Class U (cannot decide)", "U 类", [["primary_class", "is", "U"]]],
+      ["Has a hot giant", "有热巨行星", [["hot_giant", "is", "yes"]]]
+    ]
+  };
+  // The quantities used most, in plain words: [column, name, Chinese name, one sentence].
+  var GUIDE = {
+    planets: [
+      ["pl_orbper", "Orbital period", "轨道周期", "Time for one trip around the star. Earth: 365 days."],
+      ["a_au", "Distance from the star", "到恒星的距离", "1 AU is the distance from the Sun to the Earth."],
+      ["pl_rade", "Radius", "半径", "Size of the planet. Earth = 1, Jupiter = 11.2."],
+      ["radius_status", "Can the radius be used?", "半径能不能用", "“measured” comes from a transit. A limit, a model value or a missing value is not used."],
+      ["pl_bmasse", "Mass", "质量", "Earth = 1, Jupiter = 318. Read it together with the kind of mass."],
+      ["mass_kind", "Kind of mass", "质量的种类", "True mass; minimum mass (the real mass is this or more); a limit (only “below” or “above” a value); or missing."],
+      ["radius_group", "Label by radius", "按半径的标签", "S below 2 Earth radii, L from 2, “?” without a measured radius."],
+      ["mass_group", "Label by mass", "按质量的标签", "S below 10 Earth masses, L from 10, “?” without a usable mass."],
+      ["pl_orbeccen", "Eccentricity", "偏心率", "How stretched the orbit is. 0 is a circle."],
+      ["discoverymethod", "Discovery method", "发现方法", "How the planet was found: transit, radial velocity, imaging, microlensing and others."],
+      ["disc_year", "Discovery year", "发现年份", "Year the planet was announced."],
+      ["orbit_center", "What it orbits", "绕什么转", "One star, or both stars of a binary."],
+      ["in_primary", "Used in the analysis?", "是否用于分析", "1 = used. 0 = a disputed planet, kept on file only."]
+    ],
+    systems: [
+      ["n_primary", "Number of planets", "行星数", "Planets kept for the analysis (disputed ones are set aside)."],
+      ["n_stars", "Number of stars", "恒星数", "2 or more means the host has a companion star."],
+      ["orbit_center", "What the planets orbit", "行星绕什么转", "One star, or both stars of a binary."],
+      ["main_method", "Main discovery method", "主要发现方法", "The method that found most of the planets."],
+      ["first_year", "First discovery", "首次发现年份", "Year the first planet was announced."],
+      ["st_mass_host", "Mass of the star", "恒星质量", "Sun = 1."],
+      ["shortest_period_days", "Shortest period", "最短周期", "Period of the innermost planet."],
+      ["longest_period_days", "Longest period", "最长周期", "Period of the outermost planet."],
+      ["largest_radius", "Largest radius", "最大半径", "Largest measured radius among the planets, Earth = 1."],
+      ["largest_mass", "Largest mass", "最大质量", "Largest usable mass (true or minimum), Earth = 1."],
+      ["radius_sample", "In the radius sample?", "是否在半径样本", "1 if every planet has a measured period and radius."],
+      ["true_mass_sample", "In the true-mass sample?", "是否在真实质量样本", "1 if every planet has a period and a true mass."],
+      ["common_sample", "In the common sample?", "是否在共同样本", "1 if in both of the samples above."]
+    ],
+    classes: [
+      ["branch", "Branch", "分支", "Which value labelled the planets: radius or mass."],
+      ["sequence", "Sequence", "序列", "S, L or ? for each planet, from the inside out."],
+      ["primary_class", "Class", "类别", "S, L, O (small inside larger), I (larger inside small), X (mixed), D (one planet), U (cannot decide)."],
+      ["n_members", "Number of planets", "行星数", "Planets used for the class."],
+      ["content", "Content", "组成", "Which finer tags occur: all-T, all-N, mixed and so on."],
+      ["hot_giant", "Hot giant", "热巨行星", "yes if a giant planet has a period below 10 days."],
+      ["compact", "Compact", "紧凑", "yes if every period is below 100 days."],
+      ["largest_period_ratio", "Largest period ratio", "最大周期比", "Largest ratio of two neighbouring periods; above 5 counts as a large gap."],
+      ["ordering_score", "Ordering score", "排序得分", "+1 for class O, −1 for class I, in between for X."]
+    ]
+  };
+  var plain = {};                                 // column -> plain name, for the table that is chosen
   var OPS = {
     number: [[">=", "at least"], ["<=", "at most"], ["=", "equal to"], ["between", "between"], ["empty", "is empty"], ["filled", "is not empty"]],
     choice: [["is", "is"], ["is not", "is not"], ["empty", "is empty"]],
@@ -81,8 +161,18 @@
     state.columns = {};
     PA.q("SELECT * FROM columns WHERE table_name = ? ORDER BY rowid", [name]).forEach(function (c) { state.columns[c.column_name] = c; });
     state.shown = DEFAULT_COLUMNS[name].filter(function (c) { return state.columns[c]; });
+    plain = {};
+    GUIDE[name].forEach(function (g) { plain[g[0]] = g[1]; });
     Array.prototype.forEach.call(el("table-choice").children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-t") === name ? "true" : "false"); });
-    el("table-hint").textContent = TABLES[name] + ", " + PA.int(PA.one("SELECT COUNT(*) FROM " + name)) + " rows, " + Object.keys(state.columns).length + " columns";
+    el("quick").innerHTML = QUICK[name].map(function (q, i) { return '<button data-i="' + i + '">+ ' + q[0] + PA.zh(q[1]) + "</button>"; }).join("");
+    el("guide-note").innerHTML = "The " + GUIDE[name].length + " most used of the " + Object.keys(state.columns).length + " columns of <code>" + name +
+      "</code>. Click a name to add it as a condition." + PA.zh("点名称即可把它加为条件");
+    el("guide").innerHTML = GUIDE[name].map(function (g) {
+      var c = state.columns[g[0]]; if (!c) { return ""; }
+      var range = c.kind === "number" && c.smallest !== null ? PA.num(c.smallest) + " to " + PA.num(c.largest) + (c.unit ? " " + PA.esc(unitWord(c.unit)) : "") : "";
+      return '<div class="g-row" data-c="' + g[0] + '"><div class="g-name">' + g[1] + PA.zh(g[2]) + '</div><div class="g-what">' + g[3] + '</div><div class="g-code"><code>' + g[0] + "</code>" +
+        (range ? " · in the data: " + range : "") + "</div></div>";
+    }).join("");
     el("sort-col").innerHTML = columnOptions(DEFAULT_COLUMNS[name][0]);
     var groups = {}, html = "";
     Object.keys(state.columns).forEach(function (key) { var c = state.columns[key]; (groups[c.column_group] = groups[c.column_group] || []).push(c); });
@@ -96,6 +186,11 @@
     el("cols").innerHTML = html;
     countColumns();
   }
+  function unitWord(unit) {
+    return { day: "days", au: "AU", Rearth: "Earth radii", Mearth: "Earth masses", Msun: "solar masses", Rsun: "solar radii" }[unit] || unit;
+  }
+  // What a column is called in lists: its plain name if it has one, else the meaning from the data dictionary.
+  function columnLabel(c) { return plain[c.column_name] || c.meaning.slice(0, 44); }
   function countColumns() { el("cols-count").textContent = "(" + state.shown.length + " of " + Object.keys(state.columns).length + " chosen)"; }
   function columnOptions(selected) {
     var groups = {}, html = "";
@@ -103,7 +198,7 @@
     Object.keys(groups).forEach(function (group) {
       html += '<optgroup label="' + PA.esc(group) + '">';
       groups[group].forEach(function (c) {
-        html += '<option value="' + c.column_name + '"' + (c.column_name === selected ? " selected" : "") + ">" + c.column_name + " · " + PA.esc(c.meaning.slice(0, 46)) + "</option>";
+        html += '<option value="' + c.column_name + '"' + (c.column_name === selected ? " selected" : "") + ">" + PA.esc(columnLabel(c)) + "  (" + c.column_name + ")</option>";
       });
       html += "</optgroup>";
     });
@@ -118,7 +213,7 @@
     function refresh(keepOp, keepValue) {
       var c = state.columns[row.querySelector(".f-col").value];
       row.querySelector(".f-op").innerHTML = OPS[c.kind].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === keepOp ? " selected" : "") + ">" + o[1] + "</option>"; }).join("");
-      var hint = "<b>" + c.column_name + "</b>: " + PA.esc(c.meaning) + (c.unit ? " (" + PA.esc(c.unit) + ")" : "") + ". ";
+      var hint = "<b>" + c.column_name + "</b>: " + PA.esc(c.meaning) + (c.unit ? " (" + PA.esc(unitWord(c.unit)) + ")" : "") + ". ";
       if (c.kind === "number" && c.smallest !== null) { hint += "Values in the data run from <b>" + PA.num(c.smallest) + "</b> to <b>" + PA.num(c.largest) + "</b>. "; }
       if (c.empty_rows) { hint += PA.int(c.empty_rows) + " rows are empty."; }
       row.querySelector(".hint").innerHTML = hint;
@@ -157,6 +252,16 @@
     refresh(op, value);
   }
   function setFilters(list) { el("filters").innerHTML = ""; list.forEach(function (f) { addFilter(f[0], f[1], f[2]); }); }
+  // Adds conditions without touching the others; a condition on the same column with the same operator is replaced.
+  function addConditions(list) {
+    list.forEach(function (f) {
+      Array.prototype.forEach.call(el("filters").querySelectorAll(".filter"), function (row) {
+        if (row.querySelector(".f-col").value === f[0] && row.querySelector(".f-op").value === f[1]) { row.remove(); }
+      });
+      addFilter(f[0], f[1], f[2]);
+    });
+    buildSql(); run();
+  }
   function conditions() {
     var parts = [], used = [];
     Array.prototype.forEach.call(el("filters").children, function (row) {
@@ -184,6 +289,8 @@
     if (cond.where.length) { sql += "\nWHERE " + cond.where.join("\n  AND "); }
     sql += "\nORDER BY " + el("sort-col").value + " " + el("sort-dir").value + "\nLIMIT " + el("limit").value;
     el("sql").value = sql;
+    el("sql").style.height = "auto";
+    el("sql").style.height = (el("sql").scrollHeight + 6) + "px";               // tall enough to show the whole query
   }
   var timer = null;
   function changed() { clearTimeout(timer); timer = setTimeout(function () { buildSql(); run(); }, 350); }
@@ -191,7 +298,6 @@
     setTable(p[1]); setFilters(p[2] || []);
     el("sort-col").value = p[3]; el("sort-dir").value = p[4];
     buildSql(); run();
-    if (p[0]) { el("result-title").scrollIntoView({ block: "start" }); }
   }
 
   // ---------- running and showing ----------
@@ -202,6 +308,7 @@
       state.rows = [];
       el("result-note").textContent = "";
       el("result").innerHTML = '<div class="sql-error">' + PA.esc(error.message) + "</div>";
+      el("run-status").innerHTML = '<span class="bad">The SQL has an error; see below.</span>';
       el("pager").innerHTML = ""; return;
     }
     state.page = 0;
@@ -212,6 +319,8 @@
       (hasSystem ? ' <span class="muted" style="font-weight:400;font-size:16px">in ' + PA.int(systems) + (systems === 1 ? " system" : " systems") + "</span>" : "");
     el("result-note").textContent = "Query took " + ms + " ms." + (state.rows.length >= Number((/LIMIT\s+(\d+)/i.exec(sql) || [0, 1e12])[1]) ? " The row limit was reached: there may be more." : "") +
       (hasSystem ? " Click a row to open the system." : "");
+    el("run-status").innerHTML = "&#10003; " + PA.int(state.rows.length) + (state.rows.length === 1 ? " row" : " rows") + (hasSystem ? " in " + PA.int(systems) + (systems === 1 ? " system" : " systems") : "") +
+      ' <span class="muted">· shown below' + PA.zh("结果在下方") + "</span>";
     show();
   }
   function uniqueSystems() {
@@ -244,7 +353,8 @@
     var keys = Object.keys(rows[0]), page2 = rows.slice(state.page * PAGE, (state.page + 1) * PAGE);
     var html = '<div class="table-wrap"><table class="data"><thead><tr>' + keys.map(function (k) {
       var c = state.columns[k];
-      return '<th title="' + PA.esc(c ? c.meaning + (c.unit ? " (" + c.unit + ")" : "") : k) + '">' + k + "</th>"; }).join("") + "</tr></thead><tbody>";
+      return '<th title="' + PA.esc(c ? c.meaning + (c.unit ? " (" + c.unit + ")" : "") : k) + '">' + k +
+        (c ? '<span class="th-plain">' + PA.esc(columnLabel(c)) + (c.unit ? ", " + PA.esc(unitWord(c.unit)) : "") + "</span>" : "") + "</th>"; }).join("") + "</tr></thead><tbody>";
     page2.forEach(function (r) {
       html += "<tr" + (r.system_id ? ' class="click" data-id="' + PA.esc(r.system_id) + '"' : "") + ">" + keys.map(function (k) { return cell(k, r[k]); }).join("") + "</tr>";
     });
@@ -272,7 +382,8 @@
   PA.nav();
   PA.db().then(function () {
     stats();
-    el("table-choice").innerHTML = Object.keys(TABLES).map(function (t) { return '<button data-t="' + t + '">' + t + "</button>"; }).join("");
+    el("table-choice").innerHTML = Object.keys(TABLES).map(function (t) {
+      return '<button data-t="' + t + '"><b>' + TABLE_WORDS[t][0] + "</b>" + PA.zh(TABLE_WORDS[t][1]) + "<span>" + TABLES[t] + " · " + PA.int(PA.one("SELECT COUNT(*) FROM " + t)) + " rows · table <code>" + t + "</code></span></button>"; }).join("");
     el("presets").innerHTML = PRESETS.map(function (p, i) { return '<button data-i="' + i + '">' + p[0] + "</button>"; }).join("");
     el("all-systems").innerHTML = PA.q("SELECT system_id FROM systems ORDER BY 1").map(function (r) { return '<option value="' + PA.esc(r.system_id) + '">'; }).join("");
     el("find-hint").innerHTML = PA.int(PA.one("SELECT COUNT(*) FROM systems")) + " names; start typing and pick one" + PA.zh("开始输入，然后从列表里选");
@@ -286,8 +397,21 @@
     }
     run();
 
-    el("table-choice").addEventListener("click", function (e) { if (e.target.dataset.t) { setTable(e.target.dataset.t); setFilters([]); buildSql(); run(); } });
-    el("presets").addEventListener("click", function (e) { if (e.target.dataset.i) { applyPreset(PRESETS[Number(e.target.dataset.i)]); } });
+    el("table-choice").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { setTable(b.dataset.t); setFilters([]); buildSql(); run(); } });
+    el("quick").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { addConditions(QUICK[state.table][Number(b.dataset.i)][2]); } });
+    el("guide").addEventListener("click", function (e) {
+      var row = e.target.closest(".g-row"); if (!row) { return; }
+      addFilter(row.getAttribute("data-c"));
+      el("filters").lastChild.scrollIntoView({ block: "center" });
+      var box = el("filters").lastChild.querySelector(".v"); if (box) { box.focus(); }
+    });
+    el("clear-filters").addEventListener("click", function () { setFilters([]); buildSql(); run(); });
+    el("reset").addEventListener("click", function () { setTable("planets"); setFilters([]); el("sort-col").value = "pl_name"; el("sort-dir").value = "ASC"; buildSql(); run(); });
+    el("copy-sql").addEventListener("click", function () {
+      var done = function () { el("copy-sql").textContent = "Copied"; setTimeout(function () { el("copy-sql").textContent = "Copy the SQL"; }, 1200); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(el("sql").value).then(done, function () { el("sql").select(); }); } else { el("sql").select(); }
+    });
+    el("presets").addEventListener("click", function (e) { if (e.target.dataset.i) { applyPreset(PRESETS[Number(e.target.dataset.i)]); el("run").scrollIntoView({ block: "center" }); } });
     el("add-filter").addEventListener("click", function () { addFilter(); });
     ["sort-col", "sort-dir", "limit"].forEach(function (id) { el(id).addEventListener("change", function () { buildSql(); run(); }); });
     el("cols").addEventListener("change", function () {

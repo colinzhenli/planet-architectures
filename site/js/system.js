@@ -18,6 +18,44 @@
   var YES = { yes: "yes", no: "no", unknown: "unknown" };
   function tri(v) { return '<span class="chip ' + (YES[v] || "unknown") + '">' + PA.esc(v == null ? "unknown" : v) + "</span>"; }
 
+  // A top view of the stars of the system, each with the orbits of its planets. Not to scale:
+  // the archive table we use has no distance between the two stars.
+  // stars: [{name, href, here, pair, planets: [{bin, usable}], note}]
+  function starsDiagram(stars, caption) {
+    var width = 760, height = 230, cy = 104, step = width / stars.length, out = [];
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + width + " " + height + '" width="100%" style="display:block;margin:0 auto;max-width:' + width + 'px">');
+    if (stars.length > 1) {
+      out.push('<line x1="' + (step / 2) + '" y1="' + cy + '" x2="' + (step * 1.5) + '" y2="' + cy + '" stroke="#b9b8b3" stroke-dasharray="4 5"/>');
+      out.push('<text x="' + step + '" y="' + (cy - 8) + '" text-anchor="middle" font-size="11.5" fill="#8f8e88">separation: not in our data</text>');
+    }
+    stars.forEach(function (star, i) {
+      var cx = step * (i + 0.5), n = star.planets.length, gap = Math.min(15, 70 / Math.max(n, 1));
+      out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + (20 + n * gap + 6) + '" fill="#fff"/>');
+      star.planets.forEach(function (planet, k) {
+        var r = 20 + (k + 1) * gap, angle = -0.5 + k * 2.4, px = cx + r * Math.cos(angle), py = cy + r * Math.sin(angle);
+        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#d9d7cf"/>');
+        out.push('<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="4.2" fill="' + (planet.usable ? PA.BIN_COLORS[planet.bin] : PA.UNTYPED) + '" stroke="#fff"/>');
+      });
+      if (star.pair) {
+        out.push('<circle cx="' + (cx - 6.5) + '" cy="' + cy + '" r="6.5" fill="' + PA.STAR + '"/><circle cx="' + (cx + 6.5) + '" cy="' + cy + '" r="6.5" fill="' + PA.STAR + '"/>');
+      } else if (star.hollow) {
+        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="8" fill="#fff" stroke="' + PA.STAR + '" stroke-width="2"/>');
+      } else {
+        out.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="' + PA.STAR + '"/>');
+      }
+      var name = '<text x="' + cx + '" y="' + (height - 26) + '" text-anchor="middle" font-size="14" font-weight="600" fill="' + (star.href ? "#1b64be" : "#1c1c1a") + '">' + PA.esc(star.name) + "</text>";
+      out.push(star.href ? '<a href="' + star.href + '">' + name + "</a>" : name);
+      out.push('<text x="' + cx + '" y="' + (height - 8) + '" text-anchor="middle" font-size="12" fill="#5f5e59">' + PA.esc(star.note) + "</text>");
+    });
+    out.push("</svg>");
+    return '<div class="card binary">' + out.join("") + '<p class="small muted" style="margin:6px 0 0">' + caption + "</p></div>";
+  }
+  function diagramPlanets(list) {
+    return list.map(function (p) {
+      return { usable: p.radius_status === "measured", bin: PA.binIndex(p.pl_rade, PA.settings.display.radius_bin_edges) };
+    });
+  }
+
   PA.nav();
   PA.db().then(function () {
     var id = PA.param("id") || "TRAPPIST-1";
@@ -30,6 +68,14 @@
     var classes = {};
     PA.q("SELECT * FROM classes WHERE system_id = ?", [id]).forEach(function (c) { classes[c.branch] = c; });
     var pilot = (PA.settings.pilot_systems || []).filter(function (p) { return p.name === id; })[0];
+    var starKind = PA.starKind(system);
+    // The other star of the binary, when it has planets of its own (found by the membership audit).
+    var partner = null, pairCount = null;
+    PA.q("SELECT hosts, planets FROM membership_audit WHERE \"check\" = 'planet count vs sy_pnum'").forEach(function (row) {
+      var names = row.hosts.split(" + ");
+      if (names.indexOf(id) >= 0) { partner = names.filter(function (n) { return n !== id; })[0]; pairCount = row.planets; }
+    });
+    var partnerPlanets = partner ? PA.q("SELECT * FROM planets WHERE system_id = ? AND in_primary = 1 ORDER BY (pl_orbper IS NULL), pl_orbper", [partner]) : [];
 
     // ----- header -----
     var samples = [["radius_sample", "radius sample"], ["true_mass_sample", "true-mass sample"], ["minimum_mass_sample", "minimum-mass sample"], ["common_sample", "common sample"]]
@@ -50,6 +96,28 @@
     ].map(function (f) { return '<div class="tile"><div class="n">' + f[1] + '</div><div class="l">' + f[0] + " (" + f[2] + ")" + PA.zh(f[3]) + "</div></div>"; }).join("") + "</div>";
     head += '<p class="small muted" style="margin-top:10px">Archive page: <a target="_blank" rel="noopener" href="https://exoplanetarchive.ipac.caltech.edu/overview/' +
       encodeURIComponent(system.hostname) + '">NASA Exoplanet Archive overview of ' + PA.esc(system.hostname) + "</a></p>";
+    // ----- the stars: a binary is drawn, not only counted -----
+    var n = function (count) { return count + (count === 1 ? " planet" : " planets"); };
+    if (partner) {
+      head += "<h2>The two stars" + PA.zh("双星：两颗恒星各有自己的行星") + "</h2>" + starsDiagram([
+        { name: id, here: true, planets: diagramPlanets(kept), note: n(kept.length) + " · this page" },
+        { name: partner, href: PA.systemUrl(partner), planets: diagramPlanets(partnerPlanets), note: n(partnerPlanets.length) + " · open its page" }],
+        "<b>" + PA.esc(id) + "</b> and <b>" + PA.esc(partner) + "</b> are the two stars of one binary, and each has planets of its own. The archive counts the planets of both stars together: " +
+        "every planet row says <code>sy_pnum = " + pairCount + "</code>. We keep one system per star, because a planet orbits one star and a class describes the order around that star." +
+        PA.zh("档案库把两颗星的行星合在一起计数（每行都写 sy_pnum = " + pairCount + "）；我们按恒星分开，每颗星一个系统。") + " Drawing not to scale; dot colours are the radius bins.");
+    } else if (starKind === "pair") {
+      head += "<h2>The two stars" + PA.zh("双星：行星绕两颗恒星运行") + "</h2>" + starsDiagram([
+        { name: id, here: true, pair: true, planets: diagramPlanets(kept), note: n(kept.length) + " around both stars" }],
+        "The planets of this system orbit <b>both stars</b> of a close binary (the archive’s circumbinary flag). The pair is one centre and the system gets its own identifier." +
+        PA.zh("这些行星绕一对密近双星运行；这对双星当作一个中心，系统单独标识。") + " Drawing not to scale; dot colours are the radius bins.");
+    } else if (starKind === "companion") {
+      var others = system.n_stars - 1;
+      head += "<h2>The stars" + PA.zh("这颗恒星另有伴星") + "</h2>" + starsDiagram([
+        { name: id, here: true, planets: diagramPlanets(kept), note: n(kept.length) + " · this page" },
+        { name: others === 1 ? "companion star" : others + " companion stars", hollow: true, planets: [], note: "no planets in the archive" }],
+        "The archive lists " + system.n_stars + " stars in this stellar system (<code>sy_snum</code>). The planets orbit <b>" + PA.esc(id) + "</b>; no planet is listed for the other " +
+        (others === 1 ? "star" : "stars") + "." + PA.zh("档案库记录这个恒星系统有 " + system.n_stars + " 颗恒星；行星都绕 " + PA.esc(id) + "，其余恒星没有已知行星。") + " Drawing not to scale.");
+    }
     el("head").innerHTML = head;
 
     // ----- class in both branches -----
@@ -75,9 +143,15 @@
     // ----- 2D -----
     ["radius", "mass"].forEach(function (branch) {
       var c = classes[branch];
-      var row = { label: PA.showName(id) + " · " + branch, planets: kept.map(function (p) { return PA.mark(p, branch); }),
+      var row = { label: PA.showName(id) + " · " + branch, stars: starKind, planets: kept.map(function (p) { return PA.mark(p, branch); }),
         note: c ? c.sequence.split("  [")[0] + " → " + c.primary_class : "" };
-      PA.drawRows(el("plot-" + branch), [PA.solarRow(branch), row], { branch: branch, rowHeight: 44, labelWidth: 190 });
+      var rows = [PA.solarRow(branch), row];
+      if (partner) {                                    // the other star of the binary, as its own row
+        var other = PA.systemRows([partner], branch)[0];
+        other.label = partner + " · other star";
+        rows.push(other);
+      }
+      PA.drawRows(el("plot-" + branch), rows, { branch: branch, rowHeight: 44, labelWidth: 190 });
       el("legend-" + branch).innerHTML = PA.legend(branch);
     });
 
@@ -85,7 +159,10 @@
     if (window.System3D && window.THREE) {
       var data = {
         name: PA.showName(id),
-        star: { mass_msun: system.st_mass_host, teff_k: system.st_teff, radius_rsun: system.st_rad },
+        star: { mass_msun: system.st_mass_host, teff_k: system.st_teff, radius_rsun: system.st_rad, pair: starKind === "pair",
+          note: starKind === "pair" ? "two stars at the centre, not to scale"
+            : partner ? "one star of a binary; " + partner + " has " + n(partnerPlanets.length) + " of its own"
+            : starKind === "companion" ? "has a companion star without known planets" : "" },
         planets: planets.map(function (p) {
           return { name: p.pl_name, letter: p.pl_name.split(" ").pop(), period_days: p.period_status === "measured" ? p.pl_orbper : null,
             a_au: p.a_au, a_source: p.a_source, radius_rearth: p.pl_rade, radius_status: p.radius_status, mass_mearth: p.pl_bmasse, mass_kind: p.mass_kind,

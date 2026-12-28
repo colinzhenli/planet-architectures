@@ -29,15 +29,21 @@ def main():
     everything = config["full_catalog_approved"]
     classes_file = "systems_classified.csv" if everything else "systems_classified_pilot.csv"
     classes = pd.read_csv(data_utils.DERIVED_DIR / classes_file)
+    # The cleaned table does not keep positions or catalogue numbers; the page
+    # needs them only to draw two of the membership checks.
+    raw = pd.read_csv(data_utils.snapshot_file(config, "ps_default.csv"), low_memory=False,
+                      usecols=["hostname", "ra", "dec", "gaia_dr3_id", "gaia_dr2_id", "tic_id",
+                               "hip_name", "hd_name"])
 
     tables = {
         "planets": site_utils.planet_table(planets, config),
-        "systems": site_utils.system_table(planets, coverage, set(classes["system_id"])),
+        "systems": site_utils.system_table(planets, coverage, set(classes["system_id"]), raw),
         "classes": classes,
         "solar_system": data_utils.load_solar_system(),
     }
     for name in ["membership_audit", "sample_audit", "provenance_audit"]:
         tables[name] = pd.read_csv(data_utils.DERIVED_DIR / (name + ".csv"))
+    tables["catalogue_ids"] = site_utils.catalogue_id_table(raw)
     tables["columns"] = site_utils.column_table(tables, dictionary)
     tables["meta"] = site_utils.meta_table(config, manifest, everything)
     site_utils.write_database(tables)

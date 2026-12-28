@@ -295,7 +295,7 @@
     return `
       <canvas class="s3-sky" aria-hidden="true"></canvas>
       <div class="s3-header">
-        <div class="s3-title"><h3>${escape(data.name)}</h3><span>${star}</span></div>
+        <div class="s3-title"><h3>${escape(data.name)}</h3><span>${star}${s.note ? " · " + escape(s.note) : ""}</span></div>
         <div class="s3-tools">
           <div class="s3-segment" role="group" aria-label="Distance scale">
             ${button("log", "Log", "Logarithmic distance")}${button("linear", "Linear", "Linear distance")}
@@ -595,6 +595,9 @@
     const sphere = new THREE.SphereGeometry(1, 56, 36);
     const star = makeStar(data.star || {}, sphere, scene, camera);
     const starSize = starPx((data.star || {}).radius_rsun);
+    // Planets that orbit both stars of a binary: draw the pair side by side at the centre.
+    const star2 = (data.star || {}).pair ? star.clone() : null;
+    if (star2) scene.add(star2);
     const paths = new THREE.Group();
     scene.add(paths);
 
@@ -848,6 +851,12 @@
       if (dpr !== (window.devicePixelRatio || 1)) resize();
       camera.updateMatrixWorld();
       star.scale.setScalar(starSize / camera.zoom);
+      if (star2) {
+        star.scale.multiplyScalar(0.8);
+        star2.scale.copy(star.scale);
+        star.position.x = -1.1 * star.scale.x;
+        star2.position.x = 1.1 * star.scale.x;
+      }
       for (const p of active) {
         advance(p, dt);
         p.body.scale.setScalar(p.px / camera.zoom);
