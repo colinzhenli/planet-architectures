@@ -123,7 +123,7 @@
     var verdicts = [], list = "";
     pairs.forEach(function (pair, i) {
       var names = pair.hosts.split(" + "), at = PA.q("SELECT ra_deg, dec_deg FROM systems WHERE hostname = ? OR system_id = ?", [names[0], names[0]])[0];
-      var kind = /binary/.test(pair.result) ? ["the two stars of a binary", BLUE, "#7fb4f5"] : /coordinate error/.test(pair.result) ? ["an archive coordinate error: different stars", GREY, "#d0cfca"] : ["identical position, still to look up by hand", ORANGE, "#ffb057"];
+      var kind = /binary/.test(pair.result) ? ["the two stars of a binary", BLUE, "#7fb4f5"] : /coordinate error/.test(pair.result) ? ["an archive coordinate error: different stars", GREY, "#d0cfca"] : ["unknown: identical position, the data cannot tell", ORANGE, "#ffb057"];
       verdicts.push(kind[0]);
       if (at) {
         // Three of the pairs lie in the same small patch of sky, so each number sits in its own direction.
@@ -136,13 +136,13 @@
     });
     body += text(x(291) + 24, y(44) - 12, "Kepler field", 10.5, "#c9d3e6") + text(x(268) + 4, y(-30) + 40, "towards the centre of the Galaxy (microlensing)", 10.5, "#c9d3e6", "middle");
     body += text(6, height - 12, "RA 360°", 10, "#8f9bb3") + text(W - 6, height - 12, "RA 0°", 10, "#8f9bb3", "end") + text(W / 2, 20, "Dec +90°", 10, "#8f9bb3", "middle") + text(W / 2, height - 12, "Dec −90°", 10, "#8f9bb3", "middle");
-    var open = verdicts.filter(function (v) { return /by hand/.test(v); }).length, binaries = verdicts.filter(function (v) { return /binary/.test(v); }).length;
-    return { n: 6, id: "sky", open: open, question: ["Do two hosts sit at the same place in the sky?", "有没有两个宿主的天空位置相同"],
+    var open = verdicts.filter(function (v) { return /unknown/.test(v); }).length, binaries = verdicts.filter(function (v) { return /binary/.test(v); }).length;
+    return { n: 6, id: "sky", open: open, question: ["Do two hosts lie in the same direction of the sky?", "有没有两个宿主在天空中的方向相同"],
       how: "We compute the angle between every two hosts from their sky coordinates and list the pairs closer than 2 arcseconds (1/1800 of a degree). Each grey point is one of the " + PA.int(hosts.length) + " hosts; a ring marks a pair.",
       picture: svg(height, body) + list,
       found: "<b>" + pairs.length + " pairs.</b> " + binaries + " are the two stars of a binary. " + (pairs.length - binaries - open) + " are an error in the archive’s decimal coordinates: its own text coordinates differ, so they are different stars. <b>" + open +
-        " is still open:</b> two microlensing hosts with identical coordinates and no companion listed; a person has to read the two papers." +
-        PA.zh("5 对里 2 对是双星的两颗子星，2 对是档案库坐标录入错误，还有 1 对需要人工查论文。"),
+        " is unknown:</b> two microlensing hosts with identical coordinates and no companion listed. The archive data cannot tell whether they are one star or two; the two discovery papers would." +
+        PA.zh("5 对里 2 对是双星的两颗子星，2 对是档案库坐标录入错误，还有 1 对未知：仅凭档案库数据无法判断。"),
       example: "HD 41004 A" };
   }
 
@@ -233,7 +233,7 @@
   window.renderChecks = function (element) {
     var checks = [countCheck(), circumbinaryCheck(), namedAfterOneStar(), catalogueCheck(), otherNameCheck(), skyCheck(), duplicateCheck(), disputedCheck(), losesMemberCheck(), companionCheck()];
     element.innerHTML = '<div class="checks big">' + checks.map(function (c) {
-      return '<div class="check" id="check-' + c.id + '"><span class="ok">' + (c.open ? '<span style="color:' + ORANGE + '">' + c.open + " open</span>" : "✓ passed") + '</span>' +
+      return '<div class="check" id="check-' + c.id + '"><span class="ok">' + (c.open ? '<span style="color:' + ORANGE + '">' + c.open + " unknown</span>" : "✓ passed") + '</span>' +
         '<div class="c-title"><span class="c-n">' + c.n + "</span>" + c.question[0] + PA.zh(c.question[1]) + "</div>" +
         '<div class="c-how"><b>How we checked.</b> ' + c.how + "</div>" +
         '<div class="c-pic">' + c.picture + "</div>" +
