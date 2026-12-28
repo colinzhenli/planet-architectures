@@ -1,7 +1,9 @@
-"""Checks on the real outputs. Run scripts 02 to 09 first, then:  pytest"""
+"""Checks on the real outputs. Run scripts 02 to 09 and 12 first, then:  pytest"""
+import sqlite3
+
 import pandas as pd
 
-from utils import data_utils
+from utils import data_utils, site_utils
 
 
 def read(name):
@@ -57,3 +59,66 @@ def test_no_pilot_member_disappears():
 def test_no_host_mixes_circumbinary_and_single_star_planets():
     planets = read("planets_clean.csv")
     assert (planets.groupby("system_id")["orbit_center"].nunique() == 1).all()
+
+
+# ---- descriptors (guideline sections 4.3 and 5.1) ----
+def test_pilot_table_ends_with_the_descriptor_columns():
+    expected = ["n_small", "n_intermediate", "n_giant", "content", "giant_positions",
+                "hot_giant", "compact", "large_gap", "n_periods_used", "shortest_period_days",
+                "longest_period_days", "log_period_span", "period_ratios", "largest_period_ratio",
+                "largest_gap_after", "median_period_ratio", "spacing_scatter", "n_sizes_used",
+                "size_scatter", "ordering_score", "n_eccentricities_measured", "max_eccentricity",
+                "high_eccentricity", "n_hill_pairs", "min_hill_spacing"]
+    pilot = read("systems_classified_pilot.csv")
+    assert list(pilot.columns[-len(expected):]) == expected
+    for column in ["hot_giant", "compact", "large_gap", "high_eccentricity"]:
+        assert pilot[column].isin(["yes", "no", "unknown"]).all()
+    assert (pilot["n_small"] + pilot["n_intermediate"] + pilot["n_giant"] == pilot["n_sizes_used"]).all()
+
+
+def test_wasp_47_has_a_hot_giant_and_a_large_gap():
+    pilot = read("systems_classified_pilot.csv").set_index(["system_id", "branch"])
+    row = pilot.loc[("WASP-47", "radius")]
+    assert row["hot_giant"] == "yes"                 # WASP-47 b: 12.9 Earth radii, 4.2 days
+    assert row["large_gap"] == "yes" and row["largest_gap_after"] == "WASP-47 d"
+    assert row["primary_class"] == "U"               # the descriptors do not change the class
+
+
+def test_51_peg_is_a_hot_giant_only_where_its_size_is_known():
+    # 51 Peg b has a measured mass but no measured radius (it does not transit).
+    pilot = read("systems_classified_pilot.csv").set_index(["system_id", "branch"])
+    assert pilot.loc[("51 Peg", "radius"), "hot_giant"] == "unknown"
+    assert pilot.loc[("51 Peg", "mass"), "hot_giant"] == "yes"
+
+
+def test_descriptors_that_cannot_be_computed_stay_empty():
+    pilot = read("systems_classified_pilot.csv").set_index(["system_id", "branch"])
+    assert pd.isna(pilot.loc[("51 Peg", "mass"), "largest_period_ratio"])     # one planet: no ratio
+    assert pd.isna(pilot.loc[("TRAPPIST-1", "radius"), "ordering_score"])     # S only: no score, not 0
+    assert pd.isna(pilot.loc[("55 Cnc B", "mass"), "spacing_scatter"])        # two planets: one spacing
+    table = read("systems_classified_pilot.csv")
+    radius_rows = table[table["branch"] == "radius"]
+    assert radius_rows["min_hill_spacing"].isna().all()                       # Hill spacing: mass branch only
+
+
+def test_site_database_matches_the_tables():
+    # The web page reads site/data/planets.sqlite; rerun step 12 after any table changes.
+    connection = sqlite3.connect(site_utils.DATABASE_FILE)
+    n_planets = connection.execute("SELECT COUNT(*) FROM planets").fetchone()[0]
+    n_classes = connection.execute("SELECT COUNT(*) FROM classes").fetchone()[0]
+    n_radius_sample = connection.execute("SELECT SUM(radius_sample) FROM systems").fetchone()[0]
+    connection.close()
+    assert n_planets == len(read("planets_clean.csv"))
+    assert n_classes == len(read("systems_classified_pilot.csv"))
+    assert n_radius_sample == read("systems_coverage.csv")["radius_sample"].sum()
+
+
+def test_site_database_explains_every_column():
+    # The search form of the page is built from the "columns" table.
+    connection = sqlite3.connect(site_utils.DATABASE_FILE)
+    for table in ["planets", "systems", "classes"]:
+        in_table = [row[1] for row in connection.execute("PRAGMA table_info(%s)" % table)]
+        explained = [row[0] for row in connection.execute(
+            "SELECT column_name FROM columns WHERE table_name = ? AND column_group <> 'Other'", (table,))]
+        assert in_table == explained
+    connection.close()

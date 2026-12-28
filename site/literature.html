@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Literature · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Literature review <span class="zh">文献综述（详细版）</span></div>
+    <h1>What earlier work did, and where our classes sit</h1>
+    <p class="lead">One card per paper: what it did in under 200 words, a drawing of its scheme, the details needed to compare with it,
+      and what it means for this project. <span class="zh">每篇论文一张卡片：200 词以内讲清它做了什么，一张图画出它的分类方式，再加上比较所需的细节，以及它对本项目的意义。</span></p>
+    <div class="note warn"><b>How far to trust this page.</b> The summaries were compiled with AI help from the papers’ own text (arXiv sources and journal pages) in
+      November 2026. Cards marked “abstracts only” or “general knowledge” were not read in full. Read the original before quoting any number.
+      <span class="zh">这些摘要是 2026 年 11 月借助 AI 从论文原文整理的；标注“只读摘要”或“常识”的卡片没有读全文。引用任何数字之前请核对原文。</span></div>
+  </div>
+
+  <h2>The landscape in one table <span class="zh">一张表看全貌</span></h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Scheme</th><th>Built on</th><th>Classes or output</th><th>Applied to</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#mishra2023a"><b>Mishra et al. 2023a</b></a></td><td>mass ratios of neighbouring planets; no absolute size</td><td>similar, ordered, anti-ordered, mixed</td><td>41 observed systems with four or more planets; 1,000 simulated</td><td>masses (minimum mass counted as mass)</td></tr>
+      <tr><td><a href="#howe2025"><b>Howe et al. 2025</b></a></td><td>inner and outer part cut at a period gap; Jupiter-sized planet or not; period ratios above 5</td><td>peas-in-a-pod or warm-Jupiter, closely spaced or gapped, plus flags</td><td>4,259 systems; the full scheme for those with three or more planets</td><td>gaps filled with a mass-radius relation</td></tr>
+      <tr><td><a href="#davoult2024"><b>Davoult et al. 2024</b></a></td><td>one mass boundary (20 Earth masses), then the slope of mass with distance</td><td>low-mass, ordered, anti-ordered, mixed</td><td>116 observed systems; mostly simulated ones</td><td>masses</td></tr>
+      <tr><td><a href="#turrini2026"><b>Turrini et al. 2026</b></a></td><td>total planet mass over stellar mass</td><td>two families</td><td>298 archive systems</td><td>a mass and a distance for every planet</td></tr>
+      <tr><td><a href="#gilbert2020"><b>Gilbert &amp; Fabrycky 2020</b></a></td><td>information-theory measures of masses and spacings</td><td>six numbers per system, then two clusters</td><td>335 Kepler systems</td><td>radii (masses estimated); three planets for gap complexity</td></tr>
+      <tr><td><a href="#weiss2018"><b>Weiss et al. 2018</b></a></td><td>correlation between neighbours</td><td>a statistical pattern</td><td>355 Kepler systems</td><td>radii and periods</td></tr>
+      <tr style="background:#f6f9fe"><td><b>This project</b></td><td>a fixed boundary in radius (2 Earth radii) and, separately, in mass (10 Earth masses); the order of the two groups</td><td>S, L, O, I, X, plus D and U</td><td>24 pilot systems so far; rules ready for the whole archive</td><td>measured values only; a limit or a missing value gives “?” and class U</td></tr>
+    </tbody></table></div>
+
+  <h2>The papers <span class="zh">逐篇介绍</span></h2>
+  <div id="papers"></div>
+
+  <h2>How our classes map onto theirs <span class="zh">我们的类别与它们的对应关系</span></h2>
+  <div class="pair"><div>
+    <p><b>O is close to Mishra’s “ordered”, but not the same.</b> On Mishra’s own 41 systems (their masses, boundary 10 Earth masses), 11 of our 14 O systems are “ordered”.
+      Their “similar” spreads over our S, L, O and X. GJ 876 is O for us and “mixed” for them.</p>
+    <p><b>Mishra’s classes ignore absolute size; ours depend on it.</b> Four giant planets of equal mass and four Earth-mass planets are both “similar” for Mishra. For us they are L and S.</p>
+    <p><b>Howe’s main class holds most of ours.</b> About four fifths of Howe’s classifiable systems are closely spaced peas in a pod, and S, L, O, I and X can all occur inside that one class.</p>
+    <p><b>Davoult et al. is the closest in spirit:</b> a size boundary plus an ordering. It uses mass, not radius, and a fitted slope, not the order of two groups.</p>
+  </div><div class="zh">
+    <p>O 接近 Mishra 的 “ordered”，但不相同：在 Mishra 自己的 41 个系统上，我们的 14 个 O 类系统里有 11 个是 “ordered”。</p>
+    <p>Mishra 的类别不看绝对大小，我们的看：四颗等质量的巨行星和四颗地球质量的行星在 Mishra 那里都是 “similar”，在我们这里分别是 L 和 S。</p>
+    <p>Howe 的最大一类（约占八成）内部可以同时出现我们的 S、L、O、I、X。</p>
+    <p>Davoult 等人的思路最接近：一个大小界线加一个顺序；但它用质量和拟合斜率。</p>
+  </div></div>
+
+  <h2>What is done already, and what is still open <span class="zh">哪些已有人做过，哪些还空着</span></h2>
+  <div class="grid c2">
+    <div class="card"><h4 style="margin-top:0">Done by others <span class="zh">别人做过的</span></h4>
+      <ul>
+        <li>Small-only, large-only or mixed systems against cold Jupiters (<a href="#chen2026">Chen et al. 2026</a>).</li>
+        <li>Size ordering of the inner system against outer giants: no relation (<a href="#heweiss2023">He &amp; Weiss 2023</a>).</li>
+        <li>How a class changes when planets are missed, for simulated systems (<a href="#davoult2024">Davoult et al. 2024</a>).</li>
+        <li>Radius and mass patterns compared on the same systems (<a href="#mishra2023a">Mishra et al. 2023a</a>, section 5.1; <a href="#recent">Otegi et al. 2022; Heron et al. 2026</a>).</li>
+      </ul></div>
+    <div class="card"><h4 style="margin-top:0">Not found in any paper <span class="zh">没有找到的</span> <span class="muted small">(a search is not proof)</span></h4>
+      <ul>
+        <li>A class for every observed system <b>with a probability</b>, by carrying the measurement errors through.</li>
+        <li>On observed systems, how often a class changes when <b>one planet is removed</b>, the <b>boundary moves</b>, or <b>later discoveries are added</b>.</li>
+        <li>Planets without data kept visible as “?” instead of dropped (Mishra) or estimated (Howe).</li>
+        <li>A <b>machine-readable catalogue</b> of labels for the whole archive.</li>
+      </ul></div>
+  </div>
+  <p class="small muted" style="margin-top:10px">The two candidate research questions that follow from this are in the <a href="report.html#question">report</a>.
+    <span class="zh">由此得出的两个候选研究问题见报告。</span></p>
+</main>
+<script src="js/common.js"></script>
+<script src="js/papers.js"></script>
+<script>PA.nav(); renderPapers(document.getElementById("papers"), true);</script>
+</body>
+</html>

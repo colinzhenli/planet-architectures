@@ -1,0 +1,21 @@
+/* One system */
+.sys-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+.sys-chips .chip { font-size: 12.5px; padding: 3px 11px; }
+.sys-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 16px; }
+.branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+@media (max-width: 900px) { .branches { grid-template-columns: 1fr; } }
+.branch h4 { margin: 0 0 8px; }
+.branch .seq { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+.branch .arrow { margin: 0 8px; color: var(--faint); }
+.branch .why { font-size: 13px; color: var(--soft); margin-top: 8px; }
+table.planets td { white-space: nowrap; }
+table.planets .err { color: var(--faint); font-size: 12px; margin-left: 3px; }
+table.planets tr.out td { opacity: 0.55; }
+.desc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.desc-grid .tile .n { font-size: 20px; }
+#raw { margin-top: 12px; }
+#raw table.data td:first-child { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; white-space: nowrap; }
+#raw table.data td.meaning { color: var(--soft); font-size: 12.5px; min-width: 240px; }
+.sys-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; }
+details.card > summary { cursor: pointer; font-weight: 600; }
+#view3d { min-height: 120px; }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How we read planetary systems · Interactive background</title>
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/background_anim.css">
+  <script defer src="../js/background_anim.js"></script>
+</head>
+<body>
+  <main>
+    <h1>How we read planetary systems <span class="zh" lang="zh">解读行星系统</span></h1>
+    <p class="lead">Move one slider at a time. Pause to compare the diagram with the numbers.
+      <span class="zh" lang="zh">一次只调一个滑块，暂停后对照图形和数值。</span></p>
+    <section id="kepler3"><h2>Kepler’s third law <span class="zh" lang="zh">开普勒第三定律</span></h2></section>
+    <section id="ellipse"><h2>Eccentricity and equal areas <span class="zh" lang="zh">偏心率与等面积定律</span></h2></section>
+    <section id="radial_velocity"><h2>Radial velocity <span class="zh" lang="zh">径向速度</span></h2></section>
+    <section id="transit"><h2>Transits <span class="zh" lang="zh">凌星</span></h2></section>
+    <section id="angles"><h2>Three different angles <span class="zh" lang="zh">三种不同的角度</span></h2></section>
+    <section id="methods"><h2>Four more ways to find planets <span class="zh" lang="zh">另外四种探测行星的方法</span></h2></section>
+    <section id="hill"><h2>Hill radius and spacing <span class="zh" lang="zh">希尔半径与行星间距</span></h2></section>
+    <section id="size_classes"><h2>Our size classes <span class="zh" lang="zh">本项目的大小分类</span></h2></section>
+  </main>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      BackgroundAnim.kinds.forEach(function (kind) {
+        var host = document.createElement("div");
+        document.getElementById(kind).appendChild(host);
+        BackgroundAnim.mount(host, kind, {});
+      });
+    });
+  </script>
+</body>
+</html>

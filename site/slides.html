@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main class="wide">
+  <div class="hero">
+    <div class="kicker">Slides <span class="zh">幻灯片</span></div>
+    <h1>Ten slides for the progress meeting</h1>
+    <p class="lead">A deck of about fifteen minutes on weeks 1 to 6, separate from the report. Under each slide is the text from its notes page:
+      what to say, and tips for presenting. The notes are a draft for the student to put into his own words.
+      <span class="zh">约十五分钟、共十页的汇报幻灯片，独立于报告。每页下面是备注页的内容：讲什么，以及汇报提示。备注只是草稿，学生需要用自己的话重讲。</span></p>
+    <p><a class="btn primary" href="../doc/slides/meeting01_full.pptx">Download the PowerPoint file</a>
+      <a class="btn" href="../doc/slides/meeting01_full.pdf">PDF</a>
+      <a class="btn" href="../doc/slides/meeting01.pptx">The short four-slide version</a></p>
+    <p class="small muted">The pictures were rendered with LibreOffice; fonts and spacing can differ slightly in PowerPoint or Keynote. Present from the downloaded file.
+      <span class="zh">下面的图是用 LibreOffice 渲染的，在 PowerPoint 或 Keynote 里字体和间距可能略有不同。请用下载的文件来讲。</span></p>
+  </div>
+  <div id="slides" class="slide-grid"></div>
+</main>
+<script src="js/common.js"></script>
+<script>
+PA.nav();
+fetch("data/slides.json").then(function (r) { return r.json(); }).then(function (slides) {
+  document.getElementById("slides").innerHTML = slides.map(function (s, i) {
+    var parts = s.notes.split(/\n\s*\n/), head = parts[0].split("\n"), say = head.slice(2).join(" "), tips = (parts[1] || "").split("\n").slice(1);
+    var number = (i + 1 < 10 ? "0" : "") + (i + 1);
+    return '<figure class="card"><img src="img/slides/s-' + number + '.png" alt="Slide ' + (i + 1) + '">' +
+      '<figcaption><b style="color:var(--ink)">' + (i + 1) + " · " + PA.esc(s.title) + '</b> <span class="muted">' + PA.esc(head[0]) + "</span>" +
+      '<p style="margin:8px 0 6px"><span class="kicker">What to say</span><br>' + PA.esc(say) + "</p>" +
+      '<span class="kicker">Tips</span><ul style="margin:4px 0 0;padding-left:18px">' + tips.map(function (t) { return "<li>" + PA.esc(t.replace(/^- /, "")) + "</li>"; }).join("") + "</ul></figcaption></figure>";
+  }).join("");
+}).catch(function () {
+  document.getElementById("slides").innerHTML = '<div class="note warn">The slide texts could not be loaded. Open the page through a local web server (see the README).</div>';
+});
+</script>
+</body>
+</html>

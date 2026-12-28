@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+<main class="wide">
+  <div class="hero">
+    <div class="kicker">Atlas <span class="zh">图集</span></div>
+    <h1>Every system under the Solar System</h1>
+    <p class="lead">The comparison plot in the style the supervisor asked for: the eight Solar System planets in a row at the top,
+      one exoplanet system per row below, all on one logarithmic distance axis. Colour and marker size give the size bin of each planet.
+      <span class="zh">按导师要求的画法：太阳系八颗行星在最上面一行，下面每行一个系外行星系统，共用同一条对数距离轴；颜色和标记大小表示行星的大小分档。</span></p>
+  </div>
+  <div class="card builder">
+    <div class="b-row">
+      <span class="b-label">Which systems <span class="zh">画哪些系统</span></span>
+      <select id="set"></select>
+      <label class="f">Found by <select id="method"><option value="">any method</option></select></label>
+      <label class="f">Sort by <select id="sort">
+        <option value="system_id">name</option><option value="n_primary DESC, system_id">number of planets</option>
+        <option value="innermost_au, system_id">innermost planet</option><option value="outermost_au DESC, system_id">outermost planet</option>
+        <option value="first_year, system_id">year of discovery</option></select></label>
+      <label class="f">Rows per page <select id="size"><option>40</option><option selected>80</option><option>200</option></select></label>
+    </div>
+    <div class="b-row">
+      <span class="b-label">Branch <span class="zh">分支</span></span>
+      <div class="seg" id="branch"><button data-b="radius" aria-pressed="true">Radius</button><button data-b="mass" aria-pressed="false">Mass</button></div>
+      <span class="muted small" id="count"></span>
+      <span class="grow"></span>
+      <button class="btn" id="save">Download this page as SVG</button>
+    </div>
+  </div>
+  <div id="gate" class="note warn" hidden></div>
+  <div id="panels" style="margin-top:14px"><div class="loading">Loading the database…</div></div>
+  <div id="legend"></div>
+  <div id="pager" class="pager"></div>
+  <div class="note" style="margin-top:26px"><b>How to read it.</b> A row shows only the planets that have been detected. Empty space means
+    nothing was found there, which is not the same as nothing being there: small planets far from their star are very hard to find.
+    Planets without a known distance cannot be drawn and are counted at the right.
+    <span class="zh">每行只画出已探测到的行星。空白表示那里没有发现行星，不等于那里没有行星：离恒星远的小型行星很难被发现。没有距离的行星画不出来，在右侧计数。</span></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/atlas.js"></script>
+</body>
+</html>

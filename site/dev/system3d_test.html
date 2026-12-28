@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planetary systems in 3D · Planetary-system architectures</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/system3d.css">
+  <style>
+    .examples { display: grid; gap: 32px; margin-top: 24px; }
+    .examples figure { min-width: 0; margin: 0; }
+    .examples figcaption { margin: 9px 3px 0; }
+    .hero .kicker { color: var(--accent); margin-bottom: 9px; }
+    @media (max-width: 600px) {
+      main { padding: 14px 10px 40px; }
+      .hero { padding: 16px 6px 0; }
+      h1 { font-size: 27px; }
+      .lead { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="kicker">Planetary-system architectures</div>
+      <h1>Planetary systems in 3D</h1>
+      <p class="lead">Drag to rotate, scroll or pinch to zoom, and right-drag or use two fingers to pan.
+        Hover for details. Select a planet or its badge to pin the data.</p>
+    </header>
+    <div class="examples">
+      <figure>
+        <div id="trappist"></div>
+        <figcaption><b>TRAPPIST-1</b> · All seven planets fit inside 0.07 AU. Turn on the Solar System to see how far away Mercury would be.</figcaption>
+      </figure>
+      <figure>
+        <div id="wasp"></div>
+        <figcaption><b>WASP-47</b> · Compare the inner three planets with c. Its mass has a lower limit and its radius is unknown.</figcaption>
+      </figure>
+      <figure>
+        <div id="cancri"></div>
+        <figcaption><b>55 Cnc</b> · Switch from radius to mass to classify the four planets with minimum masses. X is an invented example with no distance.</figcaption>
+      </figure>
+    </div>
+    <p class="small muted" style="margin-top:24px">These examples use rounded sample data to demonstrate the figure. Orbital phases and orientations are illustrative.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.140.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.140.2/examples/js/controls/OrbitControls.js"></script>
+  <script src="../js/system3d.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      const settings = {
+        radius_small_below: 2, mass_small_below: 10,
+        radius_bins: [1.6, 2, 6], mass_bins: [2, 10, 50]
+      };
+      const solar = [
+        ["Mercury", 0.387, 87.97, 0.383, 0.055], ["Venus", 0.723, 224.7, 0.949, 0.815],
+        ["Earth", 1, 365.25, 1, 1], ["Mars", 1.524, 686.98, 0.532, 0.107],
+        ["Jupiter", 5.203, 4332.6, 11.21, 317.83], ["Saturn", 9.537, 10759, 9.45, 95.16],
+        ["Uranus", 19.19, 30687, 4.01, 14.54], ["Neptune", 30.07, 60190, 3.88, 17.15]
+      ].map(([name, a_au, period_days, radius_rearth, mass_mearth]) =>
+        ({ name, a_au, period_days, radius_rearth, mass_mearth }));
+
+      function show(id, name, mass_msun, teff_k, radius_rsun, rows) {
+        const planets = rows.map(([letter, period_days, a_au, radius_rearth, mass_mearth, mass_kind,
+          eccentricity, ecc_status, inclination_deg, discovery_method, discovery_year, a_source = "reported"]) => {
+          const demo = letter === "X";
+          const radius_status = demo ? "model_estimate" : radius_rearth === null ? "missing" : "measured";
+          const hasR = radius_status === "measured";
+          const hasM = ["true_mass", "minimum_mass"].includes(mass_kind);
+          return {
+            name: name + " " + letter + (demo ? " (demo)" : ""), letter, period_days, a_au, a_source,
+            radius_rearth, radius_status, mass_mearth, mass_kind, eccentricity, ecc_status, inclination_deg,
+            radius_group: hasR ? (radius_rearth < settings.radius_small_below ? "S" : "L") : "?",
+            mass_group: hasM ? (mass_mearth < settings.mass_small_below ? "S" : "L") : "?",
+            radius_tag: hasR ? "TVNG"[settings.radius_bins.filter(v => radius_rearth >= v).length] : "?",
+            mass_tag: hasM ? (mass_mearth < 10 ? "S" : mass_mearth < 50 ? "N" : "G") : "?",
+            discovery_method, discovery_year, in_primary: !demo
+          };
+        });
+        System3D.mount(document.getElementById(id), {
+          name, star: { mass_msun, teff_k, radius_rsun }, planets, solar, settings
+        });
+      }
+
+      // Letter, days, AU, Earth radii, Earth masses, mass kind, eccentricity,
+      // eccentricity status, inclination, discovery method, year, distance source.
+      show("trappist", "TRAPPIST-1", 0.0898, 2566, 0.1192, [
+        ["b", 1.51088, 0.01154, 1.116, 1.374, "true_mass", 0.0062, "measured", 89.73, "Transit", 2016],
+        ["c", 2.42182, 0.01580, 1.097, 1.308, "true_mass", 0.0065, "measured", 89.78, "Transit", 2016],
+        ["d", 4.04961, 0.02227, 0.788, 0.388, "true_mass", 0.0084, "measured", 89.90, "Transit", 2016],
+        ["e", 6.09962, 0.02925, 0.920, 0.692, "true_mass", 0.0051, "measured", 89.79, "Transit", 2017],
+        ["f", 9.20669, 0.03849, 1.045, 1.039, "true_mass", 0.0101, "measured", 89.74, "Transit", 2017],
+        ["g", 12.3529, 0.04683, 1.129, 1.321, "true_mass", 0.0021, "measured", 89.72, "Transit", 2017],
+        ["h", 18.767, 0.06189, 0.755, 0.326, "true_mass", 0.0057, "measured", 89.81, "Transit", 2017]
+      ]);
+
+      show("wasp", "WASP-47", 1.04, 5552, 1.14, [
+        ["e", 0.7896, 0.0169, 1.83, 9.0, "true_mass", 0, "fixed_at_zero", 85.98, "Transit", 2015, "derived"],
+        ["b", 4.159, 0.051, 12.86, 374, "true_mass", 0, "fixed_at_zero", 89.0, "Transit", 2012],
+        ["d", 9.03, 0.086, 3.65, 15.5, "true_mass", 0, "fixed_at_zero", 89.36, "Transit", 2015],
+        ["c", 589.6, 1.395, null, 447, "lower_limit", 0.264, "measured", null, "Radial velocity", 2015]
+      ]);
+
+      show("cancri", "55 Cnc", 0.905, 5172, 0.943, [
+        ["e", 0.7365, 0.01544, 1.875, 7.99, "true_mass", 0, "fixed_at_zero", 83.59, "Radial velocity", 2004],
+        ["b", 14.65, 0.1134, null, 264, "minimum_mass", 0.014, "measured", null, "Radial velocity", 1996],
+        ["c", 44.4, 0.2373, null, 51.2, "minimum_mass", 0.05, "measured", null, "Radial velocity", 2002],
+        ["f", 259.9, 0.77, null, 47.8, "minimum_mass", 0.08, "measured", null, "Radial velocity", 2007],
+        ["d", 5574, 5.77, null, 1232, "minimum_mass", 0.02, "measured", null, "Radial velocity", 2002],
+        ["X", null, null, 2.6, 25, "upper_limit", null, "missing", null, null, null, "missing"]
+      ]);
+    })();
+  </script>
+</body>
+</html>

@@ -46,6 +46,21 @@ Each row is one system. Distance from the star grows to the right (each tick is 
 
 The pilot systems were chosen to show special cases, so these counts test the method; they say nothing about the Galaxy.
 
+## Descriptors: extra notes on a system
+
+A **descriptor** is an extra note on a system that never changes its class. Step 09 saves the descriptors as extra columns of `systems_classified_pilot.csv`, and step 08 prints them for the Solar System. Four are tags, each yes, no, or "unknown" when a needed value is missing:
+
+| Tag | Yes when |
+|---|---|
+| hot giant | a giant planet (at least 6 Earth radii or 50 Earth masses) has a period below 10 days |
+| compact | every period is below 100 days |
+| large gap | one period is more than 5 times the next shorter one |
+| high eccentricity | a stretched orbit: eccentricity above 0.2 even at the bottom of its error bar |
+
+The others are numbers, left empty (never 0) when they cannot be worked out. The **span** is the base-10 logarithm of the longest period over the shortest. The **period ratios** divide each period by the next shorter one. The **spacing scatter** tells how unequal those ratios are, and needs three planets. The **size scatter** does the same for radii or masses. The **ordering score** is +1 when every L planet lies outside every S planet and −1 for the reverse. The **Hill spacing** (mass branch) is the gap between two neighbours, in units of the distance within which their gravity beats the star's; a small value means they disturb each other.
+
+In the pilot, WASP-47 has a hot giant (12.9 Earth radii, 4.2 days) and a large gap (ratio 65), yet stays class U. 51 Peg b is a hot giant by mass but "unknown" by radius, because it has no measured radius.
+
 ## What comes next
 
 Once Dr Jiang agrees on the main question (Task 1), set `full_catalog_approved: true` in `code/config/classification_config.yaml`, and step 09 classifies every system. Then come the stability tests: does a class survive measurement errors, a moved boundary, or one missed planet?

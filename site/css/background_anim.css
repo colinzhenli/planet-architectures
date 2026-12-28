@@ -1,0 +1,83 @@
+/* Keep controls, type and container queries local to the teaching figures. */
+.ba {
+  --ba-blue: var(--accent, #1b64be);
+  --ba-line: var(--line, #e5e3dc);
+  --ba-soft: var(--soft, #5f5e59);
+  container-type: inline-size;
+  min-width: 0;
+  background: var(--surface, white);
+  color: var(--ink, #1c1c1a);
+  border: 1px solid var(--ba-line);
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.48;
+  font-variant-numeric: tabular-nums;
+}
+.ba .zh { font-size: .92em; color: var(--ba-soft); }
+.ba .ba-body { padding: 16px 18px; }
+.ba .ba-toolbar, .ba .ba-tabs, .ba .ba-actions {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.ba .ba-tabs { padding: 12px 18px; border-bottom: 1px solid var(--ba-line); }
+.ba .ba-toolbar { margin-bottom: 12px; }
+.ba .ba-try { flex: 1 1 240px; font-weight: 600; }
+.ba .ba-try .zh { display: block; font-weight: 400; }
+.ba button {
+  background: var(--surface, white); color: inherit; font: inherit; font-weight: 600;
+  cursor: pointer; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--ba-line);
+}
+.ba button:hover { border-color: var(--ba-blue); }
+.ba button:disabled { cursor: default; color: var(--ba-soft); background: var(--code-bg); }
+.ba .ba-play { min-width: 108px; }
+.ba .ba-play, .ba button[aria-pressed="true"] {
+  background: var(--accent-bg, #eaf2fc); border-color: transparent; color: var(--ba-blue);
+}
+.ba .ba-play:hover, .ba button[aria-pressed="true"]:hover { border-color: var(--ba-blue); }
+.ba button:focus-visible, .ba input:focus-visible { outline: 2px solid var(--ba-blue); outline-offset: 2px; }
+.ba canvas { display: block; width: 100%; background: #f8f9fb; border-radius: 9px; }
+.ba canvas.ba-drag { touch-action: pan-y; cursor: ew-resize; }
+.ba .ba-stats {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(132px,100%),1fr));
+  border-bottom: 1px solid var(--ba-line); gap: 12px 16px; padding: 14px 2px;
+}
+.ba .ba-stat {
+  color: var(--ba-soft); font-size: 13px; display: flex; flex-wrap: wrap;
+  column-gap: 4px; align-content: space-between; align-items: baseline;
+}
+.ba .ba-stat strong { flex: 0 0 100%; font-size: 19px; line-height: 1.35; color: var(--ink); }
+.ba .ba-stat:first-child strong { color: var(--ba-blue); }
+.ba .ba-sliders {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(270px,100%),1fr));
+  gap: 11px 28px; padding: 15px 2px 0;
+}
+.ba .ba-range { display: flex; align-items: baseline; align-content: space-between; gap: 4px 9px; flex-wrap: wrap; }
+.ba .ba-range output { font-weight: 650; margin-left: auto; color: var(--ba-blue); }
+.ba input[type="range"] {
+  flex: 0 0 100%; min-width: 0; height: 22px; margin: 0; padding: 0; border: none;
+  cursor: pointer; accent-color: var(--ba-blue); background: transparent;
+}
+.ba .ba-actions:not(:empty) { margin-top: 12px; }
+.ba .ba-caption { margin-top: 14px; color: var(--ba-soft); font-size: 13px; overflow-wrap: anywhere; }
+.ba .ba-formula { color: var(--ink); font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+.ba .ba-caption > div + div { margin-top: 4px; }
+.ba .ba-caption .ba-live { color: #80410b; }
+.ba .ba-take {
+  margin-top: 13px; padding: 10px 14px; border-left: 3px solid var(--ba-blue);
+  background: var(--accent-bg, #eaf2fc); border-radius: 0 8px 8px 0; font-weight: 600;
+}
+.ba .ba-take .zh { display: block; font-weight: 400; margin-top: 3px; }
+body.no-zh .ba .zh { display: none; }
+@container (min-width: 720px) {
+  .ba .ba-sliders:has(> :nth-child(4)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (min-width: 1000px) {
+  .ba .ba-sliders:has(> :nth-child(5)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@container (max-width: 580px) {
+  .ba .ba-body, .ba .ba-tabs { padding: 11px; }
+  .ba .ba-try { flex-basis: 100%; }
+  .ba .ba-stats { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 12px; }
+  .ba .ba-stat strong { font-size: 16px; overflow-wrap: anywhere; }
+  .ba .ba-sliders { grid-template-columns: minmax(0,1fr); }
+  .ba button { padding: 7px 9px; font-size: 13px; }
+}

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cheat sheet <span class="zh">分类标准速查</span></div>
+    <h1>How a system gets its class</h1>
+    <p class="lead">Three steps: decide whether a number may be used, turn each planet into a letter, read the letters from the inside out.
+      Every boundary on this page is read from the settings file, so it cannot drift from the code.
+      <span class="zh">三步：先判断一个数值能不能用，再把每颗行星变成一个字母，最后由内向外读这串字母。本页的每个界线都直接取自配置文件。</span></p>
+  </div>
+
+  <h2><span class="step">1</span> May this number be used? <span class="zh">这个数值能用吗</span></h2>
+  <p>Only a <b>measured</b> value can label a planet. The archive mixes measurements with limits, model values and assumptions, so every value first gets a status.
+    <span class="zh">只有“实测”的值才能给行星定标签。档案库里混着测量值、限值、模型值和假定值，所以每个值先要定一个状态。</span></p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Quantity</th><th>Usable when</th><th>Not usable when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Period</b> <span class="zh">周期</span></td><td><span class="chip measured">measured</span></td><td><span class="chip limit">limit</span> <span class="chip missing">missing</span>. A planet without a period cannot be put in order, so its system is U.</td></tr>
+      <tr><td><b>Radius</b> <span class="zh">半径</span></td><td><span class="chip measured">measured</span>: the planet transits, so the dip gives its size</td>
+        <td><span class="chip model">model estimate</span> (a radius quoted for a planet that does not transit) <span class="chip limit">limit</span> <span class="chip missing">missing</span></td></tr>
+      <tr><td><b>Mass</b> <span class="zh">质量</span></td><td><span class="chip measured">true mass</span> or <span class="chip minimum">minimum mass</span> (M sin i from radial velocity, kept in its own sample)</td>
+        <td><span class="chip limit">upper or lower limit</span> <span class="chip missing">missing</span>. A minimum mass is never turned into a true mass with a guessed inclination.</td></tr>
+      <tr><td><b>Eccentricity</b> <span class="zh">偏心率</span></td><td><span class="chip measured">measured</span> (fitted, with an error bar)</td>
+        <td><span class="chip model">held at 0 in the fit</span> (e = 0 with no error bar is an assumption) <span class="chip limit">limit</span> <span class="chip missing">missing</span></td></tr>
+    </tbody></table></div>
+  <p class="small muted">Values that the archive itself calculated (in its combined table, <code>pscomppars</code>) are never used: a radius worked out from a mass cannot confirm a mass class.
+    <span class="zh">档案库自己算出来的值（综合参数表里的）一律不用。</span></p>
+
+  <h2><span class="step">2</span> One planet becomes a letter <span class="zh">一颗行星 → 一个字母</span></h2>
+  <p>Radius and mass are two separate <b>branches</b> <span class="zh">分支</span>. The two boundaries are not a conversion of each other, so a planet can be L by radius and S by mass.</p>
+  <div id="lines" class="plot"></div>
+  <div class="table-wrap" style="margin-top:14px"><table class="data">
+    <thead><tr><th>Branch</th><th>S (small)</th><th>L (larger)</th><th>Finer tags <span class="zh">细分标签</span></th></tr></thead>
+    <tbody>
+      <tr><td><b>Radius</b></td><td>below <b data-set="radius_branch.small_below">2</b> Earth radii</td><td><b data-set="radius_branch.small_below">2</b> Earth radii or more</td>
+        <td><b>T</b> below <span data-set="radius_branch.terrestrial_below">1.6</span> · <b>V</b> <span data-set="radius_branch.terrestrial_below">1.6</span> to <span data-set="radius_branch.small_below">2</span> ·
+          <b>N</b> <span data-set="radius_branch.small_below">2</span> to <span data-set="radius_branch.intermediate_below">6</span> · <b>G</b> <span data-set="radius_branch.intermediate_below">6</span> or more</td></tr>
+      <tr><td><b>Mass</b></td><td>below <b data-set="mass_branch.small_below">10</b> Earth masses</td><td><b data-set="mass_branch.small_below">10</b> Earth masses or more</td>
+        <td><b>S</b> below <span data-set="mass_branch.small_below">10</span> · <b>N</b> <span data-set="mass_branch.small_below">10</span> to <span data-set="mass_branch.intermediate_below">50</span> ·
+          <b>G</b> <span data-set="mass_branch.intermediate_below">50</span> or more</td></tr>
+    </tbody></table></div>
+  <p>A planet without a usable value gets <span class="g U">?</span>. A value exactly on the boundary is L. S means “small”, not “rocky”; L includes mid-size planets, not only giants.
+    <span class="zh">没有可用值的行星记为“?”。恰好等于界线的值算 L。S 的意思是“小”，不是“岩石”；L 包含中等大小的行星，不只是巨行星。</span></p>
+
+  <h2><span class="step">3</span> Read the letters from the inside out <span class="zh">由内向外读字母 → 系统的类别</span></h2>
+  <p>Sort the planets of one star by orbital period, shortest first. Each branch gives exactly one class.</p>
+  <div class="class-grid">
+    <div class="class-card"><span class="cls S">S</span><b>only small</b><span class="zh">只有小型行星</span><div><span class="g S">S</span><span class="g S">S</span><span class="g S">S</span></div></div>
+    <div class="class-card"><span class="cls L">L</span><b>only larger</b><span class="zh">只有较大行星</span><div><span class="g L">L</span><span class="g L">L</span></div></div>
+    <div class="class-card"><span class="cls O">O</span><b>small inside larger</b><span class="zh">小的都在大的内侧</span><div><span class="g S">S</span><span class="g S">S</span><span class="g L">L</span><span class="g L">L</span></div></div>
+    <div class="class-card"><span class="cls I">I</span><b>larger inside small</b><span class="zh">大的都在小的内侧</span><div><span class="g L">L</span><span class="g L">L</span><span class="g S">S</span></div></div>
+    <div class="class-card"><span class="cls X">X</span><b>interleaved</b><span class="zh">交错</span><div><span class="g S">S</span><span class="g L">L</span><span class="g S">S</span></div></div>
+    <div class="class-card"><span class="cls D">D</span><b>one planet known</b><span class="zh">只知道一颗</span><div><span class="g S">S</span></div></div>
+    <div class="class-card"><span class="cls U">U</span><b>cannot decide</b><span class="zh">有行星没有可用值</span><div><span class="g S">S</span><span class="g U">?</span><span class="g L">L</span></div></div>
+  </div>
+  <div class="note"><b>O is a broad order, not “bigger and bigger”.</b> O only asks that every S lies inside every L. The Solar System is
+    <span class="mono">S S S S L L L L</span>, class O, although Jupiter is larger than Neptune and Mars is smaller than Earth.
+    <span class="zh">O 是粗粒度的顺序，不是“越往外越大”。它只要求所有 S 都在所有 L 的内侧。</span></div>
+  <div class="note warn"><b>A class describes what has been detected.</b> Hide the outer planets of the Solar System and it becomes class S; hide the inner ones and it becomes class L.
+    A class is never a statement about planets that have not been found. <span class="zh">类别描述的是“探测到了什么”，不是对没发现的行星的判断。</span></div>
+
+  <h3>The order of the checks <span class="zh">判定顺序</span></h3>
+  <ol class="flow">
+    <li>One planet known → <span class="cls D">D</span></li>
+    <li>A planet without a measured period, or any planet labelled “?” → <span class="cls U">U</span> (the partial sequence, such as <span class="mono">S ? L</span>, is kept)</li>
+    <li>No L → <span class="cls S">S</span>; no S → <span class="cls L">L</span></li>
+    <li>All S first, then all L → <span class="cls O">O</span>; all L first, then all S → <span class="cls I">I</span>; anything else → <span class="cls X">X</span></li>
+  </ol>
+
+  <h2>Which systems can be compared <span class="zh">样本：哪些系统能进入比较</span></h2>
+  <p>A <b>sample</b> is the list of systems that get a real class (not D, not U) in one branch. A system enters only if <b>every</b> planet has the value.</p>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Sample</th><th>A system is in it when</th><th class="num">Systems</th></tr></thead>
+    <tbody>
+      <tr><td><b>Radius</b> <span class="zh">半径样本</span></td><td>2 or more planets; every planet has a measured period and a measured radius</td><td class="num" data-sql="SELECT SUM(radius_sample) FROM systems"></td></tr>
+      <tr><td><b>True mass</b> <span class="zh">真实质量样本</span></td><td>2 or more planets; every planet has a measured period and a true mass</td><td class="num" data-sql="SELECT SUM(true_mass_sample) FROM systems"></td></tr>
+      <tr><td><b>Minimum mass</b> <span class="zh">最小质量样本</span></td><td>every planet has a true or a minimum mass, and at least one is a minimum mass</td><td class="num" data-sql="SELECT SUM(minimum_mass_sample) FROM systems"></td></tr>
+      <tr><td><b>Common</b> <span class="zh">共同样本</span></td><td>in the radius sample and in the true-mass sample</td><td class="num" data-sql="SELECT SUM(common_sample) FROM systems"></td></tr>
+    </tbody></table></div>
+
+  <h2 id="descriptors">Descriptors: notes that never change the class <span class="zh">描述符：不改变类别的附加说明</span></h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Descriptor</th><th>Rule</th></tr></thead>
+    <tbody>
+      <tr><td><b>content</b> <span class="zh">组成</span></td><td>counts of small, intermediate and giant planets; <code>all-T</code>, <code>all-N</code>, <code>all-G</code>, <code>all-S</code>, <code>mixed</code>, or <code>unknown</code> when a planet is “?”</td></tr>
+      <tr><td><b>hot giant</b> <span class="zh">热巨行星</span></td><td>a G planet with a period below <b data-set="descriptors.hot_giant_period_days">10</b> days; unknown when a close-in planet has no usable size</td></tr>
+      <tr><td><b>compact</b> <span class="zh">紧凑</span></td><td>every period below <b data-set="descriptors.compact_period_days">100</b> days (the observed extent, not how tightly packed)</td></tr>
+      <tr><td><b>large gap</b> <span class="zh">大间隙</span></td><td>the largest ratio of neighbouring periods is above <b data-set="descriptors.large_gap_period_ratio">5</b>; a gap may hide undetected planets</td></tr>
+      <tr><td><b>high eccentricity</b> <span class="zh">高偏心率（探索性）</span></td><td>a fitted eccentricity above <b data-set="descriptors.high_eccentricity_above">0.2</b> even at the bottom of its error bar</td></tr>
+      <tr><td><b>period span</b> <span class="zh">周期跨度</span></td><td>log<sub>10</sub>(longest period / shortest period)</td></tr>
+      <tr><td><b>spacing scatter</b> <span class="zh">间距离散度</span></td><td>standard deviation of log<sub>10</sub> of the neighbouring period ratios; needs three planets</td></tr>
+      <tr><td><b>size scatter</b> <span class="zh">大小离散度</span></td><td>standard deviation of log<sub>10</sub> of the radii (or masses)</td></tr>
+      <tr><td><b>ordering score</b> <span class="zh">排序得分</span></td><td>every pair of one S and one L scores +1 if the L is farther out, −1 if it is farther in; the score is the average.
+        +1 for O, −1 for I, in between for X; <b>empty, not 0</b>, for S-only and L-only systems</td></tr>
+      <tr><td><b>Hill spacing</b> <span class="zh">希尔间距</span></td><td>(a<sub>2</sub> − a<sub>1</sub>) / R<sub>H</sub> with R<sub>H</sub> = [(m<sub>1</sub> + m<sub>2</sub>) / (3 M<sub>★</sub>)]<sup>1/3</sup> · (a<sub>1</sub> + a<sub>2</sub>) / 2.
+        Mass branch only; not for sky-projected separations; an upper limit when a mass is a minimum mass. Jupiter and Saturn: 7.9</td></tr>
+    </tbody></table></div>
+
+  <h2>Worked examples <span class="zh">例子（点开可看该系统）</span></h2>
+  <div id="examples" class="plot"></div>
+  <div id="examples-legend"></div>
+  <p class="small muted" style="margin-top:8px">Radius branch. The mass branch can differ: Kepler-36 is O by radius and S by mass, because its outer planet is larger than 2 Earth radii but lighter than 10 Earth masses.
+    <span class="zh">这是半径分支。质量分支可能不同：Kepler-36 按半径是 O，按质量是 S。</span></p>
+</main>
+<script src="js/common.js"></script>
+<script>
+PA.nav();
+PA.db().then(function () {
+  PA.fillSettings();
+  // the two number lines, drawn from the boundaries in the settings
+  var r = PA.settings.radius_branch, m = PA.settings.mass_branch, solar = PA.q("SELECT * FROM solar_system ORDER BY a_au");
+  function line(y, title, lo, hi, cuts, tags, split, key, unit) {
+    var w = 1000, x0 = 150, x1 = 960;
+    function x(v) { return x0 + (x1 - x0) * (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)); }
+    var s = '<text x="10" y="' + (y + 5) + '" font-size="13" font-weight="600">' + title + "</text>";
+    var edges = [lo].concat(cuts).concat([hi]);
+    tags.forEach(function (tag, i) {
+      var small = edges[i + 1] <= split;
+      s += '<rect x="' + x(edges[i]) + '" y="' + (y - 13) + '" width="' + (x(edges[i + 1]) - x(edges[i])) + '" height="26" fill="' + (small ? "#dbe9fb" : "#fbdcdb") + '" stroke="#fff" stroke-width="2"/>' +
+        '<text x="' + (x(edges[i]) + x(edges[i + 1])) / 2 + '" y="' + (y + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="' + (small ? "#17519b" : "#a12322") + '">' + tag + "</text>";
+    });
+    cuts.forEach(function (c) { s += '<text x="' + x(c) + '" y="' + (y + 30) + '" text-anchor="middle" font-size="11.5" fill="#5f5e59">' + c + "</text>"; });
+    s += '<text x="' + x(split) + '" y="' + (y - 20) + '" text-anchor="middle" font-size="11.5" font-weight="700">S | L</text>';
+    solar.forEach(function (p, i) {
+      var v = p[key]; s += '<circle cx="' + x(v) + '" cy="' + (y + 46) + '" r="3.5" fill="#1c1c1a"/><text x="' + x(v) + '" y="' + (y + 60 + (i % 2) * 11) + '" text-anchor="middle" font-size="10" fill="#5f5e59">' + p.name + "</text>";
+    });
+    s += '<text x="' + x1 + '" y="' + (y + 30) + '" text-anchor="end" font-size="11" fill="#8f8e88">' + unit + ", logarithmic</text>";
+    return s;
+  }
+  document.getElementById("lines").innerHTML = '<svg viewBox="0 0 1000 230" width="100%">' +
+    line(40, "Radius", 0.3, 25, [r.terrestrial_below, r.small_below, r.intermediate_below], ["T", "V", "N", "G"], r.small_below, "radius_rearth", "Earth radii") +
+    line(150, "Mass", 0.04, 5000, [m.small_below, m.intermediate_below], ["S", "N", "G"], m.small_below, "mass_mearth", "Earth masses") + "</svg>";
+  // worked examples
+  var ids = ["TRAPPIST-1", "Kepler-223", "Kepler-11", "Kepler-36", "Kepler-101", "K2-3", "WASP-47", "51 Peg"];
+  PA.drawRows(document.getElementById("examples"), [PA.solarRow("radius")].concat(PA.systemRows(ids, "radius")), { branch: "radius", width: 1040 });
+  document.getElementById("examples-legend").innerHTML = PA.legend("radius");
+}).catch(function (error) { PA.fail(document.getElementById("lines"), error); });
+</script>
+</body>
+</html>

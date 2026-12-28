@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data gallery · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+<main class="wide">
+  <div class="hero">
+    <div class="kicker">Data gallery <span class="zh">数据画廊</span></div>
+    <h1>Every planet and every system, searchable with SQL</h1>
+    <p class="lead">The frozen copy of the NASA Exoplanet Archive lives in one small database. Build a question with
+      the form, or write the SQL yourself; then open any system to see it drawn.
+      <span class="zh">冻结的档案库数据放在一个小数据库里。可以用下面的表单拼出查询，也可以直接写 SQL；点任意一个系统即可看它的示意图。</span></p>
+  </div>
+
+  <div id="stats" class="grid c4 stats"><div class="loading">Loading the database…</div></div>
+
+  <div class="grid c3" id="charts" style="margin-top:14px"></div>
+
+  <h2>Find a system by name <span class="zh">按名称找系统</span></h2>
+  <div class="card finder">
+    <input id="find-name" list="all-systems" placeholder="Type a star name, e.g. TRAPPIST-1, Kepler-11, 55 Cnc" autocomplete="off" spellcheck="false">
+    <datalist id="all-systems"></datalist>
+    <button class="btn primary" id="find-go">Open</button>
+    <span class="muted small" id="find-hint"></span>
+  </div>
+
+  <h2>Ask the database <span class="zh">向数据库提问</span></h2>
+  <div class="card builder">
+    <div class="b-row">
+      <span class="b-label">Search in <span class="zh">查哪张表</span></span>
+      <div id="table-choice" class="seg"></div>
+      <span class="muted small" id="table-hint"></span>
+    </div>
+    <div class="b-row">
+      <span class="b-label">Ready-made questions <span class="zh">现成的问题</span></span>
+      <div id="presets" class="presets"></div>
+    </div>
+    <div class="b-row top">
+      <span class="b-label">Conditions <span class="zh">条件</span></span>
+      <div class="grow">
+        <div id="filters"></div>
+        <button class="btn" id="add-filter">+ Add a condition</button>
+        <span class="muted small">All conditions must hold (AND).</span>
+      </div>
+    </div>
+    <div class="b-row">
+      <span class="b-label">Sort and size <span class="zh">排序与条数</span></span>
+      <label class="f">Sort by <select id="sort-col"></select></label>
+      <label class="f">Order <select id="sort-dir"><option value="ASC">smallest first</option><option value="DESC">largest first</option></select></label>
+      <label class="f">Rows at most <select id="limit"><option>100</option><option selected>500</option><option>2000</option><option>10000</option></select></label>
+    </div>
+    <details class="b-cols">
+      <summary>Columns to show <span class="zh">显示哪些列</span> <span class="muted small" id="cols-count"></span></summary>
+      <div id="cols"></div>
+    </details>
+    <div class="b-row top">
+      <span class="b-label">SQL <span class="zh">生成的查询语句，可直接修改</span></span>
+      <div class="grow">
+        <textarea id="sql" class="sql" spellcheck="false"></textarea>
+        <div class="b-actions">
+          <button class="btn primary" id="run">Run</button>
+          <button class="btn" id="from-form">Rebuild from the form</button>
+          <span class="muted small">Tables: <code>planets</code>, <code>systems</code>, <code>classes</code>, <code>solar_system</code>,
+            <code>columns</code> (what every column means), <code>meta</code>. The database is a copy in your browser: nothing you run can change the data.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-head">
+    <h2 id="result-title">Result</h2>
+    <span class="grow"></span>
+    <div class="seg" id="view-choice">
+      <button data-v="table" aria-pressed="true">Table</button>
+      <button data-v="cards" aria-pressed="false">Drawings <span class="zh">示意图</span></button>
+    </div>
+    <div class="seg" id="branch-choice" hidden>
+      <button data-b="radius" aria-pressed="true">Radius</button>
+      <button data-b="mass" aria-pressed="false">Mass</button>
+    </div>
+    <button class="btn" id="download">Download CSV</button>
+  </div>
+  <div id="result-note" class="muted small"></div>
+  <div id="result"></div>
+  <div id="pager" class="pager"></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/gallery.js"></script>
+</body>
+</html>

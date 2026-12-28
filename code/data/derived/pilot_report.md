@@ -4,6 +4,8 @@ Made by `scripts/09_classify_systems.py` from snapshot `data/raw/2026-11-23`. Do
 
 S/L boundary: radius 2.0 Earth radii, mass 10 Earth masses. A planet is 'near the boundary' when it is closer than 2 error bars.
 
+The 'descriptors' line under each class is an extra note that does not change the class: a hot giant is a giant planet with a period below 10 days, and a system is compact when every period is below 100 days. The full list is in `systems_classified_pilot.csv`.
+
 ## TRAPPIST-1
 
 Why it is in the pilot: seven transiting planets, a well-known compact system.
@@ -19,7 +21,9 @@ Why it is in the pilot: seven transiting planets, a well-known compact system.
 | TRAPPIST-1 h | 18.773 | 0.0619 (reported) | 0.755 (+0.014 -0.014) | measured | 0.326 (+0.02 -0.02) | true_mass | Agol et al. 2021 |
 
 - **radius branch:** `S S S S S S S` -> class **S** (radius_sample)
+  - descriptors: content all-T; hot giant no; compact yes; largest period ratio 1.67 after TRAPPIST-1 c; ordering score -
 - **mass branch:** `S S S S S S S` -> class **S** (true_mass_sample)
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 1.67 after TRAPPIST-1 c; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1
 
 ## KOI-351
@@ -38,7 +42,9 @@ Why it is in the pilot: Kepler-90, eight planets, the highest multiplicity; the 
 | KOI-351 h | 331.6 | 0.996 (derived) | - | missing | 203 (+16 -16) | true_mass | Shaw et al. 2025 |
 
 - **radius branch:** `S S S L L L ? ?` -> class **U** - 2 member(s) without a usable radius - 1 planet(s) near the boundary
+  - descriptors: content unknown; hot giant no; compact no; largest period ratio 4.13 after Kepler-90 i; ordering score -
 - **mass branch:** `? ? ? ? ? ? L L` -> class **U** - 6 member(s) without a usable mass
+  - descriptors: content unknown; hot giant unknown; compact no; largest period ratio 4.13 after Kepler-90 i; ordering score -
 - The default row has no radius for KOI-351 g, but Weiss et al. 2024 reports 7.718
 - The default row has no radius for KOI-351 h, but Weiss et al. 2024 reports 11.25
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/KOI-351
@@ -57,7 +63,9 @@ Why it is in the pilot: six transiting planets.
 | Kepler-11 g | 118.38 | 0.466 (reported) | 3.33 (+0.06 -0.08) | measured | 25 (no error) | upper_limit | Lissauer et al. 2013 |
 
 - **radius branch:** `S L L L L L` -> class **O** (radius_sample)
+  - descriptors: content mixed; hot giant no; compact no; largest period ratio 2.54 after Kepler-11 f; ordering score +1.00
 - **mass branch:** `S S S S S ?` -> class **U** - 1 member(s) without a usable mass - 1 planet(s) near the boundary
+  - descriptors: content unknown; hot giant no; compact no; largest period ratio 2.54 after Kepler-11 f; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-11
 
 ## Kepler-20
@@ -74,7 +82,9 @@ Why it is in the pilot: transiting planets plus one member found only by radial 
 | Kepler-20 d | 77.611 | 0.347 (reported) | 2.606 (+0.053 -0.039) | measured | 13.4 (+3.7 -3.6) | true_mass | Bonomo et al. 2023 |
 
 - **radius branch:** `S S L S ? L` -> class **U** - 1 member(s) without a usable radius
+  - descriptors: content unknown; hot giant no; compact yes; largest period ratio 2.22 after Kepler-20 g; ordering score -
 - **mass branch:** `S ? L ? L L` -> class **U** - 2 member(s) without a usable mass - 3 planet(s) near the boundary
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 2.22 after Kepler-20 g; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-20
 
 ## 55 Cnc
@@ -90,7 +100,9 @@ Why it is in the pilot: one transiting planet plus radial-velocity giants; star 
 | 55 Cnc d | 4799 | 5.6 (reported) | - | missing | 1214 (+41 -41) | minimum_mass | Moutou et al. 2026 |
 
 - **radius branch:** `S ? ? ? ?` -> class **U** - 4 member(s) without a usable radius
+  - descriptors: content unknown; hot giant no; compact no; largest period ratio 19.89 after 55 Cnc e; ordering score -
 - **mass branch:** `S L L L L` -> class **O** (minimum_mass_sample)
+  - descriptors: content mixed; hot giant no; compact no; largest period ratio 19.89 after 55 Cnc e; ordering score +1.00
 - The archive counts 7 planets in the whole stellar system; this host has 5 rows
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc
 
@@ -104,7 +116,9 @@ Why it is in the pilot: the companion star of 55 Cnc, with planets of its own.
 | 55 Cnc B c | 33.747 | 0.13 (reported) | - | missing | 5.3 (+1.4 -1.4) | minimum_mass | Moutou et al. 2026 |
 
 - **radius branch:** `? ?` -> class **U** - 2 member(s) without a usable radius
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 4.96 after 55 Cnc B b; ordering score -
 - **mass branch:** `S S` -> class **S** (minimum_mass_sample)
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 4.96 after 55 Cnc B b; ordering score -
 - The archive counts 7 planets in the whole stellar system; this host has 2 rows
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc%20B
 
@@ -120,7 +134,9 @@ Why it is in the pilot: named in the guideline (Appendix D4): the small inner pl
 | GJ 876 e | 124.26 | 0.334 (reported) | - | missing | 14.6 (+1.7 -1.7) | true_mass | Rivera et al. 2010 |
 
 - **radius branch:** `? ? ? ?` -> class **U** - 4 member(s) without a usable radius
+  - descriptors: content unknown; hot giant unknown; compact no; largest period ratio 15.53 after GJ 876 d; ordering score -
 - **mass branch:** `S L L L` -> class **O** (true_mass_sample)
+  - descriptors: content mixed; hot giant no; compact no; largest period ratio 15.53 after GJ 876 d; ordering score +1.00
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/GJ%20876
 
 ## LP 890-9
@@ -133,7 +149,9 @@ Why it is in the pilot: named in the guideline (Appendix D4): its masses are upp
 | LP 890-9 c | 8.4575 | 0.0398 (reported) | 1.367 (+0.055 -0.039) | measured | 25.3 (no error) | upper_limit | Delrez et al. 2022 |
 
 - **radius branch:** `S S` -> class **S** (radius_sample)
+  - descriptors: content all-T; hot giant no; compact yes; largest period ratio 3.10 after LP 890-9 b; ordering score -
 - **mass branch:** `? ?` -> class **U** - 2 member(s) without a usable mass
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 3.10 after LP 890-9 b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/LP%20890-9
 
 ## WASP-47
@@ -148,7 +166,9 @@ Why it is in the pilot: a hot giant with close small neighbours.
 | WASP-47 c | 589.57 | 1.4 (derived) | - | missing | 447 (+18 -22) | lower_limit | Nascimbeni et al. 2023 |
 
 - **radius branch:** `S L L ?` -> class **U** - 1 member(s) without a usable radius
+  - descriptors: content unknown; hot giant yes; compact no; largest period ratio 65.29 after WASP-47 d; ordering score -
 - **mass branch:** `S L L ?` -> class **U** - 1 member(s) without a usable mass - 1 planet(s) near the boundary
+  - descriptors: content unknown; hot giant yes; compact no; largest period ratio 65.29 after WASP-47 d; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/WASP-47
 
 ## Kepler-101
@@ -161,7 +181,9 @@ Why it is in the pilot: two planets, the larger one reported inside the smaller 
 | Kepler-101 c | 6.0298 | 0.0684 (reported) | 1.25 (+0.19 -0.17) | measured | 3.78 (no error) | upper_limit | Bonomo et al. 2014 |
 
 - **radius branch:** `L S` -> class **I** (radius_sample)
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 1.73 after Kepler-101 b; ordering score -1.00
 - **mass branch:** `L ?` -> class **U** - 1 member(s) without a usable mass
+  - descriptors: content unknown; hot giant yes; compact yes; largest period ratio 1.73 after Kepler-101 b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-101
 
 ## GJ 9827
@@ -175,7 +197,9 @@ Why it is in the pilot: three planets, one with a radius close to 2 Earth radii.
 | GJ 9827 d | 6.2018 | 0.053 (reported) | 1.98 (+0.11 -0.1) | measured | 3.02 (+0.58 -0.57) | true_mass | Piaulet-Ghorayeb et al. 2024 |
 
 - **radius branch:** `S S S` -> class **S** (radius_sample) - 1 planet(s) near the boundary
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 3.02 after GJ 9827 b; ordering score -
 - **mass branch:** `S S S` -> class **S** (true_mass_sample)
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 3.02 after GJ 9827 b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/GJ%209827
 
 ## K2-3
@@ -189,7 +213,9 @@ Why it is in the pilot: three planets with radii on both sides of the boundary.
 | K2-3 d | 44.556 | 0.201 (reported) | 1.458 (+0.056 -0.051) | measured | 2.2 (no error) | upper_limit | Diamond-Lowe et al. 2022 |
 
 - **radius branch:** `L S S` -> class **I** (radius_sample) - 1 planet(s) near the boundary
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 2.45 after K2-3 b; ordering score -1.00
 - **mass branch:** `S S ?` -> class **U** - 1 member(s) without a usable mass
+  - descriptors: content unknown; hot giant no; compact yes; largest period ratio 2.45 after K2-3 b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/K2-3
 
 ## HD 219134
@@ -204,7 +230,9 @@ Why it is in the pilot: six planets, some with radius lower limits and some mark
 | HD 219134 h | 2247 | 3.11 (reported) | - | missing | 108.1 (+6.4 -6.4) | minimum_mass | Vogt et al. 2015 |
 
 - **radius branch:** `S S ? ?` -> class **U** - 2 member(s) without a usable radius
+  - descriptors: content unknown; hot giant no; compact no; largest period ratio 47.95 after HD 219134 d; ordering score -
 - **mass branch:** `S S L L` -> class **O** (minimum_mass_sample)
+  - descriptors: content mixed; hot giant no; compact no; largest period ratio 47.95 after HD 219134 d; ordering score +1.00
 - Left out as controversial: HD 219134 f, HD 219134 g
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/HD%20219134
 
@@ -220,7 +248,9 @@ Why it is in the pilot: four directly imaged giants on very wide orbits.
 | HR 8799 e | - | 16.4 (reported) | 13.11 (+1.5 -1.2) | model_estimate | 3178 (+2.2e+03 -1.3e+03) | true_mass | Gravity Collaboration et al. 2019 |
 
 - **radius branch:** `? ? ?  [+1 not placed]` -> class **U** - 1 member(s) without a usable orbital period
+  - descriptors: content unknown; hot giant unknown; compact no; largest period ratio 2.46 after HR 8799 c; ordering score -
 - **mass branch:** `L L L  [+1 not placed]` -> class **U** - 1 member(s) without a usable orbital period
+  - descriptors: content all-G; hot giant unknown; compact no; largest period ratio 2.46 after HR 8799 c; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/HR%208799
 
 ## OGLE-2006-BLG-109L
@@ -233,7 +263,9 @@ Why it is in the pilot: two planets found by microlensing.
 | OGLE-2006-BLG-109L c | 4927.5 | 4.5 (projected) | - | missing | 86 (+7 -7) | true_mass | Bennett et al. 2010 |
 
 - **radius branch:** `? ?` -> class **U** - 2 member(s) without a usable radius
+  - descriptors: content unknown; hot giant no; compact no; largest period ratio 2.76 after OGLE-2006-BLG-109L b; ordering score -
 - **mass branch:** `L L` -> class **L** (true_mass_sample)
+  - descriptors: content all-G; hot giant no; compact no; largest period ratio 2.76 after OGLE-2006-BLG-109L b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/OGLE-2006-BLG-109L
 
 ## Kepler-16
@@ -245,7 +277,9 @@ Why it is in the pilot: a single planet orbiting two stars (circumbinary).
 | Kepler-16 b | 228.78 | 0.705 (reported) | 8.449 (+0.029 -0.029) | measured | 105.8 (+5.1 -5.1) | true_mass | Doyle et al. 2011 |
 
 - **radius branch:** `L` -> class **D**
+  - descriptors: content all-G; hot giant no; compact no; largest period ratio -; ordering score -
 - **mass branch:** `L` -> class **D**
+  - descriptors: content all-G; hot giant no; compact no; largest period ratio -; ordering score -
 - Circumbinary: the planets orbit two stars
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-16
 
@@ -258,7 +292,9 @@ Why it is in the pilot: a single planet found by radial velocity.
 | 51 Peg b | 4.2308 | 0.052 (reported) | - | missing | 193.9 (+19 -16) | true_mass | Cont et al. 2026 |
 
 - **radius branch:** `?` -> class **D**
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio -; ordering score -
 - **mass branch:** `L` -> class **D**
+  - descriptors: content all-G; hot giant yes; compact yes; largest period ratio -; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg
 
 ## Kepler-223
@@ -273,7 +309,9 @@ Why it is in the pilot: four planets of similar size.
 | Kepler-223 e | 19.726 | 0.149 (derived) | 4.6 (+0.27 -0.41) | measured | 4.8 (+1.4 -1.2) | true_mass | Mills et al. 2016 |
 
 - **radius branch:** `L L L L` -> class **L** (radius_sample)
+  - descriptors: content all-N; hot giant no; compact yes; largest period ratio 1.50 after Kepler-223 c; ordering score -
 - **mass branch:** `S S S S` -> class **S** (true_mass_sample) - 1 planet(s) near the boundary
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 1.50 after Kepler-223 c; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-223
 
 ## Kepler-444
@@ -289,7 +327,9 @@ Why it is in the pilot: five planets smaller than Earth.
 | Kepler-444 f | 9.7405 | 0.0811 (reported) | 0.741 (+0.041 -0.04) | measured | - | missing | Campante et al. 2015 |
 
 - **radius branch:** `S S S S S` -> class **S** (radius_sample)
+  - descriptors: content all-T; hot giant no; compact yes; largest period ratio 1.36 after Kepler-444 c; ordering score -
 - **mass branch:** `? ? ? ? ?` -> class **U** - 5 member(s) without a usable mass
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 1.36 after Kepler-444 c; ordering score -
 - The default row has no mass for Kepler-444 d, but Hadden & Lithwick 2017 reports 0.2
 - The default row has no mass for Kepler-444 e, but Hadden & Lithwick 2017 reports 0.1
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-444
@@ -308,7 +348,9 @@ Why it is in the pilot: six transiting planets with measured masses.
 | TOI-178 g | 20.717 | 0.128 (derived) | 2.939 (+0.057 -0.055) | measured | 4.4 (+0.39 -0.37) | true_mass | Leleu et al. 2024 |
 
 - **radius branch:** `S S L L L L` -> class **O** (radius_sample)
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 2.02 after TOI-178 c; ordering score +1.00
 - **mass branch:** `S S S S S S` -> class **S** (true_mass_sample)
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 2.02 after TOI-178 c; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/TOI-178
 
 ## HD 20781
@@ -323,7 +365,9 @@ Why it is in the pilot: four radial-velocity planets; the companion star HD 2078
 | HD 20781 e | 85.507 | 0.337 (reported) | - | missing | 14.03 (+1.6 -1.6) | minimum_mass | Udry et al. 2019 |
 
 - **radius branch:** `? ? ? ?` -> class **U** - 4 member(s) without a usable radius
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 2.93 after HD 20781 d; ordering score -
 - **mass branch:** `S S L L` -> class **O** (minimum_mass_sample) - 1 planet(s) near the boundary
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 2.93 after HD 20781 d; ordering score +1.00
 - The archive counts 5 planets in the whole stellar system; this host has 4 rows
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/HD%2020781
 
@@ -337,7 +381,9 @@ Why it is in the pilot: two neighbouring planets of very different size.
 | Kepler-36 c | 16.219 | 0.127 (derived) | 3.679 (+0.096 -0.091) | measured | 7.13 (+0.18 -0.18) | true_mass | Vissapragada et al. 2020 |
 
 - **radius branch:** `S L` -> class **O** (radius_sample)
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 1.17 after Kepler-36 b; ordering score +1.00
 - **mass branch:** `S S` -> class **S** (true_mass_sample)
+  - descriptors: content all-S; hot giant no; compact yes; largest period ratio 1.17 after Kepler-36 b; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-36
 
 ## TOI-1749
@@ -351,7 +397,9 @@ Why it is in the pilot: three planets whose masses are upper limits.
 | TOI-1749 d | 9.0497 | 0.0707 (reported) | 2.52 (+0.15 -0.15) | measured | 15 (no error) | upper_limit | Fukui et al. 2021 |
 
 - **radius branch:** `S L L` -> class **O** (radius_sample) - 1 planet(s) near the boundary
+  - descriptors: content mixed; hot giant no; compact yes; largest period ratio 2.01 after TOI-1749 c; ordering score +1.00
 - **mass branch:** `? ? ?` -> class **U** - 3 member(s) without a usable mass
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 2.01 after TOI-1749 c; ordering score -
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/TOI-1749
 
 ## Kepler-186
@@ -366,6 +414,8 @@ Why it is in the pilot: five planets, the outermost one marked controversial by 
 | Kepler-186 e | 22.408 | 0.11 (reported) | 1.27 (+0.15 -0.14) | measured | - | missing | Quintana et al. 2014 |
 
 - **radius branch:** `S S S S` -> class **S** (radius_sample)
+  - descriptors: content all-T; hot giant no; compact yes; largest period ratio 1.87 after Kepler-186 b; ordering score -
 - **mass branch:** `? ? ? ?` -> class **U** - 4 member(s) without a usable mass
+  - descriptors: content unknown; hot giant unknown; compact yes; largest period ratio 1.87 after Kepler-186 b; ordering score -
 - Left out as controversial: Kepler-186 f
 - Archive page: https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-186

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/background_anim.css">
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Background <span class="zh">背景知识</span></div>
+    <h1>The physics behind the numbers</h1>
+    <p class="lead">Eight ideas that the whole project rests on, each with something to move. Change a slider and watch what happens to the number that is measured.
+      <span class="zh">整个项目依赖的八个概念，每个都配一个可以动手的小实验：拖动滑块，看被测量的那个数怎么变。</span></p>
+    <div class="note"><b>Why it matters here.</b> Almost every gap in our tables comes from physics: a transit gives a radius and no mass, a wobbling star gives only a minimum mass,
+      and an orbit seen face-on gives nothing at all. Knowing this explains why most systems end up as class U.
+      <span class="zh">为什么要懂这些：我们表里几乎每一处“缺数据”都有物理原因。凌星只给半径、不给质量；恒星的摆动只给最小质量；正对我们的轨道什么都测不到。明白这一点，就明白为什么大多数系统最后是 U 类。</span></div>
+    <div class="toc card" style="margin-top:14px"><b>On this page</b>
+      <a href="#kepler3">1 · Kepler’s third law: farther means slower <span class="zh">开普勒第三定律</span></a>
+      <a href="#ellipse">2 · Ellipses and eccentricity <span class="zh">椭圆轨道与偏心率</span></a>
+      <a href="#radial_velocity">3 · A wobbling star gives a minimum mass <span class="zh">视向速度法：只能得到最小质量</span></a>
+      <a href="#transit">4 · A dip in brightness gives a radius <span class="zh">凌星法：得到半径</span></a>
+      <a href="#angles">5 · Three angles that get confused <span class="zh">三个容易混淆的角</span></a>
+      <a href="#methods">6 · Four more ways to find a planet <span class="zh">另外四种探测方法</span></a>
+      <a href="#hill">7 · How close is too close: the Hill spacing <span class="zh">希尔间距</span></a>
+      <a href="#size_classes">8 · Our S and L, on a number line <span class="zh">数轴上的 S 与 L</span></a>
+      <a href="#which">Which method gives what, in our data <span class="zh">我们的数据里，哪种方法给出什么</span></a>
+    </div>
+  </div>
+
+  <h2 id="kepler3"><span class="step">1</span> Kepler’s third law <span class="zh">开普勒第三定律</span></h2>
+  <p>The time a planet needs for one orbit depends only on its distance from the star and on the star’s mass: a³ = M★ · P², with a in AU, P in years and M★ in solar masses.
+    An <span class="term">AU<span class="zh">天文单位</span></span> is the distance from the Sun to the Earth.</p>
+  <p class="zh">行星转一圈的时间只取决于它离恒星多远、恒星有多重：a³ = M★ · P²（a 用天文单位，P 用年，M★ 用太阳质量）。离得越远转得越慢；恒星越重转得越快。所以同一颗恒星周围，“按周期排序”就等于“按距离排序”，我们的分类规则正是按周期由内向外排的。</p>
+  <div class="anim" data-kind="kepler3"></div>
+  <p class="small muted">In this project: 2,309 planets have no published distance, so the plots use the distance worked out from the period and the star’s mass with this law (marked “derived”).
+    <span class="zh">本项目中：有 2,309 颗行星没有发表的轨道距离，画图时用这条定律由周期和恒星质量推算（标为 derived）。</span></p>
+
+  <h2 id="ellipse"><span class="step">2</span> Ellipses and eccentricity <span class="zh">椭圆轨道与偏心率</span></h2>
+  <p>Real orbits are ellipses with the star at one focus. The <span class="term">eccentricity<span class="zh">偏心率</span></span> e says how stretched the ellipse is: 0 is a circle. A planet moves fastest when it is closest to its star.</p>
+  <p class="zh">真实的轨道是椭圆，恒星在一个焦点上。偏心率 e 表示椭圆有多扁：e = 0 是圆。行星离恒星最近时跑得最快（相等时间扫过相等面积）。偏心率大，往往说明这个系统经历过剧烈的引力扰动。</p>
+  <div class="anim" data-kind="ellipse"></div>
+  <p class="small muted">In this project: an eccentricity of exactly 0 with no error bar is usually an assumption made in the fit, not a measurement. We label 686 such values “held at 0” and do not count them as measured.
+    <span class="zh">本项目中：恰好等于 0 且没有误差的偏心率，通常是拟合时的假定，不是测量。这样的值有 686 个，我们标为“固定为 0”，不算实测。</span></p>
+
+  <h2 id="radial_velocity"><span class="step">3</span> A wobbling star gives a minimum mass <span class="zh">视向速度法：只能得到最小质量</span></h2>
+  <p>A planet pulls on its star, so the star moves in a small circle. Its light shifts to the blue when it comes towards us and to the red when it moves away
+    (<span class="term">Doppler effect<span class="zh">多普勒效应</span></span>). The size of the shift gives the star’s speed along our line of sight, and that gives the planet’s mass times sin i, where i is the tilt of the orbit.</p>
+  <p class="zh">行星也在拉恒星，所以恒星绕着两者的质心转小圈。恒星朝我们运动时谱线偏蓝，远离时偏红（多普勒效应）。偏移的大小给出恒星在视线方向上的速度，再由动量守恒得到行星质量——但只是“质量 × sin i”，i 是轨道的倾角。轨道侧对我们（i = 90°）时测到的是真实质量；正对我们（i = 0°）时什么都测不到。因为 i 通常未知，所以得到的只是<b>最小质量</b>。试试下面的“换一颗曲线相同的行星”：一颗更重、倾角更小的行星会给出完全一样的曲线。</p>
+  <div class="anim" data-kind="radial_velocity"></div>
+  <p class="small muted">In this project: 949 planets have only a minimum mass. They get their own sample, and a minimum mass is never turned into a true mass with a guessed tilt.
+    <span class="zh">本项目中：949 颗行星只有最小质量。它们单独成一个样本；我们从不用猜测的倾角把最小质量换算成真实质量。</span></p>
+
+  <h2 id="transit"><span class="step">4</span> A dip in brightness gives a radius <span class="zh">凌星法：得到半径</span></h2>
+  <p>When a planet passes in front of its star, the star dims by the fraction of its disc that is covered: (planet radius / star radius)². The time between dips is the period.
+    A <span class="term">transit<span class="zh">凌星</span></span> says nothing about the planet’s mass.</p>
+  <p class="zh">行星从恒星前面经过时，恒星变暗的比例等于被挡住的面积比例：（行星半径 ÷ 恒星半径）²。两次变暗之间的间隔就是周期。挡光多少与行星多重无关，所以凌星给不出质量。而且只有轨道几乎侧对我们时才会凌星：把下面的轨道往上移，凌星就消失了。像地球这样的轨道，凌星的概率不到 0.5%。</p>
+  <div class="anim" data-kind="transit"></div>
+  <p class="small muted">In this project: a radius counts as measured only if the planet transits. A radius quoted for a planet that does not transit comes from a model and is not used.
+    <span class="zh">本项目中：只有发生凌星的行星，半径才算实测。不凌星的行星如果有半径值，那是模型算的，我们不用。</span></p>
+
+  <h2 id="angles"><span class="step">5</span> Three angles that get confused <span class="zh">三个容易混淆的角</span></h2>
+  <p><span class="term">Orbital inclination<span class="zh">轨道倾角</span></span> i is the tilt of an orbit against the plane of the sky (90° means edge-on).
+    <span class="term">Stellar obliquity<span class="zh">恒星自转倾角</span></span> is the angle between the star’s spin axis and the orbit’s axis; what is usually measured is only its projection on the sky.
+    <span class="term">Mutual inclination<span class="zh">相互倾角</span></span> is the angle between the orbits of two planets.</p>
+  <p class="zh">轨道倾角 i：轨道面相对“天空平面”的倾斜（90° 表示侧对我们）。恒星自转倾角：恒星自转轴与行星轨道轴之间的夹角；通常只能测到它在天空上的投影，同一个投影值可以对应很多不同的真实夹角。相互倾角：两颗行星的轨道面之间的夹角。档案库里的“倾角”是第一种，不是第三种：两颗行星的 i 都是 89°，它们的轨道仍然可以互相倾斜。</p>
+  <div class="anim" data-kind="angles"></div>
+  <p class="small muted">In this project: these angles are optional extras in the guideline. We keep the archive’s inclination column but do not use any of the three for the class.
+    <span class="zh">本项目中：这些角在指南里属于可选内容。我们保留了档案库的倾角一列，但分类不用其中任何一个。</span></p>
+
+  <h2 id="methods"><span class="step">6</span> Four more ways to find a planet <span class="zh">另外四种探测方法</span></h2>
+  <p><span class="term">Microlensing<span class="zh">微引力透镜</span></span>, <span class="term">direct imaging<span class="zh">直接成像</span></span>,
+    <span class="term">transit timing<span class="zh">凌星时刻变化</span></span> and <span class="term">astrometry<span class="zh">天体测量</span></span>. Each gives some quantities and not others.</p>
+  <p class="zh">微引力透镜：前景恒星（带着行星）从背景恒星前面经过，引力像透镜一样把背景星短暂增亮，行星会在曲线上加一个小峰；它给出质量比和天空投影距离，通常没有周期、没有半径。直接成像：挡掉恒星的光，直接看到远处的行星；看到的是投影距离和亮度，质量要靠冷却模型推算。凌星时刻变化：相邻行星互相拉扯，使凌星时刻时早时晚，由此可以不靠视向速度得到质量。天体测量：测恒星在天空上的微小晃动。</p>
+  <div class="anim" data-kind="methods"></div>
+  <p class="small muted">In this project: microlensing and imaging planets usually have no radius and often no period, so their systems are class U in the radius branch; their distances are projected on the sky and are not used for the Hill spacing.
+    <span class="zh">本项目中：微引力透镜和直接成像发现的行星通常没有半径，常常也没有周期，所以这些系统在半径分支里是 U 类；它们的距离是天空投影距离，不用于计算希尔间距。</span></p>
+
+  <h2 id="hill"><span class="step">7</span> How close is too close: the Hill spacing <span class="zh">希尔间距</span></h2>
+  <p>Around each planet there is a region, its <span class="term">Hill sphere<span class="zh">希尔球</span></span>, where the planet’s gravity beats the star’s. The gap between two neighbours, counted in these radii, tells how strongly they disturb each other.</p>
+  <p class="zh">每颗行星周围有一个区域（希尔球），在里面行星自己的引力强过恒星。把相邻两颗行星之间的间隔用“相互希尔半径”来数：数值小，说明它们互相扰动强；数值大，说明各走各的。木星和土星之间大约是 7.9。</p>
+  <div class="anim" data-kind="hill"></div>
+  <p class="small muted">In this project: the smallest Hill spacing of each system is one of the descriptors of the mass branch. With minimum masses it is an upper limit.
+    <span class="zh">本项目中：每个系统的最小希尔间距是质量分支的描述符之一；用最小质量算出来的是上限。</span></p>
+
+  <h2 id="size_classes"><span class="step">8</span> Our S and L, on a number line <span class="zh">数轴上的 S 与 L</span></h2>
+  <p>The project splits planets at 2 Earth radii and, separately, at 10 Earth masses. Drag the planet: the two lines do not always agree, because a planet of 2 to 3 Earth radii usually weighs less than 10 Earth masses.</p>
+  <p class="zh">本项目按 2 个地球半径、以及（单独地）10 个地球质量把行星分成 S 和 L。拖动行星看看：两条数轴并不总是一致——一颗 2 到 3 个地球半径的行星，质量通常不到 10 个地球质量，所以它按半径是 L、按质量是 S。图中的质量–半径曲线只是粗略的平均关系。</p>
+  <div class="anim" data-kind="size_classes"></div>
+  <p class="small muted">The full rules are on the <a href="cheatsheet.html">cheat sheet</a>.</p>
+
+  <h2 id="which">Which method gives what, in our data <span class="zh">我们的数据里，哪种方法给出什么</span></h2>
+  <p>Each row is the method that <b>found</b> the planets. A value may come from a second observation with another method: the masses of planets found by transit come mostly from radial velocity.
+    <span class="zh">每一行是“发现”这些行星的方法。数值可能来自另一种方法的后续观测：凌星法发现的行星，质量主要来自视向速度。</span></p>
+  <div id="which-table"></div>
+</main>
+<script src="js/common.js"></script>
+<script src="js/background_anim.js"></script>
+<script>
+PA.nav();
+Array.prototype.forEach.call(document.querySelectorAll(".anim"), function (host) {
+  try { window.BackgroundAnim.mount(host, host.getAttribute("data-kind"), {}); }
+  catch (error) { host.innerHTML = '<div class="note warn">This animation could not start: ' + PA.esc(error.message) + "</div>"; }
+});
+PA.db().then(function () {
+  var rows = PA.q("SELECT CASE WHEN discoverymethod IN ('Transit', 'Radial Velocity', 'Microlensing', 'Imaging') THEN discoverymethod ELSE 'Other methods' END AS method, COUNT(*) AS n, " +
+    "AVG(period_status = 'measured') AS period, AVG(radius_status = 'measured') AS radius, AVG(mass_kind = 'true_mass') AS true_mass, AVG(mass_kind = 'minimum_mass') AS minimum_mass, " +
+    "AVG(ecc_status = 'measured') AS ecc FROM planets WHERE in_primary = 1 GROUP BY 1 ORDER BY n DESC");
+  function cell(v) { return '<td class="num" style="background:rgba(27,100,190,' + (0.85 * v).toFixed(2) + ");color:" + (v > 0.6 ? "#fff" : "inherit") + '">' + Math.round(100 * v) + "%</td>"; }
+  document.getElementById("which-table").innerHTML = '<div class="table-wrap"><table class="data"><thead><tr><th>Planets found by</th><th class="num">Planets</th><th class="num">Period</th>' +
+    '<th class="num">Radius</th><th class="num">True mass</th><th class="num">Minimum mass</th><th class="num">Fitted eccentricity</th></tr></thead><tbody>' + rows.map(function (r) {
+      return "<tr><td>" + r.method + '</td><td class="num">' + PA.int(r.n) + "</td>" + cell(r.period) + cell(r.radius) + cell(r.true_mass) + cell(r.minimum_mass) + cell(r.ecc) + "</tr>"; }).join("") + "</tbody></table></div>";
+}).catch(function () {});
+</script>
+</body>
+</html>

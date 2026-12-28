@@ -34,7 +34,7 @@ python scripts/06_audit_provenance.py
 
 <img src="../code/figures/fig2_sample_selection.png" width="720">
 
-1,056 stars have two or more known planets. A system enters a sample only if **every** planet has the needed value: 700 systems have all radii, 160 have all true masses, and 256 more have masses where some are minimum masses. Only **112 systems have both radii and true masses, and just 30 of them have three or more planets.** To draw both figures on this page:
+1,056 stars have two or more known planets. A system enters a sample only if **every** planet has the needed value: 700 systems have all radii, 160 have all true masses, and 256 more have masses where some are minimum masses. Only **112 systems have both radii and true masses, and just 30 of them have three or more planets.** In panel (b), a row is the method that *found* the planet, not the method that measured the value: 29% of the planets found by transit have a true mass, and that mass was measured afterwards, mostly by radial velocity. To draw both figures on this page:
 
 ```
 python scripts/07_plot_data_figures.py

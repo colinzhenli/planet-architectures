@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System · Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/system.css">
+<link rel="stylesheet" href="css/system3d.css">
+</head>
+<body>
+<main class="wide">
+  <div id="head" class="hero"><div class="loading">Loading the system…</div></div>
+  <div id="classes"></div>
+
+  <h2>Drawn in 2D <span class="zh">二维示意图（与 Python 图相同的画法）</span></h2>
+  <p class="muted">One row per branch, under the Solar System on the same distance scale. Hover over a planet for its values.
+    Empty space means nothing detected, not nothing there. <span class="zh">空白表示没有探测到，不表示那里没有行星。</span></p>
+  <div class="plot" id="plot-radius"></div><div id="legend-radius"></div>
+  <div class="plot" id="plot-mass" style="margin-top:14px"></div><div id="legend-mass"></div>
+
+  <h2>Modelled in 3D <span class="zh">三维模型</span></h2>
+  <p class="muted">Sizes, colours and line styles all stand for data values or for how well a value is known; the legend inside the
+    panel explains each one. Drag to turn, scroll to zoom. <span class="zh">大小、颜色、线型都对应数据或数据的可靠程度，面板里的图例逐项说明。</span></p>
+  <div id="view3d"></div>
+
+  <h2>The planets <span class="zh">行星列表</span></h2>
+  <div id="planets"></div>
+
+  <div id="descriptors"></div>
+
+  <h2>Every column of the database <span class="zh">数据库里的全部列</span></h2>
+  <details class="card"><summary>Show all values as stored <span class="zh">显示原始数值</span></summary><div id="raw"></div></details>
+
+  <div id="pager" class="sys-pager"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/three@0.140.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.140.2/examples/js/controls/OrbitControls.js"></script>
+<script src="js/common.js"></script>
+<script src="js/system3d.js"></script>
+<script src="js/system.js"></script>
+</body>
+</html>

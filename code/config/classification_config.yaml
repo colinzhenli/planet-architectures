@@ -30,12 +30,16 @@ membership:
 # error propagation (guideline section 5.2) comes later.
 near_boundary_sigma: 2.0
 
-# Orbital descriptors (guideline section 4.3).  Used by largest_period_ratio and
-# is_compact in scripts/utils/classify_utils.py.
+# Descriptors: extra notes on a system that do not change its class (guideline
+# section 4.3).  Used by describe_system in scripts/utils/classify_utils.py, which
+# passes them to has_hot_giant, is_compact and has_high_eccentricity.  An
+# eccentricity counts as high when it is above the last number even at the
+# bottom of its error bar.
 descriptors:
   hot_giant_period_days: 10
   compact_period_days: 100
   large_gap_period_ratio: 5
+  high_eccentricity_above: 0.2
 
 # How planets are drawn in the comparison plots (guideline Appendix D, Table D1).
 # Four bins, coloured blue, green, purple, red, with one marker size per bin.

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetary-system architectures</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">A student research project <span class="zh">学生科研项目</span></div>
+    <h1>Classifying planetary systems, not single planets</h1>
+    <p class="lead">A label like “hot Jupiter” describes one planet. We describe the whole system: sort the planets of a star from the inside out,
+      call each one small or larger, and read the order. The Solar System comes out as class O: every small planet inside every larger one.
+      <span class="zh">“热木星”这样的标签只描述一颗行星。我们描述的是整个系统：把一颗恒星的行星由内向外排好，每颗记为“小”或“较大”，再读出顺序。太阳系是 O 类：所有小型行星都在所有较大行星的内侧。</span></p>
+    <p class="small muted">Student: Avery · Supervisor: Dr Jiang · Data: NASA Exoplanet Archive, frozen copy of <span data-set="snapshot">2026-11-23</span> · Status: weeks 1 to 6 of a 12-week plan</p>
+    <p style="margin-top:14px"><a class="btn primary" href="report.html">Read the report</a> <a class="btn" href="gallery.html">Explore the data</a> <a class="btn" href="cheatsheet.html">The rules on one page</a></p>
+  </div>
+
+  <div class="plot" id="solar"></div>
+  <p style="margin:10px 2px 0"><span class="g S">S</span><span class="g S">S</span><span class="g S">S</span><span class="g S">S</span><span class="g L">L</span><span class="g L">L</span><span class="g L">L</span><span class="g L">L</span>
+    <span class="muted">→</span> <span class="cls O">O</span> <span class="muted small" style="margin-left:10px">S: radius below 2 Earth radii (or mass below 10 Earth masses). L: larger.
+    <span class="zh">S：半径小于 2 个地球半径（或质量小于 10 个地球质量）；L：更大。</span></span></p>
+
+  <h2>The project in numbers <span class="zh">项目的几个数字</span></h2>
+  <div class="grid c4">
+    <a class="tile" href="gallery.html"><div class="n" data-sql="SELECT COUNT(*) FROM planets"></div><div class="l">confirmed planets in the frozen copy <span class="zh">冻结数据中的已确认行星</span></div></a>
+    <a class="tile" href="atlas.html?set=multi"><div class="n" data-sql="SELECT COUNT(*) FROM systems WHERE n_primary >= 2"></div><div class="l">systems with two or more planets <span class="zh">有两颗及以上行星的系统</span></div></a>
+    <a class="tile" href="atlas.html?set=radius"><div class="n" data-sql="SELECT SUM(radius_sample) FROM systems"></div><div class="l">systems where every planet has a measured radius <span class="zh">每颗行星都有实测半径的系统</span></div></a>
+    <a class="tile" href="atlas.html?set=common"><div class="n" data-sql="SELECT SUM(common_sample) FROM systems"></div><div class="l">systems with a radius and a true mass for every planet <span class="zh">每颗行星都有半径和真实质量的系统</span></div></a>
+  </div>
+  <div class="note warn" style="margin-top:14px"><b>The main lesson so far: missing data, not wrong data.</b> One planet without a usable value makes its whole system class U,
+    “cannot decide”. Transits give radii and no masses; a wobbling star gives only a minimum mass. See <a href="background.html">why</a>.
+    <span class="zh">到目前为止最主要的结论：问题不在于数据错，而在于数据缺。只要有一颗行星没有可用的数值，整个系统就是 U 类（无法判定）。</span></div>
+
+  <h2>What is on this site <span class="zh">本站内容</span></h2>
+  <div class="grid c3">
+    <a class="tile" href="report.html"><b>Report</b> <span class="zh">报告</span><div class="l">Every requirement of the guideline’s first six weeks, and what we have for it, in English and Chinese.</div></a>
+    <a class="tile" href="gallery.html"><b>Data gallery</b> <span class="zh">数据画廊</span><div class="l">All planets and systems in one database. Build a question with a form, or write SQL; open any system.</div></a>
+    <a class="tile" href="atlas.html"><b>Atlas</b> <span class="zh">图集</span><div class="l">Any set of systems drawn under the Solar System, in the layout the supervisor asked for.</div></a>
+    <a class="tile" href="system.html?id=TRAPPIST-1"><b>One system</b> <span class="zh">单个系统</span><div class="l">Its planets in 2D and in 3D, every value with its status and source. Example: TRAPPIST-1.</div></a>
+    <a class="tile" href="literature.html"><b>Literature</b> <span class="zh">文献</span><div class="l">What earlier papers did, one card each, with a drawing of each scheme.</div></a>
+    <a class="tile" href="cheatsheet.html"><b>Cheat sheet</b> <span class="zh">速查</span><div class="l">The classification rules, the samples and the descriptors on one page.</div></a>
+    <a class="tile" href="background.html"><b>Background</b> <span class="zh">背景知识</span><div class="l">Kepler’s law, transits, radial velocity and the confusing angles, as things you can move.</div></a>
+    <a class="tile" href="slides.html"><b>Slides</b> <span class="zh">幻灯片</span><div class="l">Ten slides for the progress meeting, with what to say under each.</div></a>
+    <a class="tile" href="https://github.com/colinzhenli/planet-architectures"><b>Code</b> <span class="zh">代码</span><div class="l">The scripts, the frozen data and the task documents are in the repository.</div></a>
+  </div>
+
+  <h2>Key results so far <span class="zh">目前的主要结果</span></h2>
+  <h3>1 · Which systems can be used <span class="zh">哪些系统可用</span></h3>
+  <figure><img src="img/fig2_sample_selection.png" alt="Sample selection"><figcaption>Sample selection, and the share of planets that have each usable value. In panel (b) a row is the method that found the planet.
+    Details: <a href="report.html#w34">report, weeks 3–4</a>.</figcaption></figure>
+
+  <h3>2 · The first classes: 24 pilot systems <span class="zh">第一批分类：24 个试点系统</span></h3>
+  <p>The full catalogue stays locked until the main question is agreed with the supervisor, so the rules were run on 24 systems chosen in advance.
+    Each row is a link. <span class="zh">主问题与导师商定之前，完整星表保持锁定，所以规则先在事先选定的 24 个系统上运行。每一行都可以点开。</span></p>
+  <div class="plot" id="pilot"></div><div id="pilot-legend"></div>
+  <div class="grid c3" style="margin-top:14px" id="pilot-facts"></div>
+
+  <h3>3 · Where the project stands <span class="zh">项目进度</span></h3>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Weeks</th><th>Task of the guideline</th><th>State</th></tr></thead>
+    <tbody>
+      <tr><td>1–2</td><td>Earlier work, contribution, main question</td><td><span class="state part" style="margin:0">partly done</span> Comparison written; two candidate questions wait for a decision.</td></tr>
+      <tr><td>3–4</td><td>Download and check the data</td><td><span class="state done" style="margin:0">done</span> One finding open (two hosts at the same sky position).</td></tr>
+      <tr><td>5–6</td><td>Rules, checks, first classes</td><td><span class="state part" style="margin:0">partly done</span> Rules, checks, descriptors and 24 pilot systems; error sampling and the full catalogue are missing.</td></tr>
+      <tr><td>7–12</td><td>Stability, comparison with earlier schemes, main test, paper</td><td><span class="state open" style="margin:0">not started</span></td></tr>
+    </tbody></table></div>
+  <p class="small muted" style="margin-top:8px">The two candidate research questions are in the <a href="report.html#question">report</a>.</p>
+</main>
+<script src="js/common.js"></script>
+<script>
+PA.nav();
+PA.db().then(function () {
+  PA.fillSettings();
+  PA.drawRows(document.getElementById("solar"), [PA.solarRow("radius")], { branch: "radius", width: 1060, noteWidth: 0 });
+  var ids = PA.q("SELECT system_id FROM classes WHERE branch = 'radius' ORDER BY CASE primary_class WHEN 'S' THEN 1 WHEN 'L' THEN 2 WHEN 'O' THEN 3 WHEN 'I' THEN 4 WHEN 'X' THEN 5 WHEN 'U' THEN 6 ELSE 7 END, system_id")
+    .map(function (r) { return r.system_id; });
+  PA.drawRows(document.getElementById("pilot"), [PA.solarRow("radius")].concat(PA.systemRows(ids, "radius")), { branch: "radius", width: 1060 });
+  document.getElementById("pilot-legend").innerHTML = PA.legend("radius");
+  var n = ids.length, ur = PA.one("SELECT COUNT(*) FROM classes WHERE branch = 'radius' AND primary_class = 'U'"), um = PA.one("SELECT COUNT(*) FROM classes WHERE branch = 'mass' AND primary_class = 'U'");
+  var both = PA.q("SELECT r.primary_class AS rc, m.primary_class AS mc FROM classes r JOIN classes m ON m.system_id = r.system_id AND m.branch = 'mass' WHERE r.branch = 'radius' AND r.primary_class <> 'U' AND m.primary_class <> 'U'");
+  var differ = both.filter(function (b) { return b.rc !== b.mc; }).length;
+  document.getElementById("pilot-facts").innerHTML = [
+    [ur + " of " + n, "are class U by radius, " + um + " by mass: a planet has no usable value", "缺数据是主要问题"],
+    [differ + " of " + both.length, "systems with a class in both branches get different classes by radius and by mass", "半径与质量两个分支经常不一致"],
+    ["2", "systems have the larger planet inside (class I by radius): Kepler-101 and K2-3", "两个“倒置”候选系统"]
+  ].map(function (f) { return '<div class="tile"><div class="n">' + f[0] + '</div><div class="l">' + f[1] + PA.zh(f[2]) + "</div></div>"; }).join("");
+}).catch(function (error) { PA.fail(document.getElementById("solar"), error); });
+</script>
+</body>
+</html>

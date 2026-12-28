@@ -7,6 +7,10 @@ Reads   data/derived/planets_clean.csv, systems_coverage.csv, default_row_gaps.c
 Writes  data/derived/systems_classified_pilot.csv   two rows per system (radius, mass)
         data/derived/pilot_report.md                the same, for checking by hand
 
+Each row holds the class and, next to it, the descriptors of guideline
+sections 4.3 and 5.1: extra notes such as "has a hot giant" or the largest
+period ratio. A descriptor never changes the class.
+
 While full_catalog_approved is false in the config, only the pilot systems
 are classified: the supervisor has to agree on the primary question first.
 """
@@ -38,8 +42,12 @@ def main():
             row["sample"] = classify_utils.which_sample(coverage.loc[system_id], branch)
             row["n_controversial_left_out"] = n_left_out
             row["snapshot"] = config["snapshot_dir"]
+            row.update(classify_utils.describe_system(members, branch, config))
             rows.append(row)
     results = pd.DataFrame(rows)
+    # This count is empty in the radius branch. "Int64" is a whole-number column
+    # that allows empty cells; without it pandas would write 3 as 3.0.
+    results["n_hill_pairs"] = results["n_hill_pairs"].astype("Int64")
     results.to_csv(data_utils.DERIVED_DIR / output_name, index=False)
     print("Wrote data/derived/%s (%d systems)" % (output_name, len(system_ids)))
 
@@ -52,6 +60,10 @@ def main():
         print()
         print(results[["system_id", "branch", "n_members", "sequence", "primary_class",
                        "sample", "n_near_boundary"]].to_string(index=False))
+        print()
+        print("Some of the descriptors (a dash means the number cannot be worked out):")
+        print(results[["system_id", "branch", "content", "hot_giant", "compact", "largest_period_ratio",
+                       "ordering_score", "min_hill_spacing"]].to_string(index=False, na_rep="-"))
 
 
 if __name__ == "__main__":

@@ -548,6 +548,26 @@ def value_with_errors(value, error_up, error_down):
     return "%.4g (+%.2g -%.2g)" % (value, error_up, abs(error_down))
 
 
+def descriptor_line(row):
+    """Writes the main descriptors of one branch as one line of the pilot report.
+
+    Args:
+        row: One row of systems_classified_pilot.csv, as a dictionary.
+
+    Returns:
+        A line such as '  - descriptors: content mixed; hot giant no; ...';
+        '-' stands for a number that cannot be worked out.
+    """
+    ratio = "-"
+    if not pd.isna(row["largest_period_ratio"]):
+        ratio = "%.2f after %s" % (row["largest_period_ratio"], row["largest_gap_after"])
+    score = "-"
+    if not pd.isna(row["ordering_score"]):
+        score = "%+.2f" % row["ordering_score"]
+    return ("  - descriptors: content %s; hot giant %s; compact %s; largest period ratio %s; "
+            "ordering score %s" % (row["content"], row["hot_giant"], row["compact"], ratio, score))
+
+
 def pilot_report(results, planets, pilot_reasons, gaps, mismatch, config):
     """Writes the pilot classification as Markdown, one section per system.
 
@@ -571,6 +591,11 @@ def pilot_report(results, planets, pilot_reasons, gaps, mismatch, config):
         "A planet is 'near the boundary' when it is closer than %.0f error bars."
         % (config["radius_branch"]["small_below"], config["mass_branch"]["small_below"],
            config["near_boundary_sigma"]),
+        "",
+        "The 'descriptors' line under each class is an extra note that does not change the class: "
+        "a hot giant is a giant planet with a period below %g days, and a system is compact when "
+        "every period is below %g days. The full list is in `systems_classified_pilot.csv`."
+        % (config["descriptors"]["hot_giant_period_days"], config["descriptors"]["compact_period_days"]),
         "",
     ]
     for system_id, why in pilot_reasons.items():
@@ -598,6 +623,7 @@ def pilot_report(results, planets, pilot_reasons, gaps, mismatch, config):
             if row["n_near_boundary"]:
                 text += " - %d planet(s) near the boundary" % row["n_near_boundary"]
             lines.append(text)
+            lines.append(descriptor_line(row))
         # Warnings a person should look at.
         if len(excluded):
             lines.append("- Left out as controversial: %s" % ", ".join(excluded["pl_name"]))

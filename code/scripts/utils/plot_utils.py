@@ -315,6 +315,10 @@ def draw_flow(ax, audit, snapshot_date):
 def measurement_shares(planets):
     """Share of planets with each usable value, one row per discovery method.
 
+    The method is how the planet was found. The value itself may come from a
+    different kind of observation: a planet found by transit gets its mass
+    from radial velocity or transit timing.
+
     Returns:
         (shares table, number of planets per method).
     """
@@ -338,8 +342,12 @@ def draw_coverage(ax, shares, sizes, title):
             ax.text(j + 0.5, i + 0.5, "%d%%" % round(100 * share), ha="center", va="center",
                     fontsize=8, color="white" if share > 0.55 else INK)
     ax.set_yticks(np.arange(len(shares)) + 0.5)
-    ax.set_yticklabels(["%s  (n = %d)" % (name, sizes[name]) for name in shares.index],
-                       fontsize=8, color=INK)
+    # A row is the method that FOUND the planet, so the label says "Found by".
+    labels = []
+    for name in shares.index:
+        found_by = "other methods" if name == "Other" else name.lower()
+        labels.append("Found by %s\n(%d planets)" % (found_by, sizes[name]))
+    ax.set_yticklabels(labels, fontsize=8, color=INK)
     ax.set_xticks(np.arange(len(MEASURES)) + 0.5)
     ax.set_xticklabels([label for _, label in MEASURES], fontsize=8, color=INK)
     ax.xaxis.tick_top()
@@ -362,9 +370,15 @@ def plot_figure2(audit, primary, downloaded_utc):
     fig = plt.figure(figsize=(10, 10.5))
     # Axes positions are [left, bottom, width, height] in fractions of the figure.
     draw_flow(fig.add_axes([0.01, 0.43, 0.98, 0.47]), audit, downloaded_utc[:10])
-    fig.text(0.01, 0.38, "(b) Share of planets with a usable value, by discovery method",
+    fig.text(0.01, 0.40, "(b) Share of planets that have each value, by how the planet was found",
              ha="left", va="top", fontsize=10.5, weight="bold", color=INK)
     shares, sizes = measurement_shares(primary)
+    fig.text(0.01, 0.378,
+             "A row is the method that discovered the planet, not the method that measured the value. "
+             "Example: %d%% of the planets found by transit have\na true mass, and that mass comes from "
+             "other observations (mostly radial velocity or transit timing), not from the transit itself."
+             % round(100 * shares.loc["Transit", "true_mass"]),
+             ha="left", va="top", fontsize=8.5, color=INK_SOFT, linespacing=1.4)
     draw_coverage(fig.add_axes([0.18, 0.04, 0.30, 0.25]), shares, sizes,
                   "All planets (%d)" % len(primary))
     shares, sizes = measurement_shares(in_multi)
