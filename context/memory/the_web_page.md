@@ -11,6 +11,8 @@ What Zhen asked for, and what follows from it:
 - **Mostly English, with short Chinese notes** on hard terms and sentences, and more Chinese on the Background page. The button at the top right hides them. The documents in `doc/` stay in English only.
 - **Its own look.** It is not a copy of another project's page.
 
+- **One long page as well.** `site/reading_report.html` ("Read-through") tells the whole project from top to bottom. Zhen asked for it to be on the page because it is the clearest for a first reading. Unlike the other pages it is one finished file with its pictures inside, built in Zhen's working folder; ask Zhen's side to rebuild it when results change.
+
 **Why:** Dr Jiang and Avery read and present from it, and Zhen could not look through the data while it was only CSV files.
 
 **How to use it:** after any of steps 02 to 11 changes a table, run step 12 and reload the page. A new result gets a place on the page (usually a box in `site/js/report.js`), not a new stand-alone document. While the catalogue is locked, show classes for the pilot systems only. The page needs the internet for two libraries (sql.js and three.js) and must be opened through a small web server, as the README explains. Two files were written by OpenAI Codex from a written brief, `site/js/system3d.js` and `site/js/background_anim.js`; they were checked in a browser but not read line by line, so check again after changing them.

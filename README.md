@@ -54,7 +54,7 @@ After you rerun any of steps 02 to 11, rebuild the page's database from the `cod
 python scripts/12_build_site_database.py
 ```
 
-The pages: **Report** (every requirement of weeks 1 to 6 and what we have for it, in English and Chinese), **Data gallery** (build a question with a form, or write SQL), **Atlas** (any set of systems drawn under the Solar System), one page per system with a 2D and a 3D view, **Literature**, **Cheat sheet**, **Background** (physics you can move with sliders) and **Slides**. Chinese notes can be switched off with the button at the top right.
+The pages: **Report** (every requirement of weeks 1 to 6 and what we have for it, in English and Chinese), **Read-through** (the whole project as one long page, with code and the output of real runs, English next to Chinese), **Data gallery** (build a question with a form, or write SQL), **Atlas** (any set of systems drawn under the Solar System), one page per system with a 2D and a 3D view, **Literature**, **Cheat sheet**, **Background** (physics you can move with sliders) and **Slides**. Chinese notes can be switched off with the button at the top right.
 
 ## Working together on GitHub
 

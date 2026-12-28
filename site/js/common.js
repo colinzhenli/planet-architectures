@@ -5,7 +5,7 @@
   var PA = window.PA = {};
 
   PA.PAGES = [["index.html", "Home"], ["gallery.html", "Data gallery"], ["atlas.html", "Atlas"],
-              ["report.html", "Report"], ["literature.html", "Literature"], ["cheatsheet.html", "Cheat sheet"],
+              ["report.html", "Report"], ["reading_report.html", "Read-through"], ["literature.html", "Literature"], ["cheatsheet.html", "Cheat sheet"],
               ["background.html", "Background"], ["slides.html", "Slides"]];
   PA.BIN_COLORS = ["#2a78d6", "#3a9a5b", "#7b2fa8", "#e34948"];   // the Python figures use the same four
   PA.UNTYPED = "#8a8985";
